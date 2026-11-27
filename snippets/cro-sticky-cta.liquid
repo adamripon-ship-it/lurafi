@@ -17,7 +17,7 @@
   -%}
   {%- if sticky_enabled -%}
   <aside class="sticky-cta" aria-label="{{ sticky_label | escape }}" data-sticky-cta hidden>
-    <a href="{{ sticky_url }}" class="sticky-cta__btn btn-apple-primary">
+    <a href="{{ sticky_url }}" class="sticky-cta__btn btn-apple-primary" data-kevin-event="cta_click" data-kevin-label="sticky_bar" data-kevin-location="sticky_bar">
       {{ sticky_label | escape }}
     </a>
   </aside>

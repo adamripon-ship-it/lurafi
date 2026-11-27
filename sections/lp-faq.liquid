@@ -27,7 +27,7 @@
     <div class="faq-list">
       {%- if faq_entries and faq_entries.size > 0 -%}
         {%- for entry in faq_entries -%}
-          <details class="faq-item tile tile--white">
+          <details class="faq-item tile tile--white" data-kevin-faq data-kevin-label="q{{ forloop.index }}">
             <summary class="faq-item__q">{{ entry.question.value | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"' | escape }}<span class="faq-item__icon" aria-hidden="true"></span></summary>
             <div class="faq-item__a body-standard text-muted">{{ entry.answer.value | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"' | escape | newline_to_br }}</div>
           </details>
@@ -41,7 +41,7 @@
             assign a_text = a_key | t
           -%}
           {%- if q_text != blank and a_text != blank -%}
-            <details class="faq-item tile tile--white">
+            <details class="faq-item tile tile--white" data-kevin-faq data-kevin-label="q{{ i }}">
               <summary class="faq-item__q">{{ q_text }}<span class="faq-item__icon" aria-hidden="true"></span></summary>
               <div class="faq-item__a body-standard text-muted">{{ a_text }}</div>
             </details>

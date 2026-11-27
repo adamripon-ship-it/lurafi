@@ -2,6 +2,12 @@
   "use strict";
   if (customElements.get("kevin-explorer")) return;
   let library;
+  // Analytics: every call goes through the one tracking module (assets/kevin-analytics.js).
+  const kevinTrack = (name, params) => {
+    try {
+      window.KevinAnalytics?.track(name, params);
+    } catch (error) {}
+  };
   const positions = {
     cover: ["-0.067m 0.071m 0.038m", "0 0.335 0.942", "-12deg 78deg 100%"],
     sound: ["0.060m 0.050m 0.046m", "0 0.335 0.942", "15deg 84deg 100%"],
@@ -79,7 +85,7 @@
       this.pins = [];
       this.motion = !reduced();
       this.model.setAttribute("disable-zoom", "");
-      this.q("[data-ke-load]").onclick = () => this.load();
+      this.q("[data-ke-load]").onclick = () => this.load("load_button");
       this.q("[data-ke-expand]").hidden =
         typeof this.dialog.showModal !== "function";
       this.q("[data-ke-expand]").onclick = () => this.expand();
@@ -98,7 +104,8 @@
       };
       window.addEventListener("popstate", this.onPop);
       this.all("[data-ke-colour]").forEach(
-        (b) => (b.onclick = () => this.selectColour(b.dataset.keColour)),
+        (b) =>
+          (b.onclick = () => this.selectColour(b.dataset.keColour, "swatch")),
       );
       this.all("[data-ke-feature]").forEach((b) => {
         b.insertAdjacentHTML("afterbegin", icon(b.dataset.keFeature));
@@ -108,6 +115,7 @@
         (b) =>
           (b.onclick = () => {
             this.dismissCallout(false);
+            this.interaction("view", b.dataset.keOrbit);
             this.view(b.dataset.keOrbit);
           }),
       );
@@ -137,6 +145,7 @@
       );
       this.q("[data-ke-view-select]").onchange = (event) => {
         this.dismissCallout(false);
+        this.interaction("view", event.target.value);
         this.view(event.target.value);
       };
       this.all("[data-ke-minus],[data-ke-plus]").forEach((button) => {
@@ -166,14 +175,25 @@
       this.q("[data-ke-configure]")?.addEventListener("click", (event) => {
         if (this.pending || this.uncertain || this.externalLocked)
           event.preventDefault();
+        else
+          kevinTrack("kevin_cta_click", {
+            label: "3d_configure",
+            location: "home_3d",
+            target: event.currentTarget.getAttribute("href") || "",
+          });
       });
       this.q("[data-ke-retry-price]").onclick = () =>
         this.requestQuote(true).catch(() => {});
       this.q("[data-ke-buy]").onclick = () =>
         this.addItems(this.orderItems(), "selection_added");
-      this.q("[data-ke-checkout]")?.addEventListener("click", () =>
-        document.querySelector("[data-configure-checkout]")?.click(),
-      );
+      this.q("[data-ke-checkout]")?.addEventListener("click", () => {
+        const main = document.querySelector("[data-configure-checkout]");
+        if (!main) return;
+        // configure-v2.js publishes kevin_checkout_clicked once, with this origin.
+        main.dataset.kevinOrigin = "3d_view";
+        main.click();
+        delete main.dataset.kevinOrigin;
+      });
       this.onConfiguration = (event) => {
         if (this.dataset.mode !== "configure") return;
         const { quantity, device, covers, locked, message } = event.detail;
@@ -313,7 +333,28 @@
         { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)" },
       );
     }
-    async load() {
+    viewer() {
+      return this.dataset.mode === "configure" ? "configure" : "home";
+    }
+    interaction(kind, view) {
+      const now = Date.now(),
+        key = kind + "|" + view;
+      // One event per distinct action: ignore repeats of the same control within 1.5 s.
+      if (this.lastInteraction === key && now - this.lastInteractionAt < 1500)
+        return;
+      this.lastInteraction = key;
+      this.lastInteractionAt = now;
+      kevinTrack("kevin_3d_interaction", {
+        viewer: this.viewer(),
+        interaction: kind,
+        view: String(view || ""),
+        seconds_in_viewer: this.loadedAt
+          ? Math.round((now - this.loadedAt) / 1000)
+          : 0,
+      });
+    }
+    async load(source) {
+      if (source && !this.openSource) this.openSource = source;
       if (this.loaded) return true;
       if (this.loading) return this.loading;
       this.loading = (async () => {
@@ -349,6 +390,11 @@
             if (this.model.loaded) done();
           });
           this.loaded = true;
+          this.loadedAt = Date.now();
+          kevinTrack("kevin_3d_opened", {
+            viewer: this.viewer(),
+            source: this.openSource || "other",
+          });
           this.revealWorkspace();
           if (innerWidth < 600 && innerHeight <= 700)
             this.model.cameraOrbit = "-25deg 77deg 75%";
@@ -376,9 +422,17 @@
             }
           }
           this.makePins();
-          this.model.addEventListener("camera-change", () =>
-            this.schedulePins(),
-          );
+          this.model.addEventListener("camera-change", (event) => {
+            this.schedulePins();
+            // First rotate or zoom by the visitor (not by our own camera moves).
+            if (
+              event.detail?.source === "user-interaction" &&
+              !this.dragTracked
+            ) {
+              this.dragTracked = true;
+              this.interaction("drag", "drag");
+            }
+          });
           this.schedulePins();
           return true;
         } catch (error) {
@@ -419,8 +473,26 @@
           }),
         );
       } else {
+        const before = this.quantities[key] || 0;
         this.quantities[key] = quantity;
         this.renderSelection();
+        // Configure mode is tracked once, in configure-v2.js (kevin:quantity-change).
+        if (quantity !== before) {
+          const direction = quantity > before ? "plus" : "minus";
+          if (key === "device")
+            kevinTrack("kevin_quantity_changed", {
+              direction,
+              quantity,
+              location: "home_3d",
+            });
+          else
+            kevinTrack("kevin_cover_added", {
+              colour: key,
+              quantity,
+              direction,
+              location: "home_3d",
+            });
+        }
       }
     }
     orderItems() {
@@ -585,18 +657,28 @@
       const url = tile.toDataURL("image/png");
       return Promise.all([0, 1].map(() => this.model.createTexture(url)));
     }
-    async selectColour(key) {
+    async selectColour(key, source) {
       if (
         !["grey", "white", "blue", "brown", "red"].includes(key) ||
         this.pending
       )
         return;
       this.colour = key;
+      if (source === "swatch" || source === "see_cover")
+        kevinTrack("kevin_colour_selected", {
+          colour: key,
+          viewer: this.viewer(),
+          source,
+        });
       this.quantityTarget = key === "grey" ? "device" : "cover";
       this.status("");
       this.renderSelection();
       this.refreshPrices(false);
-      if (!(await this.load())) {
+      if (
+        !(await this.load(
+          source === "see_cover" || source === "restore" ? source : "colour",
+        ))
+      ) {
         if (this.colour === key) {
           this.colour = this.materialColour;
           this.renderSelection();
@@ -656,8 +738,8 @@
         behavior: "instant",
       });
     }
-    async view(orbit) {
-      if (!(await this.load())) return;
+    async view(orbit, source = "view") {
+      if (!(await this.load(source))) return;
       const stage = this.q(".ke-stage"),
         bounds = stage.getBoundingClientRect();
       if (bounds.bottom < 160 || bounds.top > innerHeight - 160)
@@ -725,6 +807,11 @@
     }
     async feature(key, source) {
       const target = key === "sensing" ? "status" : key;
+      kevinTrack("kevin_feature_viewed", {
+        feature: key,
+        viewer: this.viewer(),
+        source: source?.dataset?.kePin ? "pin" : "button",
+      });
       this.activeFeature = key;
       this.q(".ke-guide").hidden = true;
       this.all("[data-ke-feature]").forEach((b) =>
@@ -736,7 +823,7 @@
         p.button.setAttribute("aria-pressed", String(p.key === key));
         p.button.setAttribute("aria-expanded", String(p.key === key));
       });
-      await this.view(positions[key][2]);
+      await this.view(positions[key][2], "feature");
     }
     makePins() {
       for (const [key, p] of Object.entries(positions)) {
@@ -874,7 +961,8 @@
         "",
       );
       this.q("[data-ke-close]").focus();
-      this.load();
+      this.interaction("fullscreen", "fullscreen");
+      this.load("fullscreen");
       this.schedulePins();
     }
     close(back = true) {
@@ -1094,6 +1182,10 @@
           throw Error("cart");
         }
         this.status(success);
+        kevinTrack("kevin_cta_click", {
+          label: "3d_add_selection",
+          location: this.viewer() === "configure" ? "3d_view" : "home_3d",
+        });
         this.q("[data-ke-cart]").hidden = false;
         window.LurafiCart?.refreshCount()?.catch(() => {});
         this.animate(this.q("[data-ke-status]"));
@@ -1138,12 +1230,13 @@
       parts = gallery.querySelectorAll(
         ".configure-gallery__well,.configure-gallery__thumbs",
       );
-    const switchView = (active, colour) => {
+    const switchView = (active, colour, source = "3d_tab") => {
       shell.hidden = !active;
       parts.forEach((el) => (el.hidden = active));
       photos.setAttribute("aria-pressed", String(!active));
       view.setAttribute("aria-pressed", String(active));
-      if (active) colour ? explorer.selectColour(colour) : explorer.load();
+      if (active)
+        colour ? explorer.selectColour(colour, source) : explorer.load(source);
     };
     photos.onclick = () => {
       explorer.dismissCallout(false);
@@ -1153,12 +1246,12 @@
     gallery
       .closest("[data-configure]")
       ?.addEventListener("kevin:preview-ready", (event) =>
-        switchView(true, event.detail.colour),
+        switchView(true, event.detail.colour, "restore"),
       );
     document.querySelectorAll("[data-ke-preview]").forEach(
       (button) =>
         (button.onclick = () => {
-          switchView(true, button.dataset.kePreview);
+          switchView(true, button.dataset.kePreview, "see_cover");
           gallery.scrollIntoView({
             block: "start",
             behavior: reduced() ? "instant" : "smooth",

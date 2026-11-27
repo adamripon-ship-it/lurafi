@@ -15,7 +15,7 @@
     assign headline_html = headline | replace_first: accent, accent_html
   endif
 -%}
-<div class="hero-banner__copy">
+<div class="hero-banner__copy" data-kevin-location="hero">
   <h1 class="hero-banner__headline headline-hero" id="HeroHeading">
     {{ headline_html }}
   </h1>
@@ -26,10 +26,10 @@
 
   {%- if cta_primary_label != blank -%}
     <div class="hero-banner__actions">
-      <a href="{{ cta_primary_url }}" class="hero-banner__cta hero-banner__cta--primary">
+      <a href="{{ cta_primary_url }}" class="hero-banner__cta hero-banner__cta--primary" data-kevin-event="cta_click" data-kevin-label="hero_configure">
         {{ cta_primary_label | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"' | escape }}
       </a>
-      <a href="#product" class="hero-banner__cta ke-hero-explore">{{ 'explorer.load' | t }}</a>
+      <a href="#product" class="hero-banner__cta ke-hero-explore" data-kevin-event="cta_click" data-kevin-label="hero_explore_3d">{{ 'explorer.load' | t }}</a>
     </div>
   {%- endif -%}
 

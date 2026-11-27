@@ -4,6 +4,20 @@
   var root = document.querySelector('[data-configure]');
   if (!root) return;
 
+  // Analytics: one tracking module for the site (assets/kevin-analytics.js, docs/tracking/events.json).
+  function kevinTrack(name, params) {
+    try {
+      if (window.KevinAnalytics && typeof window.KevinAnalytics.track === 'function') window.KevinAnalytics.track(name, params);
+    } catch (e) { /* never break the configurator */ }
+  }
+  function trackQuantity(key, before, after, location) {
+    if (before === after) return;
+    var direction = after > before ? 'plus' : 'minus';
+    if (key === 'device') kevinTrack('kevin_quantity_changed', { direction: direction, quantity: after, location: location });
+    else kevinTrack('kevin_cover_added', { colour: key, quantity: after, direction: direction, location: location });
+  }
+  var kevinPlan = new URLSearchParams(window.location.search).get('plan') || '';
+
   var dataEl = document.getElementById('ConfigureData');
   if (!dataEl) return;
 
@@ -321,13 +335,17 @@
 
   if (els.qtyMinus) {
     els.qtyMinus.addEventListener('click', function () {
+      var before = state.quantity;
       state.quantity = Math.max(0, state.quantity - 1);
+      trackQuantity('device', before, state.quantity, 'configurator');
       render();
     });
   }
   if (els.qtyPlus) {
     els.qtyPlus.addEventListener('click', function () {
+      var before = state.quantity;
       state.quantity = Math.min(Number.MAX_SAFE_INTEGER, state.quantity + 1);
+      trackQuantity('device', before, state.quantity, 'configurator');
       render();
     });
   }
@@ -403,6 +421,10 @@
   els.ctas.forEach(function (cta) {
     cta.addEventListener('click', async function () {
       if (cta.disabled) return;
+      // The 3D view's checkout button clicks this one by script and sets data-kevin-origin first.
+      kevinTrack('kevin_checkout_clicked', {
+        origin: cta.dataset.kevinOrigin || (cta.classList.contains('configure-sticky-checkout__btn') ? 'configurator_sticky' : 'configurator')
+      });
       var variant = findVariantById(state.variantId);
       if (!variant) {
         if (els.error) {
@@ -498,7 +520,9 @@
       var plus = card.querySelector('[data-cover-plus]');
       if (!qtyEl || !minus || !plus) return;
       function setQty(n) {
+        var before = Number(qtyEl.textContent) || 0;
         n = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, n));
+        trackQuantity(card.dataset.coverColour || '', before, n, 'configurator');
         qtyEl.textContent = String(n);
         card.classList.toggle('is-selected', n > 0);
         renderTotal();
@@ -629,10 +653,15 @@
     if (state.locked) return;
     var key = event.detail.key, quantity = event.detail.quantity;
     if (!Number.isSafeInteger(quantity) || quantity < 0) return;
-    if (key === 'device') state.quantity = quantity;
+    // The one place where quantity changes made in the 3D view are tracked.
+    if (key === 'device') {
+      trackQuantity('device', state.quantity, quantity, '3d_view');
+      state.quantity = quantity;
+    }
     else root.querySelectorAll('[data-cover-colour]').forEach(function (card) {
       if (card.dataset.coverColour === key) {
         var value = card.querySelector('[data-cover-qty]');
+        if (value) trackQuantity(key, Number(value.textContent) || 0, quantity, '3d_view');
         if (value) value.textContent = quantity;
         card.classList.toggle('is-selected', quantity > 0);
       }
@@ -659,6 +688,7 @@
     history.replaceState(history.state, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
   }
 
+  kevinTrack('kevin_configurator_view', { plan: kevinPlan });
   initPlanFromUrl();
   initVariant();
   restoreExplorerSelection();

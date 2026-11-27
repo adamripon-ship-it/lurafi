@@ -9,13 +9,13 @@
   endif
 -%}
 
-<section class="cart-page" data-cart-section="{{ section.id }}">
+<section class="cart-page" data-cart-section="{{ section.id }}" data-kevin-location="cart">
   <div class="apple-container">
     <h1 class="headline-section cart-page__title">{{ 'sections.cart.title' | t }}</h1>
 
     {%- if cart.item_count > 0 -%}
       <p class="cart-page__edit">
-        <a href="{{ configure_url }}{{ edit_separator }}edit=1" class="link-apple-blue">{{ 'cart.edit_configuration' | t }}</a>
+        <a href="{{ configure_url }}{{ edit_separator }}edit=1" class="link-apple-blue" data-kevin-event="cta_click" data-kevin-label="cart_edit">{{ 'cart.edit_configuration' | t }}</a>
       </p>
 
       {% form 'cart', cart, id: 'CartForm', class: 'cart-form' %}
@@ -24,13 +24,13 @@
             <div class="cart-line" data-cart-line data-line="{{ forloop.index }}">
               <div class="cart-line__image">
                 {%- if item.image -%}
-                  <a href="{{ item.url }}">
+                  <a href="{{ item.url }}" data-kevin-event="nav_click" data-kevin-label="cart_product">
                     <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.image.alt | escape }}" width="100" height="100" loading="lazy">
                   </a>
                 {%- endif -%}
               </div>
               <div class="cart-line__details">
-                <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>
+                <a href="{{ item.url }}" class="cart-line__title" data-kevin-event="nav_click" data-kevin-label="cart_product">{{ item.product.title }}</a>
                 {%- unless item.product.has_only_default_variant -%}
                   <p class="cart-line__variant">{{ item.variant.title }}</p>
                 {%- endunless -%}
@@ -73,7 +73,7 @@
 
           <div class="cart-page__actions">
             <button type="submit" name="update" class="btn-apple-secondary">{{ 'cart.update' | t }}</button>
-            <a href="{{ routes.root_url }}" class="link-apple-blue">{{ 'cart.continue_shopping' | t }}</a>
+            <a href="{{ routes.root_url }}" class="link-apple-blue" data-kevin-event="nav_click" data-kevin-label="continue_shopping">{{ 'cart.continue_shopping' | t }}</a>
           </div>
 
           <div class="cart-page__trust">
@@ -101,7 +101,7 @@
     {%- else -%}
       <p class="body-elevated text-muted cart-page__empty-msg">{{ 'cart.empty' | t }}</p>
       <p class="body-reduced text-muted cart-page__empty-note">{{ 'cart.empty_configure_note' | t }}</p>
-      <a href="{{ configure_url }}" class="btn-apple-primary">{{ 'cart.empty_configure_cta' | t }}</a>
+      <a href="{{ configure_url }}" class="btn-apple-primary" data-kevin-event="cta_click" data-kevin-label="cart_empty_configure">{{ 'cart.empty_configure_cta' | t }}</a>
     {%- endif -%}
   </div>
 </section>

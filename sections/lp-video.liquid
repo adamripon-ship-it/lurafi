@@ -19,8 +19,9 @@
     moves to the CTA).
   - Analytics: publishes Shopify custom events (kevin_video_start,
     kevin_video_progress 25/50/75, kevin_video_complete, kevin_video_cta_click;
-    replays send kevin_video_start with replay: true). A custom pixel forwards them to GA4 — see
-    docs/VIDEO-ANALYTICS.md.
+    replays send kevin_video_start with replay: true; kevin_video_watch_time carries the
+    seconds watched on pause and when the page is hidden). Sent through
+    window.KevinAnalytics.track (assets/kevin-analytics.js, list in docs/tracking/events.json).
   - SEO: VideoObject JSON-LD for the bundled film.
 
   Source: bundled assets/kevin-video-showcase.mp4 by default; a Shopify-hosted
@@ -235,21 +236,30 @@
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var FALLBACK_DURATION = {{ duration_s }};
 
-    /* ---- Analytics: Shopify custom events (forwarded to GA4 by a custom pixel) ---- */
+    /* ---- Analytics: Shopify custom events via the KEVIN analytics module ---- */
     var sentMilestones = {};
     var isReplay = false;
+    var reportedWatch = 0;
+    function secondsWatched() {
+      var total = 0;
+      try {
+        for (var i = 0; i < video.played.length; i++) total += video.played.end(i) - video.played.start(i);
+      } catch (e) {}
+      return Math.round(total);
+    }
     function track(name, extra) {
       var data = {
         video_title: 'KEVIN brand film',
         video_duration: Math.round(video.duration) || FALLBACK_DURATION,
         video_current_time: Math.round(video.currentTime || 0),
         locale: document.documentElement.lang || '',
-        replay: isReplay
+        replay: isReplay,
+        seconds_watched: secondsWatched()
       };
       if (extra) for (var k in extra) data[k] = extra[k];
       try {
-        if (window.Shopify && Shopify.analytics && typeof Shopify.analytics.publish === 'function') {
-          Shopify.analytics.publish(name, data);
+        if (window.KevinAnalytics && typeof window.KevinAnalytics.track === 'function') {
+          window.KevinAnalytics.track(name, data);
         }
       } catch (e) {}
       try {
@@ -371,6 +381,7 @@
       var focusWasInStage = stage.contains(document.activeElement);
       if (endCard) endCard.hidden = false;
       if (focusWasInStage && ctaLink) ctaLink.focus({ preventScroll: true });
+      reportedWatch = secondsWatched();
       track('kevin_video_complete');
     }
 
@@ -392,10 +403,19 @@
     });
 
     video.addEventListener('ended', showEndCard);
+    function reportWatch(trigger) {
+      var watched = secondsWatched();
+      if (watched <= reportedWatch) return;
+      reportedWatch = watched;
+      track('kevin_video_watch_time', { trigger: trigger });
+    }
     video.addEventListener('pause', function () {
       // If paused back at the very start (e.g. after exiting fullscreen), restore the poster overlay.
       if (video.currentTime === 0 && !stage.classList.contains('is-ended')) reset();
+      // The browser also fires pause right before ended: the end is reported by kevin_video_complete.
+      else if (!video.ended) reportWatch('pause');
     });
+    window.addEventListener('pagehide', function () { reportWatch('pagehide'); });
 
     if (replayBtn) {
       replayBtn.addEventListener('click', function () {

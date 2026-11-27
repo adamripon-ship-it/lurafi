@@ -202,10 +202,24 @@
     return true;
   }
 
+  function kevinTrack(name, params) {
+    try {
+      if (window.KevinAnalytics && typeof window.KevinAnalytics.track === 'function') window.KevinAnalytics.track(name, params);
+    } catch (e) { /* tracking never breaks the page */ }
+  }
+
+  // Cart drawer checkout link (plain link, so it is tracked here once).
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.cart-drawer__footer a[href*="checkout"]')) {
+      kevinTrack('kevin_checkout_clicked', { origin: 'cart_drawer' });
+    }
+  });
+
   document.addEventListener('click', function (e) {
     var openBtn = e.target.closest('[data-cart-drawer-open]');
     if (!openBtn || !window.LurafiCart) return;
     e.preventDefault();
+    kevinTrack('kevin_nav_click', { label: 'cart_open', location: openBtn.closest('#MobileNav') ? 'mobile_menu' : 'header' });
     closeMobileNavIfOpen();
     window.LurafiCart.get().then(function (cart) {
       window.LurafiCart.openDrawer(cart);
