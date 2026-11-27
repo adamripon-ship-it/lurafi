@@ -4764,4 +4764,11 @@ body.template-configure .configure-cover__price { color: rgba(255, 255, 255, 0.6
   a.editorial-contact__value::after { inset: -12px 0; }
   .site-footer-apple__legal { row-gap: 28px; }
   .site-footer-apple__legal a::after { inset: -14px -10px; }
+  /* Footer menu links are 44px high but short words ("Cart") are narrow; they
+     stand one per line, so widen the hit area sideways only. */
+  .site-footer-apple__grid li > a { position: relative; }
+  .site-footer-apple__grid li > a::after { content: ''; position: absolute; inset: 0 -12px; }
+  /* Configurator: the fixed announcement bar sits right above the nav, so the
+     country picker grows its hit area downwards instead of upwards. */
+  .configure-page .configure-nav .language-selector__trigger::after { inset: 0 0 -10px; }
 }
