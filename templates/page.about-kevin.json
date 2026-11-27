@@ -12,9 +12,9 @@
         "cta_heading": "Put prevention in front of your alarm.",
         "cta_subheading": "Free shipping across the EU, 30-day returns, 3-year Swiss warranty.",
         "cta_primary": "Configure & buy Kevin",
-        "cta_primary_url": "/pages/configure?plan=buy",
+        "cta_primary_url": "\/pages\/configure?plan=buy",
         "cta_secondary": "Press & media",
-        "cta_secondary_url": "/pages/press"
+        "cta_secondary_url": "\/pages\/press"
       },
       "blocks": {
         "block_1": {
@@ -30,7 +30,7 @@
           "type": "richtext",
           "settings": {
             "title": "Prevention, not surveillance",
-            "body": "<p>Deterrence should not cost your privacy. Kevin has no camera and no microphone. Every scene is stored on the device and plays locally, so nothing about your home is streamed, shared or lost when Wi-Fi is jammed.</p>"
+            "body": "<p>Deterrence should not cost your privacy. Kevin has no camera and no microphone. Every scene is stored on the device and plays locally, so nothing about your home is streamed, shared or lost when Wi-Fi is jammed.<\/p>"
           }
         },
         "block_3": {
@@ -107,7 +107,7 @@
           "type": "richtext",
           "settings": {
             "title": "Mitipi AG",
-            "body": "<p>Mitipi AG · Passage du Cardinal 11 · Bluefactory · CH-1700 Fribourg · Switzerland · CHE-356.372.981</p>"
+            "body": "<p>Mitipi AG · Passage du Cardinal 11 · Bluefactory · CH-1700 Fribourg · Switzerland · CHE-356.372.981<\/p>"
           }
         }
       },

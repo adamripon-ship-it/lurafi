@@ -12,9 +12,9 @@
         "cta_heading": "See what your street sees.",
         "cta_subheading": "Buy Kevin outright: free shipping across the EU, 30-day returns, 3-year Swiss warranty.",
         "cta_primary": "Configure & buy Kevin",
-        "cta_primary_url": "/pages/configure?plan=buy",
+        "cta_primary_url": "\/pages\/configure?plan=buy",
         "cta_secondary": "See how it works",
-        "cta_secondary_url": "/pages/how-it-works"
+        "cta_secondary_url": "\/pages\/how-it-works"
       },
       "blocks": {
         "block_1": {
@@ -106,7 +106,7 @@
           "type": "richtext",
           "settings": {
             "title": "Useful when you are home, too",
-            "body": "<p>Between trips, Kevin works as a Bluetooth speaker and a lamp, so it earns its place by the window all year. Three buttons on the device start the essentials without the app.</p>"
+            "body": "<p>Between trips, Kevin works as a Bluetooth speaker and a lamp, so it earns its place by the window all year. Three buttons on the device start the essentials without the app.<\/p>"
           }
         }
       },

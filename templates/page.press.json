@@ -14,7 +14,7 @@
         "cta_primary": "Request the press kit",
         "cta_primary_url": "mailto:press@lurafi.com?subject=Press%20kit%20request",
         "cta_secondary": "About Mitipi",
-        "cta_secondary_url": "/pages/about-kevin"
+        "cta_secondary_url": "\/pages\/about-kevin"
       },
       "blocks": {
         "block_1": {

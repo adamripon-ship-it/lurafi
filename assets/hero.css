@@ -626,12 +626,74 @@ html.no-js .hero-banner__product-stage {
   .hero-apple__scroll { display: none; }
 }
 
-/* Press strip under the hero CTA: "As featured in" + five equal-height logos.
-   Logos are single-colour (currentColor) so they read as one row; the Dutch
-   GadgetsDaily mark is a white PNG because no vector source is published. */
+/* Desktop headline: wider than the copy column so the English headline reads
+   on two lines, "Keeping burglars and predators away" / "from the people you
+   love." 17.3em sits between the width of line one (about 16.3em) and line one
+   plus the next word (about 18.5em), so the break falls after "away" at every
+   desktop font size. Other languages keep balanced lines in the wider box. */
+@media (min-width: 1024px) {
+  .hero-banner__headline {
+    width: max-content;
+    max-width: min(17.3em, calc(100vw - 2 * max(var(--pad-inline, 16px), 16px)));
+    align-self: center;
+  }
+  .hero-banner__headline:lang(en) { text-wrap: wrap; }
+}
+
+/* Accent word in the hero headline (locale key home.hero.headline_accent):
+   light lilac to pink gradient clipped to the letters. The h1's dark
+   text-shadow is switched off here because it would show through the
+   transparent fill; the bottom padding keeps the descender of "y" unclipped. */
+.hero-banner__accent {
+  display: inline;
+  padding-bottom: 0.1em;
+  background: linear-gradient(90deg, #f6dcff 0%, #e05ab4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+/* English hero subtext: four set lines (line breaks come from the locale string
+   home.hero.lede). From 720px the paragraph is as wide as its longest line;
+   on phones the breaks collapse and it flows as one paragraph. Other
+   languages keep the 38ch paragraph. */
+@media (min-width: 720px) {
+  .hero-banner__lede:lang(en) {
+    white-space: pre-line;
+    width: max-content;
+    max-width: calc(100vw - 2 * max(var(--pad-inline, 16px), 16px));
+    text-wrap: wrap;
+    align-self: center;
+  }
+}
+
+/* Press strip under the hero CTA: "As featured in" + equal-height logos on ONE
+   line. The line spans exactly the site header's content width: its left edge
+   lines up with the KEVIN logo and its right edge with the "Get Kevin" button
+   (same --header-container / --header-pad-inline as .site-header__inner in
+   lurafi.css). Logos are single-colour (currentColor); the Tages-Anzeiger
+   mark is a white PNG because its crest needs grey tones.
+   The logo height shrinks until all logos fit the line: --hero-press-n (logo
+   count) and --hero-press-ar (sum of the logos' width/height ratios) are set
+   next to the list in snippets/hero-press-logos.liquid. */
 .hero-press {
-  margin: clamp(18px, 3vh, 28px) auto 0;
-  max-width: var(--hero-copy-max);
+  --hero-press-gap: clamp(12px, 2.4vw, 48px);
+  --hero-press-max: 22px;
+  /* fallback height for browsers without container query units */
+  --hero-press-h: max(
+    15px,
+    min(
+      var(--hero-press-max),
+      calc((min(100vw, 1680px) - 4 * var(--header-pad-inline, 28px) - (var(--hero-press-n, 8) - 1) * var(--hero-press-gap)) / var(--hero-press-ar, 37.3))
+    )
+  );
+  /* full-bleed wrapper, so the list below can size itself like the header */
+  width: 100vw;
+  max-width: none;
+  margin: calc(clamp(18px, 3vh, 28px) + 2vh) calc(50% - 50vw) 0;
+  box-sizing: border-box;
+  flex: 0 0 auto;
   text-align: center;
   position: relative;
   z-index: 5;
@@ -645,21 +707,69 @@ html.no-js .hero-banner__product-stage {
 }
 .hero-press__list {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  width: 100%;
+  max-width: var(--header-container, 100%);
+  margin: 0 auto;
+  padding: 0 var(--header-pad-inline, 16px);
+  box-sizing: border-box;
+  container-type: inline-size;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  justify-content: center;
-  gap: 14px clamp(20px, 3.4vw, 40px);
+  justify-content: space-between;
+  gap: 0 var(--hero-press-gap);
   color: rgba(255, 255, 255, 0.72);
 }
-.hero-press__item { display: inline-flex; align-items: center; height: var(--hero-press-h, 22px); }
+.hero-press__item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: var(--hero-press-h, 22px);
+  /* 100cqw = the list's own width, so the logos always fill exactly one line */
+  height: max(
+    15px,
+    min(
+      var(--hero-press-max),
+      calc((100cqw - (var(--hero-press-n, 8) - 1) * var(--hero-press-gap)) / var(--hero-press-ar, 37.3))
+    )
+  );
+}
 .hero-press__item svg,
 .hero-press__item img { height: 100%; width: auto; display: block; }
 .hero-press__item img { opacity: 0.72; }
-@media (max-width: 479px) {
-  .hero-press { --hero-press-h: 17px; }
-  .hero-press__list { gap: 12px 18px; }
+/* same special case as .site-header__inner between 1024 and 1439 */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .hero-press__list { max-width: min(1440px, calc(100vw - 2 * var(--header-pad-inline))); }
 }
-@media (min-width: 1800px) { .hero-press { --hero-press-h: 28px; } }
+/* Phones and small tablets: the logos cannot fit one line at a readable size,
+   so the single line scrolls sideways (swipe), with a soft fade on the right. */
+@media (max-width: 759px) {
+  .hero-press__list {
+    max-width: none;
+    justify-content: flex-start;
+    gap: 0 20px;
+    padding-inline: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  }
+  .hero-press__list::-webkit-scrollbar { display: none; }
+}
+@media (min-width: 1800px) { .hero-press { --hero-press-max: 28px; } }
+/* Device picture sits 5% of the viewport height closer to the logo line:
+   the usual gap under the copy block (--hero-cta-product-gap) minus 5vh.
+   The second max() value is a floor that keeps 12px clear between the logos
+   and the picture on very short and very tall screens. The clear space is
+   margin + --hero-stack-gap - the stage lift (--hero-product-lift, 7% of the
+   picture height); the picture height is the smaller of
+   --hero-product-max-h and --hero-product-max-w * 1603 / 2400. */
+.hero-banner__product-stage {
+  margin-top: max(
+    calc(var(--hero-cta-product-gap) - 5vh),
+    calc(12px - var(--hero-stack-gap) + 0.07 * min(var(--hero-product-max-h), 0.668 * var(--hero-product-max-w)))
+  );
+}
+/* the full-bleed wrapper is 100vw wide; clip the scrollbar-width overhang */
+.hero-apple { overflow-x: clip; }

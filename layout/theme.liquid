@@ -7,7 +7,6 @@
       comment
         LURAFI_PUBLISHED_LOCALES_START — updated by npm run locales:build
       endcomment
-      assign lurafi_published_locale_csv = ',en,nl,fr,de,cs,'
       comment
         LURAFI_PUBLISHED_LOCALES_END
       endcomment
@@ -18,6 +17,18 @@
       endif
       if request.query_string contains 'view=configure'
         assign show_configure = true
+      endif
+
+      comment
+        Nightfall: the dark stage shared by the home page and the cart page (assets/nightfall.css),
+        so the buy funnel (home, configure, cart) never flashes back to the light theme.
+      endcomment
+      assign nightfall_theme = false
+      if request.page_type == 'index' and show_configure == false
+        assign nightfall_theme = true
+      endif
+      if request.page_type == 'cart'
+        assign nightfall_theme = true
       endif
 
       assign seo_canonical_url = canonical_url
@@ -66,9 +77,14 @@
     {% render 'configure-redirect' %}
     {{ content_for_header }}
     {{ 'lurafi.css' | asset_url | stylesheet_tag }}
+    {{ 'cookie-banner.css' | asset_url | stylesheet_tag }}
+    {% if template.name == 'index' or template.suffix == 'configure' %}
+      {{ 'kevin-explorer.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'kevin-explorer.js' | asset_url }}" defer></script>
+    {% endif %}
     {{ 'hero.css' | asset_url | stylesheet_tag }}
     {{ 'lp-layout.css' | asset_url | stylesheet_tag }}
-    {%- if request.page_type == 'index' and show_configure == false -%}
+    {%- if nightfall_theme -%}
       {{ 'nightfall.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
     <script>
@@ -119,12 +135,15 @@
     {%- if request.page_type == 'product' and show_configure == false -%}
       <script src="{{ 'product-form.js' | asset_url }}" defer></script>
     {%- endif -%}
+    {%- if request.page_type == 'cart' -%}
+      <script src="{{ 'cart-page.js' | asset_url }}" defer></script>
+    {%- endif -%}
     {%- if show_configure -%}
       <script src="{{ 'configure-v2.js' | asset_url }}" defer></script>
     {%- endif -%}
   </head>
 
-  <body class="template-{{ request.page_type | handle }}{% if show_configure %} template-configure{% if template.name == 'index' %} template-index-configure{% endif %}{% endif %}{% if request.page_type == 'index' and show_configure == false %} nightfall{% endif %}">
+  <body class="template-{{ request.page_type | handle }}{% if show_configure %} template-configure{% if template.name == 'index' %} template-index-configure{% endif %}{% endif %}{% if nightfall_theme %} nightfall{% endif %}">
     <a class="skip-to-content-link visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
 
     {% unless show_configure %}
@@ -147,5 +166,34 @@
       {% sections 'footer-group' %}
     {% endunless %}
     {% render 'cart-drawer' %}
-  </body>
+    {%- comment -%} KEVIN configurator funnel tracking, added 26 Nov 2026. Publishes Shopify custom events; the custom pixel 'KEVIN funnel to GA4' forwards them to GA4. {%- endcomment -%}
+  {%- if show_configure -%}
+<script>
+(function () {
+  function pub(name, option) {
+    try {
+      if (window.Shopify && Shopify.analytics && Shopify.analytics.publish) {
+        Shopify.analytics.publish(name, { option: String(option || '').slice(0, 60) });
+      }
+    } catch (e) {}
+  }
+  var done = {};
+  function once(name, option) { if (done[name]) return; done[name] = 1; pub(name, option); }
+  function start() { once('kevin_configurator_view', new URLSearchParams(location.search).get('plan') || ''); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  document.addEventListener('click', function (ev) {
+    var t = ev.target, b;
+    if (!t || !t.closest) return;
+    if ((b = t.closest('[data-configure-swatches] [data-color-key]'))) return pub('kevin_colour_selected', b.getAttribute('data-color-key'));
+    if ((b = t.closest('[data-ke-load], [data-ke-view]'))) return once('kevin_3d_opened', '3d');
+    if ((b = t.closest('[data-ke-feature]'))) return pub('kevin_feature_viewed', b.getAttribute('data-ke-feature'));
+    if ((b = t.closest('[data-configure-qty-plus]'))) return pub('kevin_quantity_changed', 'plus');
+    if ((b = t.closest('[data-configure-qty-minus]'))) return pub('kevin_quantity_changed', 'minus');
+    if ((b = t.closest('[data-cover-plus]'))) { var c = b.closest('[data-cover-colour]'); return pub('kevin_cover_added', c ? c.getAttribute('data-cover-colour') : ''); }
+    if ((b = t.closest('[data-configure-checkout], [data-ke-buy]'))) return pub('kevin_checkout_clicked', b.hasAttribute('data-ke-buy') ? '3d_view' : 'configurator');
+  }, true);
+})();
+</script>
+  {%- endif -%}
+</body>
 </html>

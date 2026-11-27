@@ -14,7 +14,7 @@
         "cta_primary": "Email careers",
         "cta_primary_url": "mailto:hello@lurafi.com?subject=Careers",
         "cta_secondary": "About Mitipi",
-        "cta_secondary_url": "/pages/about-kevin"
+        "cta_secondary_url": "\/pages\/about-kevin"
       },
       "blocks": {
         "block_1": {
@@ -73,7 +73,7 @@
           "type": "richtext",
           "settings": {
             "title": "Open roles",
-            "body": "<p>There are no public listings at the moment. Send a CV and a few lines on what you would build for Kevin, and we will reply.</p>"
+            "body": "<p>There are no public listings at the moment. Send a CV and a few lines on what you would build for Kevin, and we will reply.<\/p>"
           }
         },
         "block_8": {
