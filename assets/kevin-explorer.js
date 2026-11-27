@@ -486,10 +486,9 @@
               location: "home_3d",
             });
           else
-            kevinTrack("kevin_cover_added", {
+            kevinTrack(direction === "plus" ? "kevin_cover_added" : "kevin_cover_removed", {
               colour: key,
               quantity,
-              direction,
               location: "home_3d",
             });
         }

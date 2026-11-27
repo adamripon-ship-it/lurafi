@@ -14,7 +14,7 @@
     if (before === after) return;
     var direction = after > before ? 'plus' : 'minus';
     if (key === 'device') kevinTrack('kevin_quantity_changed', { direction: direction, quantity: after, location: location });
-    else kevinTrack('kevin_cover_added', { colour: key, quantity: after, direction: direction, location: location });
+    else kevinTrack(direction === 'plus' ? 'kevin_cover_added' : 'kevin_cover_removed', { colour: key, quantity: after, location: location });
   }
   var kevinPlan = new URLSearchParams(window.location.search).get('plan') || '';
 

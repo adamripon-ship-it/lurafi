@@ -195,14 +195,23 @@
     {
       "name": "kevin_cover_added",
       "ga4_name": "kevin_cover_added",
-      "when": "The quantity of an extra front cover really changes (plus or minus; direction tells which).",
+      "when": "An extra front cover is added (quantity goes up). Same meaning as before 27 Nov, so GA4 history stays comparable.",
       "legacy_option": {
         "field": "colour"
       },
       "fields": {
         "colour": "white | blue | brown | red",
         "quantity": "new quantity",
-        "direction": "plus | minus",
+        "location": "configurator | 3d_view | home_3d"
+      }
+    },
+    {
+      "name": "kevin_cover_removed",
+      "ga4_name": "kevin_cover_removed",
+      "when": "An extra front cover is taken away (quantity goes down).",
+      "fields": {
+        "colour": "white | blue | brown | red",
+        "quantity": "new quantity",
         "location": "configurator | 3d_view | home_3d"
       }
     },

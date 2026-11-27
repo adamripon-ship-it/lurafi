@@ -96,7 +96,7 @@ test('robot visitor: every expected event published exactly once', async ({ page
   await once('kevin_3d_interaction', { viewer: 'home', interaction: 'view' }, home);
   await page.waitForTimeout(1500);
   await tap('#product [data-ke-plus="cover"]');
-  await once('kevin_cover_added', { colour: 'red', direction: 'plus', location: 'home_3d' }, home);
+  await once('kevin_cover_added', { colour: 'red', location: 'home_3d' }, home);
   await page.waitForFunction(() => { const b = document.querySelector('#product [data-ke-buy]'); return b && !b.disabled; }, null, { timeout: 30000 });
   await tap('#product [data-ke-buy]');
   await once('kevin_cta_click', { label: '3d_add_selection', location: 'home_3d' }, home);
@@ -122,7 +122,7 @@ test('robot visitor: every expected event published exactly once', async ({ page
   await tap('[data-configure-qty-plus]');
   await once('kevin_quantity_changed', { direction: 'plus', location: 'configurator', option: 'plus' }, conf);
   await tap('[data-cover-colour] [data-cover-plus]');
-  await once('kevin_cover_added', { direction: 'plus', location: 'configurator' }, conf);
+  await once('kevin_cover_added', { location: 'configurator' }, conf);
   await page.waitForTimeout(1000);
   await tap('kevin-explorer [data-ke-plus="device"]');
   await once('kevin_quantity_changed', { location: '3d_view' }, conf);
