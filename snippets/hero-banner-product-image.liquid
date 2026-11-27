@@ -62,10 +62,21 @@
     decoding="async"
   >
 {%- else -%}
+  {%- comment -%}
+    The 2400px theme asset is resized by Shopify's CDN (&width=), so phones
+    load a ~50 KB picture instead of the full 164 KB one. srcset and sizes
+    must stay identical to snippets/lurafi-hero-preload.liquid, or the
+    browser downloads the picture twice.
+  {%- endcomment -%}
+  {%- liquid
+    assign hero_webp = 'kevin-hero-product-front.webp' | asset_url
+    assign hero_srcset = hero_webp | append: '&width=640 640w, ' | append: hero_webp | append: '&width=960 960w, ' | append: hero_webp | append: '&width=1200 1200w, ' | append: hero_webp | append: '&width=1600 1600w, ' | append: hero_webp | append: ' 2400w'
+  -%}
   <picture>
     <source
       type="image/webp"
-      srcset="{{ 'kevin-hero-product-front.webp' | asset_url }}"
+      srcset="{{ hero_srcset }}"
+      sizes="(min-width: 1024px) min(78vw, 980px), min(94vw, 920px)"
     >
     <img
       class="hero-banner__product-image"

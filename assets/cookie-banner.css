@@ -151,7 +151,32 @@
   #shopify-pc__banner button { width: 100%; }
   #shopify-pc__banner button.shopify-pc__banner__btn-manage-prefs {
     margin-right: 0;
-    min-height: 36px;
+    min-height: 44px;
+  }
+}
+
+/* Small phones: keep the popup under ~40% of the screen. Accept and Decline
+   sit side by side at the same size, the text is a touch smaller and the
+   padding tighter; every button stays 44px high. */
+@media only screen and (max-width: 440px) {
+  #shopify-pc__banner { padding: 16px 16px 8px; }
+  #shopify-pc__banner h2 { font-size: 1rem; margin-bottom: 4px; }
+  #shopify-pc__banner p { font-size: 0.8125rem; line-height: 1.4; }
+  #shopify-pc__banner .shopify-pc__banner__btns {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-top: 12px;
+  }
+  #shopify-pc__banner .shopify-pc__banner__btns > * { flex: 1 1 0; }
+  #shopify-pc__banner button.shopify-pc__banner__btn-accept,
+  #shopify-pc__banner button.shopify-pc__banner__btn-decline {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+  #shopify-pc__banner button.shopify-pc__banner__btn-manage-prefs {
+    flex-basis: 100%;
+    margin-top: -4px;
   }
 }
 
@@ -210,6 +235,13 @@
 }
 
 #shopify-pc__prefs__dialog .shopify-pc__prefs__header-close svg path { fill: #fff; }
+/* the 24px close cross answers to touches in a 44px square (the button is
+   already absolutely positioned by Shopify, so it anchors the ::after) */
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-close::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
 #shopify-pc__prefs__dialog .shopify-pc__prefs__header-close:focus { box-shadow: none; }
 #shopify-pc__prefs__dialog .shopify-pc__prefs__header-close:focus-visible {
   outline: 2px solid var(--ck-focus);

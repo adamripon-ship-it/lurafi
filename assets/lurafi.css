@@ -4742,3 +4742,26 @@ body.template-configure .configure-cover__price { color: rgba(255, 255, 255, 0.6
 @media (min-width: 1800px) { body.template-configure { zoom: 1.2; } }
 @media (min-width: 2400px) { body.template-configure { zoom: 1.5; } }
 @media (min-width: 3200px) { body.template-configure { zoom: 2; } }
+
+/* Phone tap targets: at least 44px to touch without changing the look.
+   A transparent ::after stretches the hit area of each small control past
+   its drawn edges; it does not reach the neighbouring control. The footer
+   legal links get 4px more row gap so their hit areas do not overlap. */
+@media (max-width: 767px) {
+  .language-selector__trigger,
+  .configure-nav__back,
+  a.editorial-contact__value,
+  .site-footer-apple__legal a { position: relative; }
+  .language-selector__trigger::after,
+  .configure-nav__back::after,
+  a.editorial-contact__value::after,
+  .site-footer-apple__legal a::after {
+    content: '';
+    position: absolute;
+  }
+  .language-selector__trigger::after { inset: -5px 0; }
+  .configure-nav__back::after { inset: -14px -8px; }
+  a.editorial-contact__value::after { inset: -12px 0; }
+  .site-footer-apple__legal { row-gap: 28px; }
+  .site-footer-apple__legal a::after { inset: -14px -10px; }
+}

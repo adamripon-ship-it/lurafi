@@ -667,6 +667,18 @@ html.no-js .hero-banner__product-stage {
     align-self: center;
   }
 }
+/* Below 720px the English text flows, but should still sit on four lines.
+   38ch is ~10px narrower in Safari than in Chrome, so the box gets a 24em
+   floor; under 390px the font steps down a little (no other change). */
+@media (max-width: 719px) {
+  .hero-banner__lede:lang(en) { max-width: max(38ch, 24em); }
+}
+@media (max-width: 389px) {
+  .hero-banner__lede:lang(en) { max-width: none; font-size: 14px; }
+}
+@media (max-width: 369px) {
+  .hero-banner__lede:lang(en) { font-size: 13.5px; }
+}
 
 /* Press strip under the hero CTA: "As featured in" + equal-height logos on ONE
    line. The line spans exactly the site header's content width: its left edge
