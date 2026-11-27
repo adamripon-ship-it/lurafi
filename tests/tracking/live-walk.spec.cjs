@@ -62,6 +62,10 @@ test('robot visitor: every expected event published exactly once', async ({ page
   const events = [];
   await page.exposeBinding('__kevinRecord', (_src, e) => events.push(e));
   await page.addInitScript(INIT);
+  // Shopify's preview bar (only on ?preview_theme_id) sits over the cookie banner; hide it in preview runs.
+  if (PREVIEW) await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    const s = document.createElement('style'); s.textContent = '#PBarNextFrameWrapper,#PBarNextFrame{display:none!important}'; document.head.appendChild(s);
+  }));
 
   const emptyCart = { token: 'stub', item_count: 0, items: [], total_price: 0, currency: 'CHF' };
   await page.route(/\/cart\/add(\.js)?(\?|$)/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: [] }) }));
