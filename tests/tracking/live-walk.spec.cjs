@@ -147,13 +147,16 @@ test('robot visitor: every expected event published exactly once', async ({ page
   // every published KEVIN event reaches GA4 exactly once, nothing doubled.
   if (process.env.EXPECT_GA4) {
     await page.waitForTimeout(8000);
+    const list = require('../../docs/tracking/events.json').events;
+    const ga4Name = Object.fromEntries(list.map((e) => [e.name, e.ga4_name]));
+    const ours = new Set(list.map((e) => e.ga4_name));
     const want = {}; const got = {};
-    for (const e of events) want[e.name] = (want[e.name] || 0) + 1;
-    for (const en of ga4) if (en.startsWith('kevin_')) got[en] = (got[en] || 0) + 1;
+    for (const e of events) want[ga4Name[e.name]] = (want[ga4Name[e.name]] || 0) + 1;
+    for (const en of ga4) if (ours.has(en)) got[en] = (got[en] || 0) + 1;
     console.log('GA4 hits', JSON.stringify(got));
     expect(got).toEqual(want);
   } else {
-    console.log('GA4 hits (not checked)', JSON.stringify(ga4.filter((n) => n.startsWith('kevin_'))));
+    console.log('GA4 hits (not checked)', JSON.stringify(ga4));
   }
 
   // Common fields on every event
