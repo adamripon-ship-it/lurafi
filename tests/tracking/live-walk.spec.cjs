@@ -60,6 +60,14 @@ test.skip(!BASE_URL, 'set BASE_URL (and PREVIEW_THEME_ID) to run the live walk')
 
 test('robot visitor: every expected event published exactly once', async ({ page }) => {
   const events = [];
+  // GA4 hits from any frame (the custom pixel runs in a sandbox iframe); one /g/collect request
+  // can carry several events (URL en= plus one line per event in the body).
+  const ga4 = [];
+  page.on('request', (req) => {
+    if (!/\/g\/collect/.test(req.url())) return;
+    const lines = [req.url().split('?')[1] || ''].concat((req.postData() || '').split('\n'));
+    for (const line of lines) { const en = new URLSearchParams(line).get('en'); if (en) ga4.push(en); }
+  });
   await page.exposeBinding('__kevinRecord', (_src, e) => events.push(e));
   await page.addInitScript(INIT);
   // Shopify's preview bar (only on ?preview_theme_id) sits over the cookie banner; hide it in preview runs.
@@ -134,6 +142,19 @@ test('robot visitor: every expected event published exactly once', async ({ page
   await tap('kevin-explorer [data-ke-checkout]');
   await once('kevin_checkout_clicked', { origin: '3d_view', option: '3d_view' }, conf);
   expect(of('kevin_checkout_clicked', conf)).toHaveLength(1);
+
+  // EXPECT_GA4=1 (after the "KEVIN to GA4" pixel is connected and the old two are off):
+  // every published KEVIN event reaches GA4 exactly once, nothing doubled.
+  if (process.env.EXPECT_GA4) {
+    await page.waitForTimeout(8000);
+    const want = {}; const got = {};
+    for (const e of events) want[e.name] = (want[e.name] || 0) + 1;
+    for (const en of ga4) if (en.startsWith('kevin_')) got[en] = (got[en] || 0) + 1;
+    console.log('GA4 hits', JSON.stringify(got));
+    expect(got).toEqual(want);
+  } else {
+    console.log('GA4 hits (not checked)', JSON.stringify(ga4.filter((n) => n.startsWith('kevin_'))));
+  }
 
   // Common fields on every event
   for (const e of events) {
