@@ -7,7 +7,8 @@
   "scripts": {
     "theme:check": "shopify theme check",
     "tracking:build": "node scripts/tracking/build-events.mjs",
-    "tracking:check": "node scripts/tracking/build-events.mjs --check",
+    "tracking:check": "node scripts/tracking/build-events.mjs --check && node scripts/tracking/build-pixel.mjs --check",
+    "tracking:pixel": "node scripts/tracking/build-pixel.mjs",
     "test:tracking": "playwright test -c tests/tracking/playwright.tracking.config.cjs",
     "theme:push:live": "./scripts/deploy-theme-live.sh",
     "theme:deploy:live": "./scripts/deploy-theme-live.sh",
