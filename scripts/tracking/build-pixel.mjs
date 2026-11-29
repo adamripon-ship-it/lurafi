@@ -48,8 +48,22 @@ const tag = document.createElement('script');
 tag.async = true;
 tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
 document.head.appendChild(tag);
-gtag('js', new Date());
-gtag('config', MEASUREMENT_ID, { send_page_view: false });
+const STREAM = MEASUREMENT_ID.slice(2); // session cookie is _ga_<id without "G-">
+
+// Reuse the storefront's GA client id and session (cookies _ga and _ga_<id>) so KEVIN
+// actions join the same visit as page views and purchases, as the two old pixels did.
+function cookie(name) {
+  try { return Promise.resolve(browser.cookie.get(name)).catch(() => ''); } catch (e) { return Promise.resolve(''); }
+}
+const ready = Promise.all([cookie('_ga'), cookie('_ga_' + STREAM)]).then(([ga, gs]) => {
+  const cid = /GA1\\.\\d+\\.(\\d+\\.\\d+)/.exec(ga || '');
+  const sid = /GS1\\.\\d+\\.(\\d+)/.exec(gs || '') || /GS2\\.\\d+\\.s(\\d+)/.exec(gs || '');
+  const cfg = { send_page_view: false };
+  if (cid) cfg.client_id = cid[1];
+  if (sid) cfg.session_id = sid[1];
+  gtag('js', new Date());
+  gtag('config', MEASUREMENT_ID, cfg);
+});
 
 try {
   api.customerPrivacy.subscribe('visitorConsentCollected', (event) => {
@@ -80,7 +94,7 @@ function forward(event) {
     if (value === undefined || value === '') continue;
     params[key === 'option' ? 'kevin_option' : key] = value; // kevin_option keeps the 26 Nov GA4 dimension
   }
-  gtag('event', EVENTS[event.name], params);
+  ready.then(() => gtag('event', EVENTS[event.name], params));
 }
 
 ${json.events.map((e) => `analytics.subscribe(${JSON.stringify(e.name)}, forward);`).join('\n')}

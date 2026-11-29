@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const SOURCE = fs.readFileSync(path.join(ROOT, 'tracking', 'custom-pixel.js'), 'utf8');
 const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'tracking', 'events.json'), 'utf8'));
 
-function sandbox(privacy) {
+function sandbox(privacy, cookies = {}) {
   const subs = {};
   const consentSubs = [];
   const scripts = [];
@@ -20,6 +20,7 @@ function sandbox(privacy) {
     api: { customerPrivacy: { subscribe: (name, fn) => { if (name === 'visitorConsentCollected') consentSubs.push(fn); } } },
     analytics: { subscribe: (name, fn) => { (subs[name] = subs[name] || []).push(fn); } },
     document: { createElement: () => ({}), head: { appendChild: (el) => scripts.push(el) } },
+    browser: { cookie: { get: async (name) => cookies[name] || '' } },
     Date,
   };
   vm.runInNewContext(SOURCE, ctx);
@@ -31,7 +32,8 @@ function sandbox(privacy) {
     context: { document: { location: { href: 'https://mitipi.eu/pages/configure?plan=buy' }, referrer: 'https://www.google.com/', title: 'Configure KEVIN' } },
   }));
   const consent = (p) => consentSubs.forEach((fn) => fn({ customerPrivacy: p }));
-  return { subs, scripts, calls, events, fire, consent };
+  const flush = () => new Promise((r) => setImmediate(r));
+  return { subs, scripts, calls, events, fire, consent, flush };
 }
 
 const YES = { analyticsProcessingAllowed: true, marketingAllowed: false, preferencesProcessingAllowed: false, saleOfDataAllowed: false };
@@ -48,8 +50,9 @@ test('subscribes once to every listed event and to nothing else', () => {
   for (const name of Object.keys(s.subs)) expect(s.subs[name]).toHaveLength(1);
 });
 
-test('loads gtag for the GA4 id without a page view', () => {
+test('loads gtag for the GA4 id without a page view', async () => {
   const s = sandbox(YES);
+  await s.flush();
   expect(s.scripts).toHaveLength(1);
   expect(s.scripts[0].src).toBe('https://www.googletagmanager.com/gtag/js?id=' + LIST.ga4_measurement_id);
   const config = s.calls().find((c) => c[0] === 'config');
@@ -59,12 +62,13 @@ test('loads gtag for the GA4 id without a page view', () => {
   }]);
 });
 
-test('forwards one GA4 event with the shop page, kevin_option and no empty fields', () => {
+test('forwards one GA4 event with the shop page, kevin_option and no empty fields', async () => {
   const s = sandbox(YES);
   s.fire('kevin_colour_selected', {
     colour: 'red', source: 'swatch', option: 'red', page_path: '/pages/configure', device_class: 'mobile',
     new_or_returning: 'new', utm_source: '', gclid: undefined, long: 'x'.repeat(150), count: 2,
   });
+  await s.flush();
   const ev = s.events();
   expect(ev).toHaveLength(1);
   const [, name, params] = ev[0];
@@ -82,23 +86,45 @@ test('forwards one GA4 event with the shop page, kevin_option and no empty field
   expect(params.long).toHaveLength(100);
 });
 
-test('sends nothing without analytics consent, then starts once consent is given', () => {
+test('sends nothing without analytics consent, then starts once consent is given', async () => {
   const s = sandbox(NO);
   s.fire('kevin_cta_click', { label: 'hero_configure', location: 'hero' });
+  await s.flush();
   expect(s.events()).toHaveLength(0);
   s.consent({ ...YES, marketingAllowed: true });
   expect(s.calls().filter((c) => c[0] === 'consent' && c[1] === 'update')).toEqual([['consent', 'update', {
     analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted',
   }]]);
   s.fire('kevin_cta_click', { label: 'hero_configure', location: 'hero' });
+  await s.flush();
   expect(s.events()).toHaveLength(1);
   s.consent(NO);
   s.fire('kevin_cta_click', { label: 'hero_configure', location: 'hero' });
+  await s.flush();
   expect(s.events()).toHaveLength(1);
 });
 
-test('every listed event reaches GA4 under its ga4_name', () => {
+test('every listed event reaches GA4 under its ga4_name', async () => {
   const s = sandbox(YES);
   for (const e of LIST.events) s.fire(e.name, { page_path: '/' });
+  await s.flush();
   expect(s.events().map((c) => c[1])).toEqual(LIST.events.map((e) => e.ga4_name));
+});
+
+test('joins the storefront visit: reuses the _ga client id and the GA4 session id', async () => {
+  const stream = '_ga_' + LIST.ga4_measurement_id.slice(2);
+  for (const [gs, sid] of [['GS1.1.1732700000.3.1.1732700500.0.0.0', '1732700000'], ['GS2.1.s1732700000$o3$g1$t1732700500$j0$l0$h0', '1732700000']]) {
+    const s = sandbox(YES, { _ga: 'GA1.1.123456789.1732600000', [stream]: gs });
+    await s.flush();
+    expect(s.calls().find((c) => c[0] === 'config')).toEqual(['config', LIST.ga4_measurement_id, {
+      send_page_view: false, client_id: '123456789.1732600000', session_id: sid,
+    }]);
+  }
+  const bare = sandbox(YES);
+  bare.fire('kevin_cta_click', { label: 'x' });
+  await bare.flush();
+  expect(bare.calls().find((c) => c[0] === 'config')).toEqual(['config', LIST.ga4_measurement_id, { send_page_view: false }]);
+  const iConfig = bare.calls().findIndex((c) => c[0] === 'config');
+  const iEvent = bare.calls().findIndex((c) => c[0] === 'event');
+  expect(iConfig).toBeLessThan(iEvent);
 });
