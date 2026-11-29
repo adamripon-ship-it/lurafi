@@ -30,3 +30,11 @@ Disconnect "KEVIN to GA4", reconnect the two old pixels.
 - Live check 18:08 CET (`EXPECT_GA4=1` robot): 12 of 13 event types reached GA4 exactly once, nothing doubled.
   Missing: `video_watch_time` (sent only on pagehide when leaving the home page; never sent by the old pixels).
 - Live check: KEVIN hits carry the same client id and session id as the page views (`_ga`, `_ga_13FFRZZ3QJ`).
+
+## Follow-up 29 Nov 2026: video watch time reaches GA4 (Adam: "Yes, put it live")
+- Cause: `kevin_video_watch_time` was published only on pagehide; the pixel's sandbox frame is gone by then.
+- Fix (`sections/lp-video.liquid`, commit 86696dc): also report on a link click, form submit and tab/app hidden; pagehide kept as fallback, no doubles (cumulative seconds).
+- Put live in Shopify's code editor (live theme 185079038330, Adam's Chrome) because the store API key now answers 401.
+  Live file checked byte-exact against the old version before, and against the new version after paste. Shopify history: Version 5 = this change, Version 4 = way back.
+- Live robot (`EXPECT_GA4=1`, 20:40 CET): 14 of 14 event types reached GA4 exactly once, including `video_watch_time`.
+- Robot note: Playwright's Chromium cannot decode the H.264 film, so the robot reports 6 s as played after pressing play.

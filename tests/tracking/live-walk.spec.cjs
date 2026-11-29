@@ -70,6 +70,14 @@ test('robot visitor: every expected event published exactly once', async ({ page
   });
   await page.exposeBinding('__kevinRecord', (_src, e) => events.push(e));
   await page.addInitScript(INIT);
+  // Playwright's Chromium cannot decode the H.264 film: once play is pressed, report 6 s as played
+  // so the watch-time event has something to send.
+  await page.addInitScript(() => {
+    const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'played');
+    Object.defineProperty(HTMLMediaElement.prototype, 'played', { configurable: true, get() {
+      return window.__filmStarted ? { length: 1, start: () => 0, end: () => 6 } : d.get.call(this);
+    } });
+  });
   // Shopify's preview bar (only on ?preview_theme_id) sits over the cookie banner; hide it in preview runs.
   if (PREVIEW) await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
     const s = document.createElement('style'); s.textContent = '#PBarNextFrameWrapper,#PBarNextFrame{display:none!important}'; document.head.appendChild(s);
@@ -120,6 +128,7 @@ test('robot visitor: every expected event published exactly once', async ({ page
   await page.locator('.lp-video').first().scrollIntoViewIfNeeded();
   await tap('[data-lp-video-play]');
   await once('kevin_video_start', { video_title: 'KEVIN brand film', replay: false }, home);
+  await page.evaluate(() => { window.__filmStarted = true; });
 
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   for (const p of [25, 50, 75]) await once('kevin_scroll_depth', { percent: p }, home);
