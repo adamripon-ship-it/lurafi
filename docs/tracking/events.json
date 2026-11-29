@@ -108,7 +108,7 @@
     {
       "name": "kevin_video_watch_time",
       "ga4_name": "video_watch_time",
-      "when": "The brand film is paused before its end, or the page is hidden while it has been watched (seconds watched).",
+      "when": "The brand film is paused before its end, or, after it has been watched, the visitor clicks a link, hides the tab or leaves the page (seconds watched).",
       "fields": {
         "video_title": "",
         "video_duration": "",
@@ -116,7 +116,7 @@
         "locale": "",
         "replay": "",
         "seconds_watched": "",
-        "trigger": "pause | pagehide"
+        "trigger": "pause | link | hidden | pagehide"
       }
     },
     {

@@ -20,7 +20,7 @@
   - Analytics: publishes Shopify custom events (kevin_video_start,
     kevin_video_progress 25/50/75, kevin_video_complete, kevin_video_cta_click;
     replays send kevin_video_start with replay: true; kevin_video_watch_time carries the
-    seconds watched on pause and when the page is hidden). Sent through
+    seconds watched on pause, on a link click, and when the page is hidden). Sent through
     window.KevinAnalytics.track (assets/kevin-analytics.js, list in docs/tracking/events.json).
   - SEO: VideoObject JSON-LD for the bundled film.
 
@@ -414,6 +414,15 @@
       if (video.currentTime === 0 && !stage.classList.contains('is-ended')) reset();
       // The browser also fires pause right before ended: the end is reported by kevin_video_complete.
       else if (!video.ended) reportWatch('pause');
+    });
+    // Report before the page goes away: a link click or form submit (still early enough for the
+    // pixel to deliver), the tab or app being hidden, and pagehide as the last fallback.
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a[href]')) reportWatch('link');
+    }, true);
+    document.addEventListener('submit', function () { reportWatch('link'); }, true);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') reportWatch('hidden');
     });
     window.addEventListener('pagehide', function () { reportWatch('pagehide'); });
 

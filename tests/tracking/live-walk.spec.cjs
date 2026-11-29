@@ -125,8 +125,11 @@ test('robot visitor: every expected event published exactly once', async ({ page
   for (const p of [25, 50, 75]) await once('kevin_scroll_depth', { percent: p }, home);
   expect(of('kevin_scroll_depth', home).map((e) => e.payload.percent).sort()).toEqual([25, 50, 75]);
 
-  // Configurator
-  await page.goto(url('/pages/configure?plan=buy'));
+  // Configurator: leave the home page the way a visitor does, through a link (the film's watch
+  // time is reported on that click).
+  await page.evaluate(() => { window.__blockNav = false; });
+  await Promise.all([page.waitForURL(/\/pages\/configure/), tap('[data-kevin-label="pricing_buy"]')]);
+  await once('kevin_video_watch_time', { trigger: 'link' }, home);
   const conf = new URL(page.url()).pathname;
   await once('kevin_configurator_view', { plan: 'buy', option: 'buy' }, conf);
   await tap('[data-ke-view]');
