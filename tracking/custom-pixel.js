@@ -43,10 +43,6 @@ function consentState(p) {
 }
 
 gtag('consent', 'default', consentState(privacy));
-const tag = document.createElement('script');
-tag.async = true;
-tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
-document.head.appendChild(tag);
 const STREAM = MEASUREMENT_ID.slice(2); // session cookie is _ga_<id without "G-">
 
 // Reuse the storefront's GA client id and session (cookies _ga and _ga_<id>) so KEVIN
@@ -54,15 +50,34 @@ const STREAM = MEASUREMENT_ID.slice(2); // session cookie is _ga_<id without "G-
 function cookie(name) {
   try { return Promise.resolve(browser.cookie.get(name)).catch(() => ''); } catch (e) { return Promise.resolve(''); }
 }
-const ready = Promise.all([cookie('_ga'), cookie('_ga_' + STREAM)]).then(([ga, gs]) => {
-  const cid = /GA1\.\d+\.(\d+\.\d+)/.exec(ga || '');
+// FIX 5 Dec 2026 (run 3): this pixel runs inside Shopify's hidden frame (/web-pixels@.../sandbox/).
+// Before: if the shop's _ga cookie was not there yet, Google invented a new visitor inside the frame,
+// and automatic events used the frame address, so GA4 showed fake "direct" visits on /web-pixels@...
+// Now: (1) wait for the shop's _ga cookie, and send nothing if it never appears;
+//      (2) tell Google the real page address, so nothing is ever recorded under /web-pixels@...
+const pageDoc = (typeof init !== 'undefined' && init && init.context && init.context.document) || {};
+const pageHref = (pageDoc.location && pageDoc.location.href) || undefined;
+function readIds(triesLeft) {
+  return Promise.all([cookie('_ga'), cookie('_ga_' + STREAM)]).then(([ga, gs]) => {
+    const cid = /GA1\.\d+\.(\d+\.\d+)/.exec(ga || '');
+    if (cid) return [cid, gs];
+    if (triesLeft <= 0) return Promise.reject(new Error('no _ga cookie'));
+    return new Promise((resolve) => setTimeout(resolve, 500)).then(() => readIds(triesLeft - 1));
+  });
+}
+const ready = readIds(12).then(([cid, gs]) => {
   const sid = /GS1\.\d+\.(\d+)/.exec(gs || '') || /GS2\.\d+\.s(\d+)/.exec(gs || '');
-  const cfg = { send_page_view: false };
-  if (cid) cfg.client_id = cid[1];
+  const cfg = { send_page_view: false, client_id: cid[1], page_location: pageHref, page_referrer: pageDoc.referrer, page_title: pageDoc.title };
   if (sid) cfg.session_id = sid[1];
   gtag('js', new Date());
   gtag('config', MEASUREMENT_ID, cfg);
 });
+ready.then(() => {
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
+  document.head.appendChild(tag);
+}).catch(() => {}); // no shop visitor id: stay silent instead of creating a fake visitor
 
 try {
   api.customerPrivacy.subscribe('visitorConsentCollected', (event) => {
@@ -93,7 +108,7 @@ function forward(event) {
     if (value === undefined || value === '') continue;
     params[key === 'option' ? 'kevin_option' : key] = value; // kevin_option keeps the 26 Nov GA4 dimension
   }
-  ready.then(() => gtag('event', EVENTS[event.name], params));
+  ready.then(() => gtag('event', EVENTS[event.name], params)).catch(() => {});
 }
 
 analytics.subscribe("kevin_cta_click", forward);
