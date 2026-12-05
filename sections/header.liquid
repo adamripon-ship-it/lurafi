@@ -26,10 +26,10 @@
   endif
 -%}
 
-<header class="site-header" role="banner" data-theme="dark">
+<header class="site-header" role="banner" data-theme="dark" data-kevin-location="header">
   <div class="site-header__inner">
     <div class="site-header__brand" data-header-zone="brand">
-      <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name | escape }} home">
+      <a href="{{ routes.root_url }}" class="site-header__logo" data-kevin-event="nav_click" data-kevin-label="logo" aria-label="{{ shop.name | escape }} home">
         {% render 'lurafi-logo', class: 'site-header__logo-img' %}
       </a>
     </div>
@@ -38,11 +38,11 @@
       {%- if main_menu != blank and main_menu.links.size > 0 -%}
         {% render 'nav-links', menu: main_menu, link_class: 'site-nav__link', close_menu: false %}
       {%- else -%}
-        <a href="{{ root }}#problem" class="site-nav__link">{{ 'header.why_kevin' | t }}</a>
-        <a href="{{ root }}#product" class="site-nav__link">{{ 'header.product' | t }}</a>
-        <a href="{{ root }}#how-it-works" class="site-nav__link">{{ 'header.how_it_works' | t }}</a>
-        <a href="{{ root }}#app" class="site-nav__link">{{ 'header.app' | t }}</a>
-        <a href="{{ root }}#pricing" class="site-nav__link">{{ 'header.pricing' | t }}</a>
+        <a href="{{ root }}#problem" class="site-nav__link" data-kevin-event="nav_click" data-kevin-label="problem">{{ 'header.why_kevin' | t }}</a>
+        <a href="{{ root }}#product" class="site-nav__link" data-kevin-event="nav_click" data-kevin-label="product">{{ 'header.product' | t }}</a>
+        <a href="{{ root }}#how-it-works" class="site-nav__link" data-kevin-event="nav_click" data-kevin-label="how_it_works">{{ 'header.how_it_works' | t }}</a>
+        <a href="{{ root }}#app" class="site-nav__link" data-kevin-event="nav_click" data-kevin-label="app">{{ 'header.app' | t }}</a>
+        <a href="{{ root }}#pricing" class="site-nav__link" data-kevin-event="nav_click" data-kevin-label="pricing">{{ 'header.pricing' | t }}</a>
       {%- endif -%}
     </nav>
 
@@ -53,11 +53,11 @@
 
       <div class="site-header__actions">
         {%- if customer -%}
-          <a href="{{ routes.account_url }}" class="site-header__account-link">{{ 'header.account' | t }}</a>
+          <a href="{{ routes.account_url }}" class="site-header__account-link" data-kevin-event="nav_click" data-kevin-label="account">{{ 'header.account' | t }}</a>
         {%- else -%}
-          <a href="{{ routes.account_login_url }}" class="site-header__account-link">{{ 'header.log_in' | t }}</a>
+          <a href="{{ routes.account_login_url }}" class="site-header__account-link" data-kevin-event="nav_click" data-kevin-label="account">{{ 'header.log_in' | t }}</a>
         {%- endif -%}
-        <a href="{{ header_cta_url }}" class="btn-apple-primary btn-apple-primary--sm site-header__cta site-header__cta--mobile">
+        <a href="{{ header_cta_url }}" class="btn-apple-primary btn-apple-primary--sm site-header__cta site-header__cta--mobile" data-kevin-event="cta_click" data-kevin-label="header_get_kevin" data-kevin-location="header_mobile">
           {{ header_cta_mobile | escape }}
         </a>
         <button type="button" class="site-header__icon site-header__cart" aria-label="{{ cart_label | escape }}" data-cart-drawer-open>
@@ -72,7 +72,7 @@
             <span></span><span></span><span></span>
           </span>
         </button>
-        <a href="{{ header_cta_url }}" class="btn-apple-primary btn-apple-primary--sm site-header__cta site-header__cta--desktop">
+        <a href="{{ header_cta_url }}" class="btn-apple-primary btn-apple-primary--sm site-header__cta site-header__cta--desktop" data-kevin-event="cta_click" data-kevin-label="header_get_kevin">
           {{ header_cta_desktop | escape }}
         </a>
       </div>
@@ -80,7 +80,7 @@
   </div>
 </header>
 
-<div class="mobile-nav" id="MobileNav" data-open="false" aria-hidden="true" hidden>
+<div class="mobile-nav" id="MobileNav" data-open="false" aria-hidden="true" hidden data-kevin-location="mobile_menu">
   <div class="mobile-nav__backdrop" data-menu-close tabindex="-1" aria-hidden="true"></div>
   <div
     class="mobile-nav__panel"
@@ -91,7 +91,7 @@
     tabindex="-1"
   >
     <div class="mobile-nav__header">
-      <a href="{{ routes.root_url }}" id="MobileNavBrand" class="mobile-nav__brand" data-menu-close aria-label="{{ shop.name | escape }} home">
+      <a href="{{ routes.root_url }}" id="MobileNavBrand" class="mobile-nav__brand" data-menu-close data-kevin-event="nav_click" data-kevin-label="logo" aria-label="{{ shop.name | escape }} home">
         {% render 'lurafi-logo', class: 'mobile-nav__brand-img' %}
       </a>
       <button type="button" class="mobile-nav__close" data-menu-close aria-label="{{ 'accessibility.close_menu' | t }}">
@@ -109,24 +109,24 @@
       {%- if main_menu != blank and main_menu.links.size > 0 -%}
         {% render 'nav-links', menu: main_menu, link_class: 'mobile-nav__link', close_menu: true %}
       {%- else -%}
-        <a href="{{ root }}#problem" class="mobile-nav__link" data-menu-close>{{ 'header.why_kevin' | t }}</a>
-        <a href="{{ root }}#product" class="mobile-nav__link" data-menu-close>{{ 'header.product' | t }}</a>
-        <a href="{{ root }}#how-it-works" class="mobile-nav__link" data-menu-close>{{ 'header.how_it_works' | t }}</a>
-        <a href="{{ root }}#app" class="mobile-nav__link" data-menu-close>{{ 'header.app' | t }}</a>
+        <a href="{{ root }}#problem" class="mobile-nav__link" data-menu-close data-kevin-event="nav_click" data-kevin-label="problem">{{ 'header.why_kevin' | t }}</a>
+        <a href="{{ root }}#product" class="mobile-nav__link" data-menu-close data-kevin-event="nav_click" data-kevin-label="product">{{ 'header.product' | t }}</a>
+        <a href="{{ root }}#how-it-works" class="mobile-nav__link" data-menu-close data-kevin-event="nav_click" data-kevin-label="how_it_works">{{ 'header.how_it_works' | t }}</a>
+        <a href="{{ root }}#app" class="mobile-nav__link" data-menu-close data-kevin-event="nav_click" data-kevin-label="app">{{ 'header.app' | t }}</a>
       {%- endif -%}
       <p class="mobile-nav__group-label">{{ 'header.buy_group' | t }}</p>
-      <a href="{{ root }}#pricing" class="mobile-nav__link" data-menu-close>{{ 'header.pricing' | t }}</a>
+      <a href="{{ root }}#pricing" class="mobile-nav__link" data-menu-close data-kevin-event="nav_click" data-kevin-label="pricing">{{ 'header.pricing' | t }}</a>
       <button type="button" class="mobile-nav__link mobile-nav__cart-link" aria-label="{{ cart_label | escape }}" data-cart-drawer-open data-menu-close>{{ 'header.cart' | t }}{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</button>
       <p class="mobile-nav__group-label">{{ 'header.support' | t }}</p>
-      <a href="{{ root }}#app" class="mobile-nav__link" data-menu-close>{{ 'header.setup_and_app' | t }}</a>
+      <a href="{{ root }}#app" class="mobile-nav__link" data-menu-close data-kevin-event="nav_click" data-kevin-label="setup_and_app">{{ 'header.setup_and_app' | t }}</a>
       {%- if customer -%}
-        <a href="{{ routes.account_url }}" class="mobile-nav__link" data-menu-close>{{ 'header.account' | t }}</a>
+        <a href="{{ routes.account_url }}" class="mobile-nav__link" data-menu-close data-kevin-event="nav_click" data-kevin-label="account">{{ 'header.account' | t }}</a>
       {%- else -%}
-        <a href="{{ routes.account_login_url }}" class="mobile-nav__link" data-menu-close>{{ 'header.log_in' | t }}</a>
+        <a href="{{ routes.account_login_url }}" class="mobile-nav__link" data-menu-close data-kevin-event="nav_click" data-kevin-label="account">{{ 'header.log_in' | t }}</a>
       {%- endif -%}
     </nav>
     <div class="mobile-nav__footer">
-      <a href="{{ header_cta_url }}" class="btn-apple-primary btn-block mobile-nav__buy" data-menu-close>{{ header_cta_desktop | escape }}</a>
+      <a href="{{ header_cta_url }}" class="btn-apple-primary btn-block mobile-nav__buy" data-menu-close data-kevin-event="cta_click" data-kevin-label="menu_buy">{{ header_cta_desktop | escape }}</a>
     </div>
   </div>
 </div>

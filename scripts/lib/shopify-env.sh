@@ -64,10 +64,28 @@ shopify_token_is_placeholder() {
   return 1
 }
 
+# True when the shop accepts the token (Admin API answers 200).
+shopify_token_works() {
+  local store="${SHOPIFY_STORE:-6mzhe1-yf.myshopify.com}"
+  store="${store#https://}"; store="${store%/}"
+  [[ "$(curl -sS -o /dev/null -m 15 -w '%{http_code}' -H "X-Shopify-Access-Token: $1" \
+    "https://${store}/admin/api/2025-01/shop.json" 2>/dev/null)" == "200" ]]
+}
+
 shopify_require_theme_password() {
   shopify_load_dotenv
   local token
   token="$(shopify_theme_password)"
+  # The Dev Dashboard token lasts ~24 h: renew it when it is missing or the shop refuses it.
+  if [[ -n "${SHOPIFY_CLIENT_ID:-}" && -n "${SHOPIFY_CLIENT_SECRET:-}" ]]; then
+    if shopify_token_is_placeholder "${token}" || ! shopify_token_works "${token}"; then
+      local refresh="${LURAFI_ROOT:-$(shopify_env_root)}/scripts/shopify-refresh-admin-token.sh"
+      if [[ -x "${refresh}" ]] && "${refresh}" >/dev/null 2>&1; then
+        shopify_load_dotenv
+        token="$(shopify_theme_password)"
+      fi
+    fi
+  fi
   if shopify_token_is_placeholder "${token}"; then
     echo "Error: set a real Admin API or app automation token in .env (not a placeholder)." >&2
     echo "  SHOPIFY_ADMIN_TOKEN=...  (Dev Dashboard → lurafi → Settings → App automation token)" >&2

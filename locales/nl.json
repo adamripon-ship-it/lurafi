@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "accessibility": {
     "skip_to_text": "Ga naar inhoud",
@@ -36,10 +45,10 @@
     "cs": "🇨🇿 CS"
   },
   "country": {
-    "label": "Country / region"
+    "label": "Country \/ region"
   },
   "region": {
-    "label": "Land / regio",
+    "label": "Land \/ regio",
     "ie": "Ierland",
     "nl": "Nederland",
     "de": "Duitsland",
@@ -161,7 +170,7 @@
     "step_checkout": "Afrekenen",
     "header_eyebrow": "Veilig afrekenen",
     "title": "Je huis lijkt bewoond. Ook als het dat niet is.",
-    "lede": "KEVIN 3 komt in Grey, met de grijze frontcover inbegrepen. Voeg desgewenst extra kleuren toe en reken af — gratis verzending in de hele EU en 30 dagen retour.",
+    "lede": "KEVIN 3.0 komt in Grey, met de grijze frontcover inbegrepen. Voeg desgewenst extra kleuren toe en reken af — gratis verzending in de hele EU en 30 dagen retour.",
     "color_label": "Jouw Kevin",
     "color_prefix": "Kleur:",
     "device_heading": "Jouw Kevin",
@@ -393,8 +402,8 @@
       "overline": "Waarom huizen worden uitgekozen",
       "heading": "Een leeg ogend huis is het makkelijkste doelwit in de straat.",
       "subheading": "Donkere ramen, één lamp op een tijdschakelaar, stilte in de gang — dat checkt een gelegenheidsinbreker in seconden, vanaf de stoep. Kevin laat het tegenovergestelde zien: een huis dat bewoond lijkt en klinkt, of je nu op je werk bent, op vakantie, of vanavond als enige thuis.",
-      "tile_1_title": "Schaduwen die bewegen als mensen",
-      "tile_1_body": "Bewegende silhouetten op de muur of het plafond, zichtbaar door de gordijnen — het teken van leven waar een inbreker naar zoekt voordat hij een huis kiest.",
+      "tile_1_title": "Beweging die laat zien dat er echt iemand thuis is",
+      "tile_1_body": "KEVIN 3.0 bootst dag en nacht een echte bewoner of een heel gezin na. Levensechte, natuurlijke silhouetten bewegen door de kamers en gangen van je huis.",
       "tile_2_title": "Het geluid van een gewone avond",
       "tile_2_body": "Een gesprek, de tv, koken, een hond die blaft bij de deurbel — afgespeeld vanaf het apparaat, zodat er ook van dichtbij duidelijk iemand thuis is.",
       "tile_3_title": "Tijdschakelaars houden niemand voor de gek",
@@ -474,7 +483,7 @@
       "quote": "The small Kevin.3 is unrivalled in that it's an easy-to-use, all-in-one solution that delivers a truly spectacular show.",
       "quote_author": "Michael Restin, Galaxus",
       "quote_source": "Producttest, 9 januari 2026",
-      "quote_url": "https://www.galaxus.ch/en/page/swiss-burglar-deterrent-kevin-third-generation-review-41109"
+      "quote_url": "https:\/\/www.galaxus.ch\/en\/page\/swiss-burglar-deterrent-kevin-third-generation-review-41109"
     },
     "audience": {
       "overline": "Wie Kevin beschermt",
@@ -559,7 +568,7 @@
     "lede": "Belangrijke Mitipi- en Kevin-bronnen op één plek, inclusief AI-leesbare samenvattingen voor AEO en GEO.",
     "primary": "Hoofdpagina’s",
     "homepage": "Startpagina",
-    "configure_buy": "Kevin configureren / kopen",
+    "configure_buy": "Kevin configureren \/ kopen",
     "cart": "Winkelwagen",
     "ai_files": "AI- en LLM-bestanden",
     "short_llm": "Korte LLM-samenvatting",
@@ -568,7 +577,7 @@
     "llm_page": "LLM-pagina",
     "search_sitemaps": "Zoekmachine-sitemaps",
     "shopify_sitemap": "Shopify XML-sitemap",
-    "ai_geo_sitemap": "AI / AEO / GEO XML-sitemap",
+    "ai_geo_sitemap": "AI \/ AEO \/ GEO XML-sitemap",
     "robots": "Robots.txt",
     "human_sitemap": "Sitemap voor mensen",
     "ai_files_hint": "Begin bij het korte LLM-bestand; daarin staat een link naar de volledige samenvatting. Beide staan in sitemap-ai.xml en sitemap.xml.",
@@ -593,7 +602,7 @@
     "contact_heading": "Contact",
     "brand_heading": "Merk",
     "tagline": "Tagline: Aanwezigheid die voorkomt.",
-    "character": "Doelgroep: Huiseigenaren in Zwitserland/Europa die rust willen als ze weg zijn.",
+    "character": "Doelgroep: Huiseigenaren in Zwitserland\/Europa die rust willen als ze weg zijn.",
     "guide": "Gids: Zwitsers ontworpen AI-aanwezigheidssimulatie.",
     "lede": "Zwitserse AI-aanwezigheidssimulatie voor je huis. Als je weg bent, gebruikt Kevin licht, schaduw en geluid zodat je huis bewoond lijkt en klinkt—inbrekers gaan verder.",
     "updated": "Laatst gecontroleerd",
@@ -612,7 +621,7 @@
     "spec_dimensions": "Afmetingen",
     "spec_connectivity": "Connectiviteit",
     "spec_connectivity_value": "Wifi en Bluetooth, alleen voor installatie en updates",
-    "spec_privacy": "Camera / microfoon",
+    "spec_privacy": "Camera \/ microfoon",
     "spec_privacy_value": "Geen; er wordt niets opgenomen, gestreamd of gedeeld",
     "spec_jammer": "Als de wifi wordt gestoord",
     "spec_jammer_value": "Scènes blijven afspelen vanuit de lokale opslag",
@@ -914,5 +923,88 @@
     "quantity_unavailable": "Verlaag het aantal en probeer opnieuw.",
     "selection_price_note": "Prijs voor deze keuze. Bezorging en aanbiedingen voor de hele winkelwagen worden in je winkelwagen bevestigd.",
     "retry_price": "Prijs opnieuw laden"
+  },
+  "contact_hub": {
+    "hero": {
+      "overline": "Contact",
+      "heading": "Praat met de mensen achter KEVIN.",
+      "lede": "Vragen over KEVIN®, je bestelling of de app? Schrijf ons. We staan 7 dagen per week voor je klaar.",
+      "form_link": "Stuur een bericht"
+    },
+    "cards": {
+      "label": "Zo bereik je ons",
+      "support_title": "Support",
+      "support_body": "Hulp bij installatie, de app of je KEVIN.",
+      "question_title": "Stel een vraag",
+      "question_body": "Twijfel je welke KEVIN bij je huis past? Vraag het ons gerust.",
+      "customer_title": "Klantenservice",
+      "customer_body": "Bestellingen, levering, retouren en garantie.",
+      "press_title": "Pers",
+      "press_body": "Foto's, factsheet en interviewaanvragen.",
+      "press_link": "Naar de perspagina"
+    },
+    "locations": {
+      "overline": "Onze vestigingen",
+      "heading": "Je vindt ons in Fribourg, Berlijn en Santa Clara.",
+      "sub": "Hoofdkantoor in Zwitserland, met teams voor de EU en Noord-Amerika.",
+      "role_hq": "Hoofdkantoor",
+      "role_eu": "EU-markt",
+      "role_na": "Noord-Amerika",
+      "country_ch": "Zwitserland",
+      "country_de": "Duitsland",
+      "country_us": "VS",
+      "register": "Handelsregister",
+      "vat": "Btw-nummer",
+      "directions": "Routebeschrijving"
+    },
+    "form": {
+      "overline": "Schrijf ons",
+      "statement": "Vertel ons waarmee we je kunnen helpen. Je bericht gaat rechtstreeks naar onze teams in Fribourg, Berlijn en Santa Clara.",
+      "prefer_email": "Liever per e-mail?",
+      "success": "Bedankt! Je bericht is onderweg. We nemen zo snel mogelijk contact met je op.",
+      "error": "Controleer de gemarkeerde velden.",
+      "name": "Je naam",
+      "email": "E-mailadres",
+      "order": "Bestelnummer",
+      "optional": "optioneel",
+      "topic": "Waar gaat het over?",
+      "topic_order": "Bestelling & levering",
+      "topic_setup": "Installatie & app",
+      "topic_warranty": "Garantie & reparatie",
+      "topic_other": "Iets anders",
+      "message": "Je bericht",
+      "consent": "Ik ga ermee akkoord dat Mitipi mijn gegevens gebruikt om op mijn bericht te reageren. Meer hierover in ons",
+      "privacy": "Privacybeleid",
+      "send": "Versturen"
+    },
+    "faq": {
+      "overline": "Veelgestelde vragen",
+      "heading": "Snel antwoord voordat je ons schrijft.",
+      "sub": "Bestellen, installatie en garantie in een paar regels.",
+      "q1": "Hoe bestel ik KEVIN?",
+      "a1": "Kies een frontcover op de configuratiepagina en betaal via de beveiligde checkout. Verzending is gratis in de EU, Zwitserland, Liechtenstein, Noorwegen en IJsland.",
+      "q2": "Ik heb hulp nodig bij de plaatsing of de app.",
+      "a2": "Lees eerst de installatiegids. Twijfel je nog? Mail ons een foto van de kamer en het raam, dan vertellen we je waar KEVIN het best werkt.",
+      "q3": "Mijn KEVIN werkt niet meer.",
+      "a3": "KEVIN heeft 3 jaar Zwitserse garantie. Mail ons het serienummer aan de onderkant van het apparaat en een korte omschrijving, dan regelen we een reparatie of vervanging.",
+      "q4": "Pers- of partneraanvraag?",
+      "a4": "Productfoto's, een factsheet en interviewaanvragen vind je op onze perspagina.",
+      "q5": "Waar blijft mijn bestelling?",
+      "a5": "Je ontvangt de orderbevestiging en het trackingnummer per e-mail zodra KEVIN verzonden is. Retourneren kan binnen 30 dagen.",
+      "q6": "Hoe werkt een garantiereparatie?",
+      "a6": "Stuur ons het serienummer en een korte omschrijving van het probleem. We laten je weten wat de volgende stap is, meestal een reparatie of een vervangend toestel."
+    },
+    "still": {
+      "title": "Nog vragen?",
+      "body": "Vind je het antwoord niet? Ons team helpt je graag verder.",
+      "button": "Stel een vraag"
+    },
+    "marquee": "Bedankt voor je bezoek",
+    "cta": {
+      "heading": "Klaar om te kopen?",
+      "sub": "Kies een frontcover en ga verder naar de beveiligde checkout.",
+      "primary": "KEVIN 3.0 samenstellen & kopen",
+      "secondary": "Lees de installatiegids"
+    }
   }
 }

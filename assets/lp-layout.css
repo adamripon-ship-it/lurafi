@@ -597,3 +597,14 @@
     grid-row: 1 / span 2;
   }
 }
+
+/* Phone tap target: the 36px teaser toggle answers to touches in a 44px
+   circle; the drawn button is unchanged. */
+@media (max-width: 767px) {
+  .lp-video__teaser-toggle::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 999px;
+  }
+}

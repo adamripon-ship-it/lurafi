@@ -9,5 +9,5 @@
   assign link_label = label_key | t
 -%}
 {%- if page_obj -%}
-  <li><a href="{{ page_obj.url }}">{{ link_label }}</a></li>
+  <li><a href="{{ page_obj.url }}" data-kevin-event="nav_click" data-kevin-label="{{ page_handle | escape }}">{{ link_label }}</a></li>
 {%- endif -%}

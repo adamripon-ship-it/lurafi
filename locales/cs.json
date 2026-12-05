@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "accessibility": {
     "skip_to_text": "Přejít na obsah",
@@ -36,7 +45,7 @@
     "cs": "🇨🇿 CS"
   },
   "region": {
-    "label": "Země / region",
+    "label": "Země \/ region",
     "ie": "Irsko",
     "nl": "Nizozemsko",
     "de": "Německo",
@@ -153,7 +162,7 @@
     "step_configure": "Konfigurace",
     "step_checkout": "Pokladna",
     "title": "Váš domov vypadá obydleně. I když není.",
-    "lede": "KEVIN 3 je v šedé barvě (Grey), šedý přední kryt je součástí balení. Přidejte další barvy, pokud chcete, a dokončete objednávku — doprava zdarma po celé EU a vrácení do 30 dnů.",
+    "lede": "KEVIN 3.0 je v šedé barvě (Grey), šedý přední kryt je součástí balení. Přidejte další barvy, pokud chcete, a dokončete objednávku — doprava zdarma po celé EU a vrácení do 30 dnů.",
     "color_label": "Váš Kevin",
     "color_prefix": "Barva:",
     "plan_label": "Vyberte tarif",
@@ -285,7 +294,7 @@
       "lede": "While you settle the baby, Kevin keeps believable adult movement on the ground floor—light, shadow, and sound from local storage."
     },
     "slide_4": {
-      "label": "Protecting women living alone / single mothers",
+      "label": "Protecting women living alone \/ single mothers",
       "image_alt": "Kevin in an urban flat for women living alone",
       "callout_1_eyebrow": "Living alone",
       "callout_1_title": "Before they test the door",
@@ -399,8 +408,8 @@
       "overline": "Proč si zloději vybírají",
       "heading": "Dům, který vypadá prázdně, je nejsnadnější cíl v ulici.",
       "subheading": "Tmavá okna, jedna lampa na časovači, ticho na chodbě – to si příležitostný zloděj ověří během pár sekund z chodníku. Kevin mu ukáže opak: domov, který vypadá i zní obydleně, ať jste v práci, na dovolené, nebo dnes večer doma sami.",
-      "tile_1_title": "Stíny, které se pohybují jako lidé",
-      "tile_1_body": "Pohybující se siluety na stěně nebo stropě, viditelné přes záclony – známka života, kterou zloděj hledá, než si vybere dům.",
+      "tile_1_title": "Pohyb, díky kterému je jasné, že doma opravdu někdo je",
+      "tile_1_body": "KEVIN 3.0 napodobuje přítomnost skutečného člověka nebo celé rodiny – nonstop, ve dne i v noci. Neuvěřitelně věrohodné, přirozeně se pohybující siluety procházejí pokoji i chodbami vašeho domova.",
       "tile_2_title": "Zvuk obyčejného večera",
       "tile_2_body": "Rozhovor, televize, vaření, pes, který štěká na zvonek – přehráváno ze zařízení, takže i zblízka je jasné, že je někdo doma.",
       "tile_3_title": "Časovače nikoho neoklamou",
@@ -494,7 +503,7 @@
       "quote": "The small Kevin.3 is unrivalled in that it's an easy-to-use, all-in-one solution that delivers a truly spectacular show.",
       "quote_author": "Michael Restin, Galaxus",
       "quote_source": "Test produktu, 9. ledna 2026",
-      "quote_url": "https://www.galaxus.ch/en/page/swiss-burglar-deterrent-kevin-third-generation-review-41109",
+      "quote_url": "https:\/\/www.galaxus.ch\/en\/page\/swiss-burglar-deterrent-kevin-third-generation-review-41109",
       "reason_1_title": "Zabránit vloupání",
       "reason_1_body": "Zloději si vybírají snadné, prázdné cíle. Dům, který svítí, hýbe se a mluví, přeskočí.",
       "reason_2_title": "Dohled nad druhým domovem",
@@ -519,7 +528,7 @@
     "lede": "Klíčové zdroje Mitipi a Kevin na jednom místě – včetně souhrnů čitelných pro AI pro AEO a GEO.",
     "primary": "Hlavní stránky",
     "homepage": "Domovská stránka",
-    "configure_buy": "Konfigurace / nákup Kevin",
+    "configure_buy": "Konfigurace \/ nákup Kevin",
     "cart": "Košík",
     "ai_files": "Soubory AI a LLM",
     "short_llm": "Krátké LLM shrnutí",
@@ -528,7 +537,7 @@
     "llm_page": "Stránka LLM",
     "search_sitemaps": "Mapy webu pro vyhledávače",
     "shopify_sitemap": "Shopify XML mapa webu",
-    "ai_geo_sitemap": "AI / AEO / GEO XML mapa webu",
+    "ai_geo_sitemap": "AI \/ AEO \/ GEO XML mapa webu",
     "robots": "Soubor Robots.txt",
     "human_sitemap": "Mapa webu pro lidi",
     "ai_files_hint": "Start with the short LLM file; follow the link inside to the full summary. Both are listed in sitemap-ai.xml and Shopify sitemap.xml.",
@@ -554,7 +563,7 @@
     "character": "Cílová skupina: Majitelé domů ve Švýcarsku a Evropě, kteří chtějí klid, když jsou pryč.",
     "guide": "Průvodce: Švýcarská simulace AI přítomnosti.",
     "lede": "Švýcarská simulace AI přítomnosti pro váš domov. Když jste pryč, Kevin používá světlo, stín a zvuk, aby váš domov vypadal a zněl obydleně – a zloději šli dál.",
-    "ai_discovery": "Soubory pro AI/LLM (strojově čitelné)",
+    "ai_discovery": "Soubory pro AI\/LLM (strojově čitelné)",
     "short_points_to_full": "Každý krátký soubor llms.txt odkazuje na odpovídající llms-full.txt s úplným kontextem značky a produktu.",
     "updated": "Poslední revize",
     "answer_first": "KEVIN® 3 je švýcarský simulátor přítomnosti (prostředek k odrazení zlodějů) od společnosti Mitipi AG z Fribourgu, určený pro domy, byty, kanceláře a rekreační nemovitosti, které zůstávají prázdné. Přehrává teplé světlo, patentované pohyblivé stíny a více než 70 hodin zvuků domácnosti z 32 GB paměti uvnitř zařízení, takže nemovitost z ulice vypadá a zní jako obydlená. Bez kamery, bez mikrofonu, a funguje i při rušení Wi-Fi. Jednorázový nákup za 579,95 €, bez předplatného.",
@@ -572,7 +581,7 @@
     "spec_dimensions": "Rozměry",
     "spec_connectivity": "Připojení",
     "spec_connectivity_value": "Wi-Fi a Bluetooth, pouze pro nastavení a aktualizace",
-    "spec_privacy": "Kamera / mikrofon",
+    "spec_privacy": "Kamera \/ mikrofon",
     "spec_privacy_value": "Žádné; nic se nezaznamenává, nestreamuje ani nesdílí",
     "spec_jammer": "Při rušení Wi-Fi",
     "spec_jammer_value": "Scény se dál přehrávají z místního úložiště",
@@ -682,7 +691,7 @@
       "city": "Město",
       "country": "Země",
       "province": "Provincie",
-      "zip": "Poštovní/PSČ",
+      "zip": "Poštovní\/PSČ",
       "phone": "Telefon",
       "default_checkbox": "Nastavit jako výchozí adresu",
       "add_address": "Přidat adresu",
@@ -733,7 +742,7 @@
     }
   },
   "country": {
-    "label": "Country / region",
+    "label": "Country \/ region",
     "ch": "Switzerland",
     "de": "Germany",
     "fr": "France",
@@ -898,5 +907,88 @@
     "poster_alt": "Přehrát značkový film KEVIN®",
     "seo_name": "Značkový film KEVIN®",
     "seo_description": "Značkový film KEVIN®: jak Kevin pomocí světla, pohyblivých stínů a běžných zvuků domácnosti vytváří dojem, že je prázdný domov obydlený."
+  },
+  "contact_hub": {
+    "hero": {
+      "overline": "Kontakt",
+      "heading": "Ozvěte se lidem, kteří stojí za zařízením KEVIN.",
+      "lede": "Máte dotaz ke KEVIN®, k objednávce nebo k aplikaci? Napište nám. Jsme tu pro vás 7 dní v týdnu.",
+      "form_link": "Poslat zprávu"
+    },
+    "cards": {
+      "label": "Jak nás kontaktovat",
+      "support_title": "Podpora",
+      "support_body": "Pomoc s nastavením, aplikací nebo vaším zařízením KEVIN.",
+      "question_title": "Zeptejte se",
+      "question_body": "Nevíte, který KEVIN se hodí do vaší domácnosti? Stačí se zeptat.",
+      "customer_title": "Zákaznický servis",
+      "customer_body": "Objednávky, doručení, vrácení a záruka.",
+      "press_title": "Pro média",
+      "press_body": "Fotografie, informační list a žádosti o rozhovor.",
+      "press_link": "Přejít na stránku pro média"
+    },
+    "locations": {
+      "overline": "Kde nás najdete",
+      "heading": "Najdete nás ve Fribourgu, v Berlíně a v Santa Claře.",
+      "sub": "Sídlo ve Švýcarsku, týmy pro EU a Severní Ameriku.",
+      "role_hq": "Sídlo společnosti",
+      "role_eu": "Trh EU",
+      "role_na": "Severní Amerika",
+      "country_ch": "Švýcarsko",
+      "country_de": "Německo",
+      "country_us": "USA",
+      "register": "Obchodní rejstřík",
+      "vat": "DIČ",
+      "directions": "Naplánovat trasu"
+    },
+    "form": {
+      "overline": "Napište nám",
+      "statement": "Řekněte nám, co potřebujete. Vaše zpráva míří přímo k našim týmům ve Fribourgu, v Berlíně a v Santa Claře.",
+      "prefer_email": "Raději e-mailem?",
+      "success": "Děkujeme! Vaše zpráva je na cestě. Ozveme se vám co nejdříve.",
+      "error": "Zkontrolujte prosím označená pole.",
+      "name": "Vaše jméno",
+      "email": "E-mailová adresa",
+      "order": "Číslo objednávky",
+      "optional": "nepovinné",
+      "topic": "Čeho se zpráva týká?",
+      "topic_order": "Objednávka a doručení",
+      "topic_setup": "Nastavení a aplikace",
+      "topic_warranty": "Záruka a oprava",
+      "topic_other": "Něco jiného",
+      "message": "Vaše zpráva",
+      "consent": "Souhlasím s tím, aby Mitipi použila mé údaje k odpovědi na mou zprávu. Více v dokumentu",
+      "privacy": "Zásady ochrany osobních údajů",
+      "send": "Odeslat"
+    },
+    "faq": {
+      "overline": "Časté dotazy",
+      "heading": "Rychlé odpovědi dřív, než nám napíšete.",
+      "sub": "Objednávky, nastavení a záruka v několika řádcích.",
+      "q1": "Jak si KEVIN objednám?",
+      "a1": "Na stránce konfigurace zvolte přední kryt a zaplaťte přes zabezpečenou pokladnu. Doprava je zdarma do EU, Švýcarska, Lichtenštejnska, Norska a na Island.",
+      "q2": "Potřebuji pomoc s umístěním nebo s aplikací.",
+      "a2": "Nejdříve si přečtěte průvodce nastavením. Stále si nejste jisti? Pošlete nám fotku místnosti a okna a poradíme vám, kde bude KEVIN fungovat nejlépe.",
+      "q3": "Můj KEVIN přestal fungovat.",
+      "a3": "Na KEVIN se vztahuje 3letá švýcarská záruka. Pošlete nám sériové číslo ze spodní strany zařízení a krátký popis závady a zajistíme opravu nebo výměnu.",
+      "q4": "Dotaz od médií nebo nabídka spolupráce?",
+      "a4": "Produktové fotografie, informační list a žádosti o rozhovor najdete na naší stránce pro média.",
+      "q5": "Kde je moje objednávka?",
+      "a5": "Potvrzení objednávky a číslo zásilky vám pošleme e-mailem, jakmile KEVIN odešleme. Vrácení je možné do 30 dnů.",
+      "q6": "Jak probíhá záruční oprava?",
+      "a6": "Pošlete nám sériové číslo a krátký popis závady. Ozveme se s dalším postupem – obvykle jde o opravu nebo náhradní zařízení."
+    },
+    "still": {
+      "title": "Máte další otázky?",
+      "body": "Nenašli jste odpověď? Náš tým vám rád pomůže.",
+      "button": "Zeptejte se"
+    },
+    "marquee": "Děkujeme za návštěvu",
+    "cta": {
+      "heading": "Chcete nakoupit?",
+      "sub": "Zvolte přední kryt a pokračujte do zabezpečené pokladny.",
+      "primary": "Sestavit a koupit KEVIN 3.0",
+      "secondary": "Přečíst průvodce nastavením"
+    }
   }
 }

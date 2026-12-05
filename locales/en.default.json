@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "accessibility": {
     "skip_to_text": "Skip to content",
@@ -36,10 +45,10 @@
     "cs": "🇨🇿 CS"
   },
   "country": {
-    "label": "Country / region"
+    "label": "Country \/ region"
   },
   "region": {
-    "label": "Country / region",
+    "label": "Country \/ region",
     "ie": "Ireland",
     "nl": "Netherlands",
     "de": "Germany",
@@ -157,7 +166,7 @@
     "step_checkout": "Checkout",
     "header_eyebrow": "Secure checkout",
     "title": "Your home looks lived-in. Even when it isn’t.",
-    "lede": "KEVIN 3 comes in Grey with the Grey front cover included. Add more colours if you like, then check out — free shipping across the EU and 30-day returns.",
+    "lede": "KEVIN 3.0 comes in Grey with the Grey front cover included. Add more colours if you like, then check out — free shipping across the EU and 30-day returns.",
     "color_label": "Your Kevin",
     "color_prefix": "Colour:",
     "device_heading": "Your Kevin",
@@ -375,7 +384,8 @@
     "hero": {
       "eyebrow": "Smart. Secure. Swiss.",
       "headline": "Keeping burglars and predators away from the people you love.",
-      "lede": "For parents, or anyone living alone. KEVIN 3.0 makes an empty home look lived-in, and a person living alone look like they aren't, deterring burglars and follow-home predators before they enter.",
+      "headline_accent": "away",
+      "lede": "KEVIN 3.0 fills your empty home with natural life,\nso from the street, your house always looks full.\nCameras just record a crime. Alarms only sound after someone breaks in.\nKEVIN 3.0 stops the attempt.",
       "cta_primary_label": "Configure & buy Kevin",
       "cta_primary_url": "",
       "cta_secondary_label": "See how it works",
@@ -403,8 +413,8 @@
       "overline": "Why homes get picked",
       "heading": "An empty-looking home is the easiest target on the street.",
       "subheading": "Dark windows, one lamp on a timer, silence in the hallway — that is what an opportunist checks in seconds, from the pavement. Kevin gives them the opposite: a home that looks and sounds lived-in, whether you are at work, on holiday, or the only one at home tonight.",
-      "tile_1_title": "Shadows that move like people",
-      "tile_1_body": "Moving human silhouettes on the wall or ceiling, visible through the curtains — the sign of life a burglar looks for before choosing a house.",
+      "tile_1_title": "Movement that proves someone is really home",
+      "tile_1_body": "KEVIN 3.0 simulates a real person or family at home, 24/7. Extremely realistic, natural silhouette movement throughout your home's rooms and hallways.",
       "tile_2_title": "The sound of a normal evening",
       "tile_2_body": "Conversation, a TV, cooking, a dog that barks at the doorbell — played from the device, so even up close someone is clearly home.",
       "tile_3_title": "Timers fool no one",
@@ -484,7 +494,7 @@
       "quote": "The small Kevin.3 is unrivalled in that it's an easy-to-use, all-in-one solution that delivers a truly spectacular show.",
       "quote_author": "Michael Restin, Galaxus",
       "quote_source": "Product test, 9 January 2026",
-      "quote_url": "https://www.galaxus.ch/en/page/swiss-burglar-deterrent-kevin-third-generation-review-41109"
+      "quote_url": "https:\/\/www.galaxus.ch\/en\/page\/swiss-burglar-deterrent-kevin-third-generation-review-41109"
     },
     "audience": {
       "overline": "Who Kevin protects",
@@ -543,7 +553,7 @@
     "lede": "Key Mitipi and Kevin resources in one place, including AI-readable summaries for AEO and GEO discovery.",
     "primary": "Primary pages",
     "homepage": "Homepage",
-    "configure_buy": "Configure / buy Kevin",
+    "configure_buy": "Configure \/ buy Kevin",
     "cart": "Cart",
     "ai_files": "AI and LLM files",
     "short_llm": "Short LLM summary",
@@ -552,14 +562,14 @@
     "llm_page": "LLM page",
     "search_sitemaps": "Search engine sitemaps",
     "shopify_sitemap": "Shopify XML sitemap",
-    "ai_geo_sitemap": "AI / AEO / GEO XML sitemap",
+    "ai_geo_sitemap": "AI \/ AEO \/ GEO XML sitemap",
     "robots": "Robots.txt discovery file",
     "human_sitemap": "Human-readable sitemap",
     "ai_files_hint": "Start with the short LLM file; follow the link inside to the full summary. Both are listed in sitemap-ai.xml and Shopify sitemap.xml.",
     "llms_points_to_full": "links to full summary"
   },
   "llms_page": {
-    "ai_discovery": "AI / LLM machine-readable files",
+    "ai_discovery": "AI \/ LLM machine-readable files",
     "short_points_to_full": "Each short llms.txt file links to its matching llms-full.txt for complete brand and product context.",
     "oneliner": "Kevin® simulates human presence with Swiss AI—light, shadow, and sound—so your home looks lived-in and burglars move on.",
     "what_we_sell": "What we sell",
@@ -590,7 +600,7 @@
     "spec_dimensions": "Dimensions",
     "spec_connectivity": "Connectivity",
     "spec_connectivity_value": "Wi-Fi and Bluetooth, used for setup and updates only",
-    "spec_privacy": "Camera / microphone",
+    "spec_privacy": "Camera \/ microphone",
     "spec_privacy_value": "None; nothing is recorded, streamed or shared",
     "spec_jammer": "When Wi-Fi is jammed",
     "spec_jammer_value": "Scenes keep playing from local storage",
@@ -706,7 +716,7 @@
       "city": "City",
       "country": "Country",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Postal\/ZIP code",
       "phone": "Phone",
       "default_checkbox": "Set as default address",
       "add_address": "Add address",
@@ -898,5 +908,88 @@
     "quantity_unavailable": "Reduce this quantity and try again.",
     "selection_price_note": "Price for this selection. Delivery and any cart-wide offers are confirmed in your cart.",
     "retry_price": "Refresh price"
+  },
+  "contact_hub": {
+    "hero": {
+      "overline": "Contact",
+      "heading": "Talk to the people who build KEVIN.",
+      "lede": "Questions about KEVIN®, your order or the app? Write to us. We're here for you 7 days a week.",
+      "form_link": "Send a message"
+    },
+    "cards": {
+      "label": "Ways to reach us",
+      "support_title": "Support",
+      "support_body": "Help with setup, the app or your KEVIN.",
+      "question_title": "Ask a question",
+      "question_body": "Not sure which KEVIN fits your home? Just ask.",
+      "customer_title": "Customer support",
+      "customer_body": "Orders, delivery, returns and warranty.",
+      "press_title": "Press",
+      "press_body": "Photos, fact sheet and interview requests.",
+      "press_link": "Visit the press page"
+    },
+    "locations": {
+      "overline": "Our locations",
+      "heading": "Find us in Fribourg, Berlin and Santa Clara.",
+      "sub": "Headquartered in Switzerland, with teams for the EU and North America.",
+      "role_hq": "Headquarters",
+      "role_eu": "EU market",
+      "role_na": "North America",
+      "country_ch": "Switzerland",
+      "country_de": "Germany",
+      "country_us": "USA",
+      "register": "Commercial register",
+      "vat": "VAT ID",
+      "directions": "Get directions"
+    },
+    "form": {
+      "overline": "Write to us",
+      "statement": "Tell us what you need. Your message goes straight to our teams in Fribourg, Berlin and Santa Clara.",
+      "prefer_email": "Prefer email?",
+      "success": "Thank you! Your message is on its way. We'll get back to you as soon as we can.",
+      "error": "Please check the highlighted fields.",
+      "name": "Your name",
+      "email": "Email address",
+      "order": "Order number",
+      "optional": "optional",
+      "topic": "What is it about?",
+      "topic_order": "Order & delivery",
+      "topic_setup": "Setup & app",
+      "topic_warranty": "Warranty & repair",
+      "topic_other": "Something else",
+      "message": "Your message",
+      "consent": "I agree that Mitipi may use my details to reply to my message. More in our",
+      "privacy": "Privacy policy",
+      "send": "Send"
+    },
+    "faq": {
+      "overline": "Common questions",
+      "heading": "Quick answers before you write.",
+      "sub": "Orders, setup and warranty in a few lines.",
+      "q1": "How do I order KEVIN?",
+      "a1": "Choose a front cover on the configure page and pay through secure checkout. Shipping is free across the EU, Switzerland, Liechtenstein, Norway and Iceland.",
+      "q2": "I need help with placement or the app.",
+      "a2": "Read the setup guide first. Still unsure? Email us a photo of the room and the window and we'll tell you where KEVIN works best.",
+      "q3": "My KEVIN stopped working.",
+      "a3": "KEVIN has a 3-year Swiss warranty. Email us the serial number from the bottom of the device and a short description, and we'll arrange a repair or replacement.",
+      "q4": "Press or partnership request?",
+      "a4": "Product photos, a fact sheet and interview requests are on our press page.",
+      "q5": "Where is my order?",
+      "a5": "Order confirmations and tracking numbers are sent by email as soon as KEVIN ships. Returns are accepted within 30 days.",
+      "q6": "How do warranty repairs work?",
+      "a6": "Send us the serial number and a short description of the fault. We reply with the next step, usually a repair or a replacement unit."
+    },
+    "still": {
+      "title": "Still have questions?",
+      "body": "Can't find the answer you're looking for? Our team is happy to help.",
+      "button": "Ask a question"
+    },
+    "marquee": "Thanks for visiting",
+    "cta": {
+      "heading": "Ready to buy?",
+      "sub": "Choose a front cover and continue to secure checkout.",
+      "primary": "Configure & buy KEVIN 3.0",
+      "secondary": "Read the setup guide"
+    }
   }
 }
