@@ -153,7 +153,7 @@
     "step_configure": "Konfigurieren",
     "step_checkout": "Kasse",
     "title": "Ihr Zuhause wirkt bewohnt. Auch wenn es das nicht ist.",
-    "lede": "KEVIN 3 kommt in Grey, das graue Frontcover ist inklusive. Fügen Sie bei Bedarf weitere Farben hinzu und schließen Sie die Bestellung ab — kostenloser Versand in die gesamte EU, 30 Tage Rückgaberecht.",
+    "lede": "KEVIN 3.0 kommt in Grey, das graue Frontcover ist inklusive. Fügen Sie bei Bedarf weitere Farben hinzu und schließen Sie die Bestellung ab — kostenloser Versand in die gesamte EU, 30 Tage Rückgaberecht.",
     "color_label": "Dein Kevin",
     "color_prefix": "Farbe:",
     "plan_label": "Tarif wählen",
@@ -399,8 +399,8 @@
       "overline": "Warum Häuser ausgewählt werden",
       "heading": "Ein leer wirkendes Zuhause ist das leichteste Ziel in der Straße.",
       "subheading": "Dunkle Fenster, eine Lampe an der Zeitschaltuhr, Stille im Flur – das prüft ein Gelegenheitstäter in Sekunden vom Gehweg aus. Kevin zeigt ihm das Gegenteil: ein Zuhause, das bewohnt aussieht und klingt – ob Sie bei der Arbeit sind, im Urlaub oder heute Abend allein zu Hause.",
-      "tile_1_title": "Schatten, die sich wie Menschen bewegen",
-      "tile_1_body": "Bewegte Silhouetten an Wand oder Decke, sichtbar durch die Vorhänge – das Lebenszeichen, nach dem ein Einbrecher sucht, bevor er ein Haus auswählt.",
+      "tile_1_title": "Bewegung, die zeigt: Hier ist wirklich jemand zu Hause",
+      "tile_1_body": "KEVIN 3.0 simuliert rund um die Uhr die Anwesenheit einer echten Person oder einer ganzen Familie. Täuschend echte, natürliche Silhouetten bewegen sich durch die Räume und Flure Ihres Zuhauses.",
       "tile_2_title": "Der Klang eines normalen Abends",
       "tile_2_body": "Gespräche, der Fernseher, Kochen, ein Hund, der an der Haustür bellt – abgespielt vom Gerät, sodass auch aus der Nähe eindeutig jemand zu Hause ist.",
       "tile_3_title": "Zeitschaltuhren täuschen niemanden",
@@ -898,5 +898,88 @@
     "poster_alt": "Den KEVIN®-Markenfilm ansehen",
     "seo_name": "KEVIN®-Markenfilm",
     "seo_description": "Der KEVIN®-Markenfilm: wie Kevin mit Licht, bewegten Schatten und alltäglichen Haushaltsgeräuschen ein leeres Zuhause bewohnt wirken lässt."
+  },
+  "contact_hub": {
+    "hero": {
+      "overline": "Kontakt",
+      "heading": "Sprechen Sie mit den Menschen hinter KEVIN.",
+      "lede": "Fragen zu KEVIN®, Ihrer Bestellung oder der App? Schreiben Sie uns. Wir sind 7 Tage die Woche für Sie da.",
+      "form_link": "Nachricht senden"
+    },
+    "cards": {
+      "label": "So erreichen Sie uns",
+      "support_title": "Support",
+      "support_body": "Hilfe bei Einrichtung, App oder Ihrem KEVIN.",
+      "question_title": "Frage stellen",
+      "question_body": "Unsicher, welcher KEVIN zu Ihrem Zuhause passt? Fragen Sie uns einfach.",
+      "customer_title": "Kundenservice",
+      "customer_body": "Bestellung, Lieferung, Rückgabe und Garantie.",
+      "press_title": "Presse",
+      "press_body": "Bilder, Factsheet und Interviewanfragen.",
+      "press_link": "Zum Pressebereich"
+    },
+    "locations": {
+      "overline": "Unsere Standorte",
+      "heading": "Sie finden uns in Fribourg, Berlin und Santa Clara.",
+      "sub": "Hauptsitz in der Schweiz, mit Teams für die EU und Nordamerika.",
+      "role_hq": "Hauptsitz",
+      "role_eu": "EU-Markt",
+      "role_na": "Nordamerika",
+      "country_ch": "Schweiz",
+      "country_de": "Deutschland",
+      "country_us": "USA",
+      "register": "Handelsregister",
+      "vat": "USt-IdNr.",
+      "directions": "Route planen"
+    },
+    "form": {
+      "overline": "Schreiben Sie uns",
+      "statement": "Sagen Sie uns, was Sie brauchen. Ihre Nachricht geht direkt an unsere Teams in Fribourg, Berlin und Santa Clara.",
+      "prefer_email": "Lieber per E-Mail?",
+      "success": "Vielen Dank! Ihre Nachricht ist unterwegs. Wir melden uns so schnell wie möglich bei Ihnen.",
+      "error": "Bitte prüfen Sie die markierten Felder.",
+      "name": "Ihr Name",
+      "email": "E-Mail-Adresse",
+      "order": "Bestellnummer",
+      "optional": "optional",
+      "topic": "Worum geht es?",
+      "topic_order": "Bestellung & Lieferung",
+      "topic_setup": "Einrichtung & App",
+      "topic_warranty": "Garantie & Reparatur",
+      "topic_other": "Etwas anderes",
+      "message": "Ihre Nachricht",
+      "consent": "Ich bin einverstanden, dass Mitipi meine Angaben zur Beantwortung meiner Nachricht verwendet. Mehr dazu in unserer",
+      "privacy": "Datenschutzerklärung",
+      "send": "Senden"
+    },
+    "faq": {
+      "overline": "Häufige Fragen",
+      "heading": "Schnelle Antworten, bevor Sie schreiben.",
+      "sub": "Bestellung, Einrichtung und Garantie in wenigen Zeilen.",
+      "q1": "Wie bestelle ich KEVIN?",
+      "a1": "Wählen Sie auf der Konfigurationsseite ein Frontcover und bezahlen Sie über den sicheren Checkout. Der Versand ist kostenlos in die EU, die Schweiz, nach Liechtenstein, Norwegen und Island.",
+      "q2": "Ich brauche Hilfe bei der Platzierung oder der App.",
+      "a2": "Lesen Sie zuerst die Einrichtungsanleitung. Noch unsicher? Schicken Sie uns ein Foto von Raum und Fenster – wir sagen Ihnen, wo KEVIN am besten wirkt.",
+      "q3": "Mein KEVIN funktioniert nicht mehr.",
+      "a3": "KEVIN hat 3 Jahre Schweizer Garantie. Senden Sie uns die Seriennummer von der Geräteunterseite und eine kurze Beschreibung – wir kümmern uns um Reparatur oder Ersatz.",
+      "q4": "Presse- oder Partneranfrage?",
+      "a4": "Produktbilder, Factsheet und Interviewanfragen finden Sie in unserem Pressebereich.",
+      "q5": "Wo ist meine Bestellung?",
+      "a5": "Bestellbestätigung und Sendungsnummer erhalten Sie per E-Mail, sobald KEVIN versendet wird. Rücksendungen sind innerhalb von 30 Tagen möglich.",
+      "q6": "Wie läuft eine Garantiereparatur ab?",
+      "a6": "Senden Sie uns die Seriennummer und eine kurze Fehlerbeschreibung. Wir melden uns mit dem nächsten Schritt – meist eine Reparatur oder ein Ersatzgerät."
+    },
+    "still": {
+      "title": "Noch Fragen?",
+      "body": "Sie finden nicht die passende Antwort? Unser Team hilft Ihnen gerne weiter.",
+      "button": "Frage stellen"
+    },
+    "marquee": "Danke für Ihren Besuch",
+    "cta": {
+      "heading": "Bereit zum Kauf?",
+      "sub": "Wählen Sie ein Frontcover und gehen Sie weiter zum sicheren Checkout.",
+      "primary": "KEVIN 3.0 konfigurieren & kaufen",
+      "secondary": "Zur Einrichtungsanleitung"
+    }
   }
 }

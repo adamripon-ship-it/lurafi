@@ -9,6 +9,8 @@
     <a
       href="{{ link.url }}"
       class="{{ link_class }}"
+      data-kevin-event="nav_click"
+      data-kevin-label="{{ link.handle | escape }}"
       {%- if close_menu -%} data-menu-close{%- endif -%}
     >
       {{ link.title | escape }}

@@ -81,7 +81,24 @@
     else form.submit();
   }
 
+  function kevinTrack(name, params) {
+    try {
+      if (window.KevinAnalytics && typeof window.KevinAnalytics.track === 'function') window.KevinAnalytics.track(name, params);
+    } catch (e) { /* tracking never breaks the page */ }
+  }
+
+  // Checkout buttons are plain form submits: track which one sent the form.
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || form.id !== 'CartForm') return;
+    var button = e.submitter;
+    if (!button || button.name !== 'checkout') return;
+    kevinTrack('kevin_checkout_clicked', { origin: button.classList.contains('cart-sticky__btn') ? 'cart_sticky' : 'cart' });
+  }, true);
+
   function changeLine(line, quantity, lineEl, focusSelector) {
+    var input = lineEl.querySelector('[data-cart-qty-input]');
+    var before = input ? Math.floor(Number(input.defaultValue)) : NaN;
     lineEl.setAttribute('aria-busy', 'true');
     return fetch(localePath('cart/change.js'), {
       method: 'POST',
@@ -102,6 +119,9 @@
         if (!html || !replaceSection(html)) {
           window.location.reload();
           return;
+        }
+        if (Number.isFinite(before) && before !== quantity) {
+          kevinTrack('kevin_quantity_changed', { direction: quantity > before ? 'plus' : 'minus', quantity: quantity, location: 'cart' });
         }
         initSticky();
         restoreFocus(line, focusSelector);

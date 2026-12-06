@@ -3,7 +3,15 @@
     "product_buy": "kevin-plus",
     "configure_page": "configure",
     "favicon": "shopify://shop_images/kevin-ico.png",
-    "seo_last_reviewed": "2026-09-17"
+    "seo_last_reviewed": "2026-09-17",
+    "content_for_index": [],
+    "blocks": {
+      "14614293069653150715": {
+        "type": "shopify://apps/awin-affiliate-marketing/blocks/awin-tracking-embed/01a0d37a-d839-76c7-b7a0-3e69c49eab8b",
+        "disabled": false,
+        "settings": {}
+      }
+    }
   },
   "presets": {
     "Default": {}

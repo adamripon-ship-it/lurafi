@@ -1,10 +1,23 @@
 {%- comment -%}
-  Preload Kevin product photo for LCP (homepage hero only).
+  Preload the Kevin product photo for LCP (homepage hero only).
+  It is a theme asset, not an image object, so image_tag's preload argument
+  (what theme check's AssetPreload suggests) cannot be used, and preload_tag
+  would also send a Link header for the single 2400px file, which phones then
+  download next to the smaller srcset size. So this is a responsive preload:
+  imagesrcset and imagesizes must stay identical to the <source> in
+  snippets/hero-banner-product-image.liquid.
 {%- endcomment -%}
+{%- liquid
+  assign hero_webp = 'kevin-hero-product-front.webp' | asset_url
+  assign hero_srcset = hero_webp | append: '&width=640 640w, ' | append: hero_webp | append: '&width=960 960w, ' | append: hero_webp | append: '&width=1200 1200w, ' | append: hero_webp | append: '&width=1600 1600w, ' | append: hero_webp | append: ' 2400w'
+-%}
+{% # theme-check-disable AssetPreload %}
 <link
   rel="preload"
   as="image"
-  href="{{ 'kevin-hero-product-front.webp' | asset_url }}"
   type="image/webp"
+  imagesrcset="{{ hero_srcset }}"
+  imagesizes="(min-width: 1024px) min(78vw, 980px), min(94vw, 920px)"
   fetchpriority="high"
 >
+{% # theme-check-enable AssetPreload %}

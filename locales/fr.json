@@ -153,7 +153,7 @@
     "step_configure": "Configurer",
     "step_checkout": "Paiement",
     "title": "Votre maison semble habitée. Même quand elle ne l’est pas.",
-    "lede": "KEVIN 3 existe en Grey, façade grise incluse. Ajoutez d’autres couleurs si vous le souhaitez, puis validez — livraison gratuite dans toute l’UE et retours sous 30 jours.",
+    "lede": "KEVIN 3.0 existe en Grey, façade grise incluse. Ajoutez d’autres couleurs si vous le souhaitez, puis validez — livraison gratuite dans toute l’UE et retours sous 30 jours.",
     "color_label": "Votre Kevin",
     "color_prefix": "Couleur :",
     "plan_label": "Choisissez votre formule",
@@ -399,8 +399,8 @@
       "overline": "Pourquoi une maison est choisie",
       "heading": "Une maison qui semble vide est la cible la plus facile de la rue.",
       "subheading": "Fenêtres sombres, une lampe sur minuterie, silence dans le couloir : voilà ce qu’un opportuniste vérifie en quelques secondes, depuis le trottoir. Kevin lui montre l’inverse : une maison qui semble et sonne habitée, que vous soyez au travail, en vacances ou seul chez vous ce soir.",
-      "tile_1_title": "Des ombres qui bougent comme des personnes",
-      "tile_1_body": "Des silhouettes en mouvement sur le mur ou le plafond, visibles à travers les rideaux — le signe de vie qu’un cambrioleur cherche avant de choisir une maison.",
+      "tile_1_title": "Des mouvements qui prouvent qu'il y a vraiment quelqu'un à la maison",
+      "tile_1_body": "KEVIN 3.0 simule la présence d'une vraie personne ou de toute une famille, jour et nuit. Des silhouettes aux mouvements naturels, d'un réalisme saisissant, d'une pièce à l'autre et jusque dans les couloirs.",
       "tile_2_title": "Le son d’une soirée ordinaire",
       "tile_2_body": "Une conversation, la télé, la cuisine, un chien qui aboie à la sonnette — diffusés depuis l’appareil, pour que même de près quelqu’un soit clairement à la maison.",
       "tile_3_title": "Les minuteries ne trompent personne",
@@ -898,5 +898,88 @@
     "poster_alt": "Voir le film de marque KEVIN®",
     "seo_name": "Film de marque KEVIN®",
     "seo_description": "Le film de marque KEVIN® : comment Kevin utilise la lumière, des ombres en mouvement et des bruits du quotidien pour qu'un logement vide paraisse habité."
+  },
+  "contact_hub": {
+    "hero": {
+      "overline": "Contact",
+      "heading": "Parlez aux personnes qui conçoivent KEVIN.",
+      "lede": "Une question sur KEVIN®, votre commande ou l'application ? Écrivez-nous. Nous sommes là pour vous 7 jours sur 7.",
+      "form_link": "Envoyer un message"
+    },
+    "cards": {
+      "label": "Comment nous joindre",
+      "support_title": "Assistance",
+      "support_body": "Aide pour l'installation, l'application ou votre KEVIN.",
+      "question_title": "Poser une question",
+      "question_body": "Vous hésitez sur le KEVIN qui convient à votre logement ? Demandez-nous.",
+      "customer_title": "Service client",
+      "customer_body": "Commandes, livraison, retours et garantie.",
+      "press_title": "Presse",
+      "press_body": "Photos, fiche produit et demandes d'interview.",
+      "press_link": "Voir l'espace presse"
+    },
+    "locations": {
+      "overline": "Nos sites",
+      "heading": "Retrouvez-nous à Fribourg, Berlin et Santa Clara.",
+      "sub": "Siège en Suisse, avec des équipes pour l'Union européenne et l'Amérique du Nord.",
+      "role_hq": "Siège",
+      "role_eu": "Marché européen",
+      "role_na": "Amérique du Nord",
+      "country_ch": "Suisse",
+      "country_de": "Allemagne",
+      "country_us": "États-Unis",
+      "register": "Registre du commerce",
+      "vat": "N° de TVA",
+      "directions": "Itinéraire"
+    },
+    "form": {
+      "overline": "Écrivez-nous",
+      "statement": "Dites-nous ce dont vous avez besoin. Votre message arrive directement à nos équipes de Fribourg, Berlin et Santa Clara.",
+      "prefer_email": "Vous préférez l'e-mail ?",
+      "success": "Merci ! Votre message est bien parti. Nous vous répondrons dès que possible.",
+      "error": "Veuillez vérifier les champs signalés.",
+      "name": "Votre nom",
+      "email": "Adresse e-mail",
+      "order": "Numéro de commande",
+      "optional": "facultatif",
+      "topic": "De quoi s'agit-il ?",
+      "topic_order": "Commande & livraison",
+      "topic_setup": "Installation & application",
+      "topic_warranty": "Garantie & réparation",
+      "topic_other": "Autre chose",
+      "message": "Votre message",
+      "consent": "J'accepte que Mitipi utilise mes coordonnées pour répondre à mon message. Plus d'informations dans notre",
+      "privacy": "Politique de confidentialité",
+      "send": "Envoyer"
+    },
+    "faq": {
+      "overline": "Questions fréquentes",
+      "heading": "Des réponses rapides avant de nous écrire.",
+      "sub": "Commandes, installation et garantie en quelques lignes.",
+      "q1": "Comment commander KEVIN ?",
+      "a1": "Choisissez une façade sur la page de configuration, puis réglez via notre paiement sécurisé. La livraison est offerte dans l'UE, en Suisse, au Liechtenstein, en Norvège et en Islande.",
+      "q2": "J'ai besoin d'aide pour l'emplacement ou l'application.",
+      "a2": "Commencez par le guide d'installation. Toujours un doute ? Envoyez-nous une photo de la pièce et de la fenêtre : nous vous dirons où KEVIN fonctionne le mieux.",
+      "q3": "Mon KEVIN ne fonctionne plus.",
+      "a3": "KEVIN bénéficie d'une garantie suisse de 3 ans. Envoyez-nous le numéro de série (sous l'appareil) et une brève description : nous organiserons une réparation ou un remplacement.",
+      "q4": "Une demande presse ou partenariat ?",
+      "a4": "Photos produit, fiche technique et demandes d'interview : tout se trouve dans notre espace presse.",
+      "q5": "Où en est ma commande ?",
+      "a5": "La confirmation de commande et le numéro de suivi vous sont envoyés par e-mail dès l'expédition de KEVIN. Les retours sont acceptés sous 30 jours.",
+      "q6": "Comment se passe une réparation sous garantie ?",
+      "a6": "Envoyez-nous le numéro de série et une brève description du problème. Nous vous indiquerons la marche à suivre : le plus souvent une réparation ou un appareil de remplacement."
+    },
+    "still": {
+      "title": "Vous avez encore des questions ?",
+      "body": "Vous ne trouvez pas la réponse que vous cherchez ? Notre équipe se fera un plaisir de vous aider.",
+      "button": "Poser une question"
+    },
+    "marquee": "Merci de votre visite",
+    "cta": {
+      "heading": "Prêt à commander ?",
+      "sub": "Choisissez une façade et passez au paiement sécurisé.",
+      "primary": "Configurer & acheter KEVIN 3.0",
+      "secondary": "Lire le guide d'installation"
+    }
   }
 }

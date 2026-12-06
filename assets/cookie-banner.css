@@ -1,0 +1,285 @@
+/* Cookie consent popup and preferences window.
+   Shopify draws both (Settings > Customer privacy > Cookie banner) with its own
+   light styles, injected at run time. These rules restyle them as a dark
+   "Nightfall" card: deep indigo, soft magenta glow rising from the bottom edge,
+   hairline border, pill buttons. Every rule starts from Shopify's own element
+   ids, so it wins over the injected styles whatever the load order.
+   Accept and Decline are the same size on purpose: refusing must be as easy as
+   accepting. */
+
+#shopify-pc__banner,
+#shopify-pc__prefs__dialog {
+  --ck-ink: rgba(255, 255, 255, 0.96);
+  --ck-muted: rgba(255, 255, 255, 0.76);
+  --ck-line: rgba(255, 255, 255, 0.16);
+  --ck-focus: #9ad8ff;
+  --ck-card:
+    radial-gradient(120% 90% at 50% 120%, rgba(196, 44, 160, 0.34) 0%, rgba(120, 52, 190, 0.14) 38%, rgba(120, 52, 190, 0) 66%),
+    linear-gradient(180deg, #1b1944 0%, #131130 100%);
+  color: var(--ck-ink);
+  background: var(--ck-card);
+  border: 1px solid var(--ck-line);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Popup ---------- */
+
+#shopify-pc__banner {
+  left: 50%;
+  right: auto;
+  bottom: clamp(12px, 2.4vh, 24px);
+  transform: translateX(-50%);
+  width: min(720px, calc(100vw - 32px));
+  min-width: 0;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 26px 28px 24px;
+  font-size: 1rem;
+}
+
+#shopify-pc__banner .shopify-pc__banner__body { margin-bottom: 0; }
+
+#shopify-pc__banner h2 {
+  color: var(--ck-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+
+#shopify-pc__banner p {
+  color: var(--ck-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+#shopify-pc__banner a {
+  color: var(--ck-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#shopify-pc__banner .shopify-pc__banner__btns {
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#shopify-pc__banner button {
+  flex: 0 1 auto;
+  margin: 0;
+  min-height: 44px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+#shopify-pc__banner button.shopify-pc__banner__btn-accept,
+#shopify-pc__banner button.shopify-pc__banner__btn-decline {
+  min-width: 148px;
+}
+
+#shopify-pc__banner button.shopify-pc__banner__btn-accept {
+  background: #fff;
+  border: 1px solid #fff;
+  color: #14122f;
+}
+#shopify-pc__banner button.shopify-pc__banner__btn-accept:hover {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(255, 255, 255, 0.86);
+}
+
+#shopify-pc__banner button.shopify-pc__banner__btn-decline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #fff;
+}
+#shopify-pc__banner button.shopify-pc__banner__btn-decline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+#shopify-pc__banner button.shopify-pc__banner__btn-manage-prefs {
+  margin-right: auto;
+  padding-inline: 4px;
+  background: transparent;
+  border: 0;
+  color: var(--ck-muted);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#shopify-pc__banner button.shopify-pc__banner__btn-manage-prefs:hover { color: #fff; }
+
+#shopify-pc__banner button:focus,
+#shopify-pc__banner button.shopify-pc__banner__btn-manage-prefs:focus span,
+#shopify-pc__banner .shopify-pc__banner__body p a:focus {
+  box-shadow: none;
+  outline: none;
+}
+#shopify-pc__banner button:focus-visible,
+#shopify-pc__banner .shopify-pc__banner__body p a:focus-visible {
+  outline: 2px solid var(--ck-focus);
+  outline-offset: 3px;
+}
+
+@media only screen and (max-width: 560px) {
+  #shopify-pc__banner {
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    padding: 22px 20px 18px;
+    border-radius: 18px;
+  }
+  #shopify-pc__banner h2 { font-size: 1.0625rem; }
+  #shopify-pc__banner p { font-size: 0.875rem; }
+  #shopify-pc__banner .shopify-pc__banner__btns {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  /* Accept, Decline, then the preferences link */
+  #shopify-pc__banner .shopify-pc__banner__btns-granular :nth-child(1) { order: 3; }
+  #shopify-pc__banner .shopify-pc__banner__btns-granular :nth-child(2) { order: 1; }
+  #shopify-pc__banner .shopify-pc__banner__btns-granular :nth-child(3) { order: 2; }
+  #shopify-pc__banner button { width: 100%; }
+  #shopify-pc__banner button.shopify-pc__banner__btn-manage-prefs {
+    margin-right: 0;
+    min-height: 44px;
+  }
+}
+
+/* Small phones: keep the popup under ~40% of the screen. Accept and Decline
+   sit side by side at the same size, the text is a touch smaller and the
+   padding tighter; every button stays 44px high. */
+@media only screen and (max-width: 440px) {
+  #shopify-pc__banner { padding: 16px 16px 8px; }
+  #shopify-pc__banner h2 { font-size: 1rem; margin-bottom: 4px; }
+  #shopify-pc__banner p { font-size: 0.8125rem; line-height: 1.4; }
+  #shopify-pc__banner .shopify-pc__banner__btns {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-top: 12px;
+  }
+  #shopify-pc__banner .shopify-pc__banner__btns > * { flex: 1 1 0; }
+  #shopify-pc__banner button.shopify-pc__banner__btn-accept,
+  #shopify-pc__banner button.shopify-pc__banner__btn-decline {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+  #shopify-pc__banner button.shopify-pc__banner__btn-manage-prefs {
+    flex-basis: 100%;
+    margin-top: -4px;
+  }
+}
+
+/* ---------- Preferences window ---------- */
+
+#shopify-pc__prefs__overlay {
+  background-color: rgba(6, 6, 16, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+#shopify-pc__prefs__dialog {
+  background: var(--ck-card), #131130;
+}
+
+#shopify-pc__prefs__dialog header {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+#shopify-pc__prefs__dialog header h2,
+#shopify-pc__prefs__dialog .shopify-pc__prefs__intro h3,
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option label {
+  color: var(--ck-ink);
+}
+
+#shopify-pc__prefs__dialog .shopify-pc__prefs__options,
+#shopify-pc__prefs__dialog .shopify-pc__prefs__intro p,
+#shopify-pc__prefs__dialog .shopify-pc__prefs__intro li,
+#shopify-pc__prefs__dialog .shopify-pc__prefs__intro-explain,
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option p {
+  color: var(--ck-muted);
+}
+
+#shopify-pc__prefs__dialog a {
+  color: var(--ck-ink);
+  text-underline-offset: 3px;
+}
+
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option:first-child {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+/* tick boxes: Shopify's dark icons on a white tile become white icons on the card */
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option label span,
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option label span svg {
+  background-color: transparent;
+}
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option label span svg path { fill: #fff; }
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option label input[aria-readonly="true"] ~ span svg { opacity: 0.45; }
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option label input:focus ~ span { background-color: transparent; }
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option label input:focus ~ span svg { box-shadow: none; }
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option label input:focus-visible ~ span svg {
+  outline: 2px solid var(--ck-focus);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-close svg path { fill: #fff; }
+/* the 24px close cross answers to touches in a 44px square (the button is
+   already absolutely positioned by Shopify, so it anchors the ::after) */
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-close::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-close:focus { box-shadow: none; }
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-close:focus-visible {
+  outline: 2px solid var(--ck-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button {
+  min-height: 42px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button.primary {
+  background: #fff;
+  border-color: #fff;
+  color: #14122f;
+}
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button.primary:hover {
+  background: rgba(255, 255, 255, 0.86);
+}
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button:focus { box-shadow: none; }
+#shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button:focus-visible {
+  outline: 2px solid var(--ck-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #shopify-pc__banner button,
+  #shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button { transition: none; }
+}

@@ -1,6 +1,7 @@
 <!doctype html>
 <html class="no-js" lang="{{ request.locale.iso_code }}">
   <head>
+    <meta name="msvalidate.01" content="C87319C7AC5B881956E2051BC32F89A6" />
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     {%- liquid
@@ -77,6 +78,7 @@
     {% render 'configure-redirect' %}
     {{ content_for_header }}
     {{ 'lurafi.css' | asset_url | stylesheet_tag }}
+    {{ 'cookie-banner.css' | asset_url | stylesheet_tag }}
     {% if template.name == 'index' or template.suffix == 'configure' %}
       {{ 'kevin-explorer.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'kevin-explorer.js' | asset_url }}" defer></script>
@@ -122,6 +124,9 @@
       };
       window.lurafiLocaleRoutes = {"en":{"prefix":"","configurePath":"/pages/configure"},"nl":{"prefix":"/nl","configurePath":"/nl/pages/configureren"},"fr":{"prefix":"/fr","configurePath":"/fr/pages/configurer"},"de":{"prefix":"/de","configurePath":"/de/pages/konfigurieren"},"cs":{"prefix":"/cs","configurePath":"/cs/pages/konfigurace"}};
     </script>
+    {%- comment -%} KEVIN analytics: one tracking module for every page (docs/tracking/events.json). The stub queues calls made before the deferred file has loaded. {%- endcomment -%}
+    <script>window.KevinAnalytics=window.KevinAnalytics||{q:[],track:function(n,p){window.KevinAnalytics.q.push([n,p]);return true}};</script>
+    <script src="{{ 'kevin-analytics.js' | asset_url }}" defer></script>
     <script src="{{ 'language-selector.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-api.js' | asset_url }}" defer></script>
     <script src="{{ 'header.js' | asset_url }}" defer></script>
@@ -165,5 +170,5 @@
       {% sections 'footer-group' %}
     {% endunless %}
     {% render 'cart-drawer' %}
-  </body>
+</body>
 </html>

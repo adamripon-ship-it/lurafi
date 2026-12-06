@@ -53,7 +53,7 @@
             </li>
           {%- endfor -%}
         </ul>
-        <a href="{{ configure_buy_url }}" class="btn-apple-primary btn-block">{%- if section.settings.buy_cta != blank -%}{{ section.settings.buy_cta }}{%- else -%}{{ 'home.pricing.buy_cta' | t }}{%- endif -%}</a>
+        <a href="{{ configure_buy_url }}" class="btn-apple-primary btn-block" data-kevin-event="cta_click" data-kevin-label="pricing_buy" data-kevin-location="pricing">{%- if section.settings.buy_cta != blank -%}{{ section.settings.buy_cta }}{%- else -%}{{ 'home.pricing.buy_cta' | t }}{%- endif -%}</a>
       </div>
     </div>
   </div>

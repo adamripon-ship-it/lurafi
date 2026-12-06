@@ -65,9 +65,16 @@
     return nextPath + (search || '') + (hash || '');
   }
 
+  function kevinTrack(name, params) {
+    try {
+      if (window.KevinAnalytics && typeof window.KevinAnalytics.track === 'function') window.KevinAnalytics.track(name, params);
+    } catch (e) { /* tracking never breaks the page */ }
+  }
+
   function submitSelection(root, locale, country) {
     var form = root.querySelector('.language-selector__form');
     if (!form || form.dataset.submitting === 'true') return;
+    kevinTrack('kevin_nav_click', { label: 'region_' + (locale || '') + '_' + (country || ''), location: 'language_selector' });
     var localeInput = form.querySelector('[data-language-locale]');
     var countryInput = form.querySelector('[data-language-country]');
     var returnInput = form.querySelector('[data-language-return-to]');
@@ -94,6 +101,7 @@
   }
 
   function openMenu(root) {
+    kevinTrack('kevin_nav_click', { label: 'region_open', location: 'language_selector' });
     document.querySelectorAll('[data-language-selector]').forEach(function (other) {
       if (other !== root) closeMenu(other);
     });

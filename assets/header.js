@@ -61,7 +61,14 @@
     });
   }
 
+  function kevinTrack(name, params) {
+    try {
+      if (window.KevinAnalytics && typeof window.KevinAnalytics.track === 'function') window.KevinAnalytics.track(name, params);
+    } catch (e) { /* tracking never breaks the page */ }
+  }
+
   function setOpen(open) {
+    if (open && nav.getAttribute('data-open') !== 'true') kevinTrack('kevin_nav_click', { label: 'menu_open', location: 'header' });
     if (closeTimer) {
       window.clearTimeout(closeTimer);
       closeTimer = null;

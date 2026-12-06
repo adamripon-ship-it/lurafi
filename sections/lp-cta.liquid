@@ -26,9 +26,9 @@
   <div class="apple-container text-center">
     <h2 class="headline-section text-white" style="margin-bottom:16px">{%- if section.settings.heading != blank -%}{{ section.settings.heading }}{%- else -%}{{ 'home.cta.heading' | t }}{%- endif -%}</h2>
     <p class="body-elevated text-muted-dark" style="max-width:500px;margin:0 auto 32px">{%- if section.settings.subheading != blank -%}{{ section.settings.subheading }}{%- else -%}{{ 'home.cta.subheading' | t }}{%- endif -%}</p>
-    <div class="cta-row">
-      <a href="{{ primary_url }}" class="cta-white-btn">{%- if section.settings.primary_cta != blank -%}{{ section.settings.primary_cta }}{%- else -%}{{ 'home.cta.primary_cta' | t }}{%- endif -%}</a>
-      <a href="{{ secondary_url }}" class="cta-outline-btn">{%- if section.settings.secondary_cta != blank -%}{{ section.settings.secondary_cta }}{%- else -%}{{ 'home.cta.secondary_cta' | t }}{%- endif -%}</a>
+    <div class="cta-row" data-kevin-location="bottom_cta">
+      <a href="{{ primary_url }}" class="cta-white-btn" data-kevin-event="cta_click" data-kevin-label="bottom_primary">{%- if section.settings.primary_cta != blank -%}{{ section.settings.primary_cta }}{%- else -%}{{ 'home.cta.primary_cta' | t }}{%- endif -%}</a>
+      <a href="{{ secondary_url }}" class="cta-outline-btn" data-kevin-event="cta_click" data-kevin-label="bottom_secondary">{%- if section.settings.secondary_cta != blank -%}{{ section.settings.secondary_cta }}{%- else -%}{{ 'home.cta.secondary_cta' | t }}{%- endif -%}</a>
     </div>
   </div>
 </section>

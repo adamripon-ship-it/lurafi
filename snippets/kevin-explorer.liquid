@@ -68,7 +68,7 @@
             <button type="button" class="ke-buy-button" data-ke-buy>{{ 'explorer.add_selection' | t }}</button>
             {% if mode == 'home' %}<a data-ke-configure href="{% render 'configure-url', plan: 'buy' %}">{{ 'explorer.configure_buy' | t }}</a>{% else %}<button type="button" data-ke-checkout>{{ 'explorer.configure_buy' | t }}</button>{% endif %}
           </div>
-          <a href="{{ routes.cart_url }}" data-ke-cart hidden>{{ 'explorer.viewCart' | t }}</a>
+          <a href="{{ routes.cart_url }}" data-ke-cart data-kevin-event="nav_click" data-kevin-label="3d_view_cart" data-kevin-location="{% if mode == 'home' %}home_3d{% else %}3d_view{% endif %}" hidden>{{ 'explorer.viewCart' | t }}</a>
           <button type="button" data-ke-retry-price hidden>{{ 'explorer.retry_price' | t }}</button>
           <p class="ke-status" data-ke-status role="status" aria-live="polite"></p>
         </footer>

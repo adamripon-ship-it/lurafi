@@ -41,7 +41,7 @@
     assign careers_email = 'hello@lurafi.com'
   endif
 -%}
-<footer class="site-footer-apple" data-footer-version="pages-v2">
+<footer class="site-footer-apple" data-footer-version="pages-v2" data-kevin-location="footer">
   <div class="apple-container">
     <p class="site-footer-apple__note">{{ footer_note }}</p>
     <div class="site-footer-apple__grid">
@@ -73,18 +73,18 @@
         <h3>{{ col_shop_title }}</h3>
         <ul>
           {%- if pages.configure -%}
-            <li><a href="{{ pages.configure.url }}">{{ 'footer.configure' | t }}</a></li>
+            <li><a href="{{ pages.configure.url }}" data-kevin-event="cta_click" data-kevin-label="footer_configure">{{ 'footer.configure' | t }}</a></li>
           {%- else -%}
-            <li><a href="{{ configure_url }}">{{ 'footer.configure' | t }}</a></li>
+            <li><a href="{{ configure_url }}" data-kevin-event="cta_click" data-kevin-label="footer_configure">{{ 'footer.configure' | t }}</a></li>
           {%- endif -%}
-          <li><a href="{{ routes.cart_url }}">{{ 'footer.cart' | t }}</a></li>
+          <li><a href="{{ routes.cart_url }}" data-kevin-event="nav_click" data-kevin-label="cart">{{ 'footer.cart' | t }}</a></li>
           {%- if pages.sitemap -%}
-            <li><a href="{{ pages.sitemap.url }}">{{ 'sitemap.human_sitemap' | t }}</a></li>
+            <li><a href="{{ pages.sitemap.url }}" data-kevin-event="nav_click" data-kevin-label="sitemap">{{ 'sitemap.human_sitemap' | t }}</a></li>
           {%- endif -%}
           {%- if customer -%}
-            <li><a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a></li>
+            <li><a href="{{ routes.account_url }}" data-kevin-event="nav_click" data-kevin-label="account">{{ 'header.account' | t }}</a></li>
           {%- else -%}
-            <li><a href="{{ routes.account_login_url }}">{{ 'header.log_in' | t }}</a></li>
+            <li><a href="{{ routes.account_login_url }}" data-kevin-event="nav_click" data-kevin-label="account">{{ 'header.log_in' | t }}</a></li>
           {%- endif -%}
         </ul>
       </div>
@@ -93,25 +93,25 @@
       <p>{{ copyright_text }}</p>
       <div class="site-footer-apple__legal">
         {%- if shop.privacy_policy -%}
-          <a href="{{ shop.privacy_policy.url }}">{{ 'footer.privacy' | t }}</a>
+          <a href="{{ shop.privacy_policy.url }}" data-kevin-event="nav_click" data-kevin-label="privacy">{{ 'footer.privacy' | t }}</a>
         {%- endif -%}
         {%- if shop.terms_of_service -%}
-          <a href="{{ shop.terms_of_service.url }}">{{ 'footer.terms' | t }}</a>
+          <a href="{{ shop.terms_of_service.url }}" data-kevin-event="nav_click" data-kevin-label="terms">{{ 'footer.terms' | t }}</a>
         {%- endif -%}
         {%- if shop.refund_policy -%}
-          <a href="{{ shop.refund_policy.url }}">{{ 'footer.refund' | t }}</a>
+          <a href="{{ shop.refund_policy.url }}" data-kevin-event="nav_click" data-kevin-label="refund">{{ 'footer.refund' | t }}</a>
         {%- endif -%}
         {%- if shop.shipping_policy -%}
-          <a href="{{ shop.shipping_policy.url }}">{{ 'footer.shipping' | t }}</a>
+          <a href="{{ shop.shipping_policy.url }}" data-kevin-event="nav_click" data-kevin-label="shipping">{{ 'footer.shipping' | t }}</a>
         {%- endif -%}
         {%- comment -%} Legal notice (Impressum) is only exposed via shop.policies {%- endcomment -%}
         {%- for policy in shop.policies -%}
           {%- if policy.url contains 'legal-notice' -%}
-            <a href="{{ policy.url }}">{{ 'footer.legal_notice' | t }}</a>
+            <a href="{{ policy.url }}" data-kevin-event="nav_click" data-kevin-label="legal_notice">{{ 'footer.legal_notice' | t }}</a>
           {%- endif -%}
         {%- endfor -%}
         {%- if pages.llms -%}
-          <a href="{{ pages.llms.url }}">{{ 'footer.llm_summary' | t }}</a>
+          <a href="{{ pages.llms.url }}" data-kevin-event="nav_click" data-kevin-label="llm_summary">{{ 'footer.llm_summary' | t }}</a>
         {%- endif -%}
       </div>
     </div>
