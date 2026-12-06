@@ -49,7 +49,8 @@ Allow: /cdn/shop/t/*/assets/sitemap-ai.xml
 %}
 # Sitemaps (Shopify native, per locale + AI/AEO/GEO index with llms.txt and llms-full.txt URLs)
 Sitemap: {{ shopify_sitemap_url }}
-Sitemap: https:{{ 'sitemap-ai.xml' | asset_url }}
+{% assign ai_sitemap_path = 'sitemap-ai.xml' | asset_url | split: '/t/' | last %}
+Sitemap: {{ store_origin }}/cdn/shop/t/{{ ai_sitemap_path }}
 
 # LLM discovery (short file links to full file in content)
 # Short:     https:{{ 'llms.txt' | asset_url }}
