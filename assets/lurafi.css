@@ -159,6 +159,37 @@ select:focus-visible,
   letter-spacing: -0.003em;
 }
 
+/* Accent word in a section heading (snippets/section-intro.liquid, `accent`):
+   the same flowing brand colours as the hero accent and the animated strip.
+   The colour list repeats twice so the loop has no visible seam. Deeper tones
+   on light sections keep large-text contrast above 3:1; dark sections and the
+   dark "nightfall" pages (home, cart) use the
+   brighter set. */
+.headline-accent {
+  padding-bottom: 0.1em;
+  background-image: linear-gradient(90deg, #e31c79, #8f2fe0, #0071e3, #c4126a, #e31c79, #8f2fe0, #0071e3, #c4126a, #e31c79);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: headline-accent-flow 4s linear infinite;
+}
+body.nightfall .headline-accent,
+.section-intro--dark .headline-accent {
+  background-image: linear-gradient(90deg, #ff6ba8, #b44dff, #2997ff, #e31c79, #ff6ba8, #b44dff, #2997ff, #e31c79, #ff6ba8);
+}
+@keyframes headline-accent-flow {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+.motion-reduced .headline-accent { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .headline-accent { animation: none; }
+}
+@media (forced-colors: active) {
+  .headline-accent { background-image: none; -webkit-text-fill-color: currentColor; }
+}
+
 .body-elevated {
   font-size: clamp(19px, 2.5vw, 28px);
   line-height: 1.2;

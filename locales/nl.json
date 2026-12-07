@@ -387,7 +387,8 @@
       "sticky_cta_label": "KEVIN 3.0 samenstellen & kopen",
       "press_label": "Bekend van",
       "press_aria": "Media-aandacht",
-      "deploy_cache_bust": "2026-08-31T15:40:56.383Z"
+      "deploy_cache_bust": "2026-08-31T15:40:56.383Z",
+      "headline_accent": "weghouden"
     },
     "problem": {
       "overline": "Waarom huizen worden uitgekozen",
@@ -400,7 +401,8 @@
       "tile_3_title": "Tijdschakelaars houden niemand voor de gek",
       "tile_3_body": "Dezelfde lamp op hetzelfde moment, elke avond, leest als automatisering. Kevin varieert licht, schaduw en geluid tot vier weken lang zonder herhaling.",
       "tile_4_title": "De laag die je alarm mist",
-      "tile_4_body": "Een alarm reageert nadat de deur is geprobeerd. Kevin werkt daarvoor: vanaf de straat lijkt het huis bewoond, dus de poging begint niet eens. Houd je alarm — zet preventie ervoor."
+      "tile_4_body": "Een alarm reageert nadat de deur is geprobeerd. Kevin werkt daarvoor: vanaf de straat lijkt het huis bewoond, dus de poging begint niet eens. Houd je alarm — zet preventie ervoor.",
+      "heading_accent": "makkelijkste"
     },
     "mechanism": {
       "overline": "Zo werkt het",
@@ -426,7 +428,8 @@
       "badge_1": "Geen monitoringabonnement",
       "badge_2": "Ontwikkeld en ontworpen in Zwitserland",
       "badge_3": "Speelt lokaal — bestand tegen jammers",
-      "ticker_items": "Keukengeluiden|Tv-avond|Hondengeblaf|Douche loopt|Stofzuigen|Telefoongesprek|Huiswerk|Etentje|Avondlezen|Ochtendroutine"
+      "ticker_items": "Keukengeluiden|Tv-avond|Hondengeblaf|Douche loopt|Stofzuigen|Telefoongesprek|Huiswerk|Etentje|Avondlezen|Ochtendroutine",
+      "heading_accent": "Weken"
     },
     "jammer": {
       "overline": "Als wifi wegvalt",
@@ -437,7 +440,8 @@
       "col_1_status": "Signaal weg",
       "col_2_title": "Kevin",
       "col_2_body": "Licht, schaduw en geluid gaan door vanaf het lokale geheugen — het huis mist geen tel.",
-      "col_2_status": "Speelt door"
+      "col_2_status": "Speelt door",
+      "heading_accent": "door"
     },
     "app": {
       "overline": "Kevin-app",
@@ -456,7 +460,8 @@
       "ui_row_2": "19:45 — Tv-avond",
       "ui_row_3": "21:10 — Hondengeblaf bij deurbel",
       "ui_row_4": "Weg-modus — start als je vertrekt",
-      "carousel_label": "App screenshots"
+      "carousel_label": "App screenshots",
+      "heading_accent": "Eén keer"
     },
     "authority": {
       "overline": "Waarom Kevin",
@@ -474,26 +479,29 @@
       "quote": "The small Kevin.3 is unrivalled in that it's an easy-to-use, all-in-one solution that delivers a truly spectacular show.",
       "quote_author": "Michael Restin, Galaxus",
       "quote_source": "Producttest, 9 januari 2026",
-      "quote_url": "https:\/\/www.galaxus.ch\/en\/page\/swiss-burglar-deterrent-kevin-third-generation-review-41109"
+      "quote_url": "https:\/\/www.galaxus.ch\/en\/page\/swiss-burglar-deterrent-kevin-third-generation-review-41109",
+      "heading_accent": "Eén"
     },
     "audience": {
       "overline": "Wie Kevin beschermt",
-      "heading": "Elk huis is soms leeg.",
+      "heading": "Voorkom dat je huis er leeg uitziet.",
       "subheading": "Kevin trekt in waar het leven even weg is — voor een avond, een seizoen of een semester.",
       "chips": "Gezinnen op vakantie|Zakenreizigers|Expats|Alleenwonenden|Eerste flat in een nieuwe stad|Alleenstaande moeders|Gepensioneerden en weduwen|Tweede huizen en chalets|Boten en jachten|Kantoren, winkels en ambassades",
-      "story": "Haar eerste studio, een nieuwe stad, 400 km van huis. Kevin vult hem met stemmen, licht en een hond die de deurbel hoort—zodat het nooit voelt, of klinkt, alsof ze alleen woont."
+      "story": "Haar eerste studio, een nieuwe stad, 400 km van huis. Kevin vult hem met stemmen, licht en een hond die de deurbel hoort—zodat het nooit voelt, of klinkt, alsof ze alleen woont.",
+      "heading_accent": "Voorkom"
     },
     "pricing": {
       "overline": "Koop Kevin®",
-      "heading": "Eén betaling. Geen monitoringkosten. Voor altijd van jou.",
+      "heading": "Eén betaling. Geen kosten voor beveiligingsmonitoring. KEVIN 3.0 is voor altijd van jou.",
       "subheading": "Koop Kevin in één keer: 70+ uur simulaties, levenslange software-updates, 3 jaar Zwitserse garantie, 30 dagen retour en gratis verzending in de hele EU.",
       "buy_label": "Kevin® kopen",
       "buy_tagline": "Eenmalige aankoop. Alle updates inbegrepen.",
       "buy_cta": "KEVIN 3.0 samenstellen & kopen",
-      "buy_features": "Volledig eigendom|70+ uur ingebouwde simulaties|Weekschema’s en geo-activering|Eigen huishoudelijke geluiden uploaden|Flexibele plaatsing met 3 m stroomkabel|Gratis bezorging|3 jaar garantie"
+      "buy_features": "Volledig eigendom|70+ uur ingebouwde simulaties|Weekschema’s en geo-activering|Eigen huishoudelijke geluiden uploaden|Flexibele plaatsing met 3 m stroomkabel|Gratis bezorging|3 jaar garantie",
+      "heading_accent": "van jou"
     },
     "specs": {
-      "eyebrow": "In het kort",
+      "eyebrow": "Specificaties",
       "heading": "Plug-and-play. 9 watt. Geen camera, geen microfoon.",
       "image_alt": "Kevin® device — fabric front panel and top controls, studio product photo",
       "rows": {
@@ -684,9 +692,11 @@
     "privacy_label": "Privacy",
     "privacy_value": "Geen camera. Geen microfoon. Geen afluisteren. Geen delen met derden.",
     "storage_label": "Simulatiebibliotheek",
-    "storage_value": "70+ uur activiteiten en geluiden lokaal opgeslagen op het apparaat",
+    "storage_value": "Neem je eigen geluiden en activiteiten op, allemaal lokaal opgeslagen op je KEVIN 3.0.",
     "placement_label": "Beste plaatsing",
-    "placement_value": "Bij een zichtbaar raam, met een muur of plafond voor schaduwen"
+    "placement_value": "Bij een zichtbaar raam, met een muur of plafond voor schaduwen",
+    "bluetooth_label": "Bluetooth-speaker",
+    "bluetooth_value": "Speel je eigen muziek af"
   },
   "colors": {
     "grey": "Grijs",

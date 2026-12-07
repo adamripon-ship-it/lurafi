@@ -370,7 +370,7 @@
   },
   "home": {
     "specs": {
-      "eyebrow": "Auf einen Blick",
+      "eyebrow": "Technische Daten",
       "heading": "Plug-and-play. 9 Watt. Keine Kamera, kein Mikrofon.",
       "image_alt": "Kevin® device — fabric front panel and top controls, studio product photo"
     },
@@ -393,7 +393,8 @@
       "trust_3": "Jammer-resistent",
       "deploy_cache_bust": "2026-08-31T15:40:56.383Z",
       "press_label": "Bekannt aus",
-      "press_aria": "Presseberichte"
+      "press_aria": "Presseberichte",
+      "headline_accent": "fernhalten"
     },
     "problem": {
       "overline": "Warum Häuser ausgewählt werden",
@@ -406,7 +407,8 @@
       "tile_3_title": "Zeitschaltuhren täuschen niemanden",
       "tile_3_body": "Dieselbe Lampe zur selben Zeit, jeden Abend, wirkt wie Automatik. Kevin variiert Licht, Schatten und Geräusche bis zu vier Wochen lang ohne Wiederholung.",
       "tile_4_title": "Die Ebene, die Ihrer Alarmanlage fehlt",
-      "tile_4_body": "Eine Alarmanlage reagiert, nachdem die Tür geprüft wurde. Kevin wirkt davor: Von der Straße aus sieht das Haus bewohnt aus, der Versuch beginnt gar nicht erst. Behalten Sie Ihre Alarmanlage – setzen Sie Prävention davor."
+      "tile_4_body": "Eine Alarmanlage reagiert, nachdem die Tür geprüft wurde. Kevin wirkt davor: Von der Straße aus sieht das Haus bewohnt aus, der Versuch beginnt gar nicht erst. Behalten Sie Ihre Alarmanlage – setzen Sie Prävention davor.",
+      "heading_accent": "leichteste"
     },
     "app": {
       "overline": "Kevin App",
@@ -425,7 +427,8 @@
       "ui_row_2": "19:45 — Fernsehabend",
       "ui_row_3": "21:10 — Hundegebell bei Türklingel",
       "ui_row_4": "Abwesend-Modus — startet, wenn Sie gehen",
-      "carousel_label": "App screenshots"
+      "carousel_label": "App screenshots",
+      "heading_accent": "Einmal"
     },
     "stats": {
       "heading": "Wochenlang glaubwürdig, nicht minutenlang.",
@@ -440,16 +443,18 @@
       "badge_1": "Kein Überwachungs-Abo",
       "badge_2": "Entwickelt und designt in der Schweiz",
       "badge_3": "Spielt lokal – jammer-resistent",
-      "ticker_items": "Küchengeräusche|Fernsehabend|Hundegebell|Dusche läuft|Staubsaugen|Telefonat|Hausaufgaben|Abendessen|Lesen am Abend|Morgenroutine"
+      "ticker_items": "Küchengeräusche|Fernsehabend|Hundegebell|Dusche läuft|Staubsaugen|Telefonat|Hausaufgaben|Abendessen|Lesen am Abend|Morgenroutine",
+      "heading_accent": "Wochenlang"
     },
     "pricing": {
       "overline": "Kevin® besitzen",
-      "heading": "Eine Zahlung. Keine Überwachungsgebühr. Für immer Ihres.",
+      "heading": "Eine Zahlung. Keine Gebühren für Sicherheitsüberwachung. KEVIN 3.0 gehört Ihnen für immer.",
       "subheading": "Kaufen Sie Kevin einmalig: 70+ Stunden Simulationen, lebenslange Software-Updates, 3 Jahre Schweizer Garantie, 30 Tage Rückgaberecht und kostenloser Versand in der ganzen EU.",
       "buy_label": "Kevin® besitzen",
       "buy_tagline": "Einmaliger Kauf. Alle Updates inklusive.",
       "buy_cta": "KEVIN 3.0 konfigurieren & kaufen",
-      "buy_features": "Volles Geräteeigentum|70+ Stunden integrierte Simulationen|Wochenpläne und geo-basierte Aktivierung|Eigene Haushaltsgeräusche hochladen|Flexible Platzierung mit 3 m Stromkabel|Kostenlose Lieferung|3 Jahre Garantie"
+      "buy_features": "Volles Geräteeigentum|70+ Stunden integrierte Simulationen|Wochenpläne und geo-basierte Aktivierung|Eigene Haushaltsgeräusche hochladen|Flexible Platzierung mit 3 m Stromkabel|Kostenlose Lieferung|3 Jahre Garantie",
+      "heading_accent": "gehört Ihnen"
     },
     "cta": {
       "heading": "Lassen Sie Ihr Zuhause heute Abend nicht leer wirken.",
@@ -482,7 +487,8 @@
       "col_1_status": "Signal verloren",
       "col_2_title": "Kevin",
       "col_2_body": "Licht, Schatten und Geräusche laufen aus dem lokalen Speicher weiter – das Haus lässt keinen Takt aus.",
-      "col_2_status": "Spielt weiter"
+      "col_2_status": "Spielt weiter",
+      "heading_accent": "weiter"
     },
     "authority": {
       "overline": "Warum Kevin",
@@ -500,14 +506,16 @@
       "reason_2_title": "Zweitwohnsitze im Blick",
       "reason_2_body": "Chalets, Ferienwohnungen und Boote wirken zwischen Ihren Besuchen glaubwürdig bewohnt.",
       "reason_3_title": "Nie „allein zu Haus“",
-      "reason_3_body": "Für einen allein lebenden Elternteil oder die Tochter in ihrer ersten Wohnung: Stimmen, Bewegung und ein Hund – damit das Zuhause nie wie ein leichtes Ziel aussieht."
+      "reason_3_body": "Für einen allein lebenden Elternteil oder die Tochter in ihrer ersten Wohnung: Stimmen, Bewegung und ein Hund – damit das Zuhause nie wie ein leichtes Ziel aussieht.",
+      "heading_accent": "Ein"
     },
     "audience": {
       "overline": "Wen Kevin schützt",
-      "heading": "Jedes Zuhause ist manchmal leer.",
+      "heading": "Verhindern Sie, dass Ihr Zuhause leer wirkt.",
       "subheading": "Kevin zieht dort ein, wo das Leben gerade auszieht – für einen Abend, eine Saison oder ein Semester.",
       "chips": "Familien im Urlaub|Vielreisende|Expats|Alleinlebende|Erste Wohnung in neuer Stadt|Alleinerziehende Mütter|Rentner und Witwen|Zweitwohnsitze und Hütten|Boote und Yachten|Büros, Läden und Botschaften",
-      "story": "Ihre erste Wohnung, eine neue Stadt, 400 km von zu Hause. Kevin füllt sie mit Stimmen, Licht und einem Hund, der die Türklingel hört—damit es sich nie anfühlt oder anhört, als lebte sie allein."
+      "story": "Ihre erste Wohnung, eine neue Stadt, 400 km von zu Hause. Kevin füllt sie mit Stimmen, Licht und einem Hund, der die Türklingel hört—damit es sich nie anfühlt oder anhört, als lebte sie allein.",
+      "heading_accent": "Verhindern"
     },
     "selling_points": {
       "label": "Darum Kevin",
@@ -644,9 +652,11 @@
     "privacy_label": "Datenschutz",
     "privacy_value": "Keine Kamera. Kein Mikrofon. Kein Abhören. Keine Weitergabe an Dritte.",
     "storage_label": "Simulationsbibliothek",
-    "storage_value": "70+ Stunden Aktivitäten und Geräusche lokal auf dem Gerät gespeichert",
+    "storage_value": "Nehmen Sie eigene Geräusche und Aktivitäten auf – alles lokal auf Ihrem KEVIN 3.0 gespeichert.",
     "placement_label": "Beste Platzierung",
-    "placement_value": "Nahe einem sichtbaren Fenster, mit Wand oder Decke für Schatten"
+    "placement_value": "Nahe einem sichtbaren Fenster, mit Wand oder Decke für Schatten",
+    "bluetooth_label": "Bluetooth-Lautsprecher",
+    "bluetooth_value": "Spielen Sie Ihre eigene Musik ab"
   },
   "colors": {
     "grey": "Grau",

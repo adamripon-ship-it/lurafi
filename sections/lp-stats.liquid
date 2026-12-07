@@ -5,10 +5,12 @@
       if stats_heading == blank
         assign stats_heading = 'home.stats.heading' | t
       endif
+      assign stats_accent = 'home.stats.heading_accent' | t
     -%}
     {% render 'section-intro',
       heading: stats_heading,
       subheading: blank,
+      accent: stats_accent,
       theme: 'light',
       compact: true
     %}

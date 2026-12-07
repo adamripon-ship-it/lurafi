@@ -27,11 +27,13 @@
       if pricing_subheading == blank
         assign pricing_subheading = 'home.pricing.subheading' | t
       endif
+      assign pricing_accent = 'home.pricing.heading_accent' | t
     -%}
     {% render 'section-intro',
       overline: pricing_overline,
       heading: pricing_heading,
       subheading: pricing_subheading,
+      accent: pricing_accent,
       theme: 'light',
       subhead_narrow: true
     %}

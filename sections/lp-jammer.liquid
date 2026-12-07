@@ -43,6 +43,7 @@
     assign col_2_status = 'home.jammer.col_2_status' | t
   endif
   assign col_2_status = col_2_status | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"'
+  assign heading_accent = 'home.jammer.heading_accent' | t
 -%}
 
 <section class="section-apple nf-jammer">
@@ -51,6 +52,7 @@
       overline: overline,
       heading: heading,
       subheading: subheading,
+      accent: heading_accent,
       theme: 'dark'
     %}
 

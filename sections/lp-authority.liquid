@@ -19,6 +19,7 @@
     only, never invented ratings (editorial policy).
   endcomment
   assign testimonial_entries = shop.metaobjects.testimonial.values
+  assign heading_accent = 'home.authority.heading_accent' | t
 -%}
 
 <section id="proof" class="section-apple nf-authority">
@@ -27,6 +28,7 @@
       overline: overline,
       heading: heading,
       subheading: subheading,
+      accent: heading_accent,
       theme: 'dark'
     %}
 

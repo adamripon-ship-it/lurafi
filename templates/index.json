@@ -104,58 +104,8 @@
     },
     "specs": {
       "type": "lp-specs",
-      "blocks": {
-        "spec_row_1": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Size",
-            "value": "Approx. 21.2 × 10.2 × 9.2 cm"
-          }
-        },
-        "spec_row_2": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Power",
-            "value": "Mains powered with 3 m cable; typical use around 9 W"
-          }
-        },
-        "spec_row_3": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Connectivity",
-            "value": "Wi-Fi and Bluetooth for app control; simulations play locally on device (jammer-resilient)"
-          }
-        },
-        "spec_row_4": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Privacy",
-            "value": "No camera. No microphone. No listening. No third-party sharing."
-          }
-        },
-        "spec_row_5": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Simulation library",
-            "value": "70+ hours of activities and sounds stored locally on the device"
-          }
-        },
-        "spec_row_6": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Best placement",
-            "value": "Near a visible window, with a wall or ceiling for shadows"
-          }
-        }
-      },
-      "block_order": [
-        "spec_row_1",
-        "spec_row_2",
-        "spec_row_3",
-        "spec_row_4",
-        "spec_row_5",
-        "spec_row_6"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {}
     },
     "faq": {

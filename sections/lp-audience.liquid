@@ -24,6 +24,7 @@
     assign story = 'home.audience.story' | t
   endif
   assign story = story | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"'
+  assign heading_accent = 'home.audience.heading_accent' | t
 -%}
 
 <section id="personas" class="section-apple nf-audience">
@@ -32,6 +33,7 @@
       overline: overline,
       heading: heading,
       subheading: subheading,
+      accent: heading_accent,
       theme: 'dark'
     %}
 
