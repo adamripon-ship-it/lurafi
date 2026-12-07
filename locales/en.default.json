@@ -518,6 +518,31 @@
       "primary_cta": "Configure & buy Kevin",
       "secondary_cta": "See how it works",
       "secondary_cta_url": "#how-it-works"
+    },
+    "selling_points": {
+      "label": "Why choose Kevin",
+      "point_1": "Swiss engineered",
+      "point_2": "3-year warranty",
+      "point_3": "Expert customer service"
+    },
+    "selling_points_2": {
+      "label": "Works without Wi-Fi",
+      "point_1": "Jammer-proof",
+      "point_2": "Independent of Wi-Fi",
+      "point_3": "Runs locally"
+    },
+    "selling_points_3": {
+      "label": "Simple and private",
+      "point_1": "No cameras or microphones",
+      "point_2": "No subscription",
+      "point_3": "No drilling"
+    },
+    "presence_banner": {
+      "lead": "A real home presence simulation of",
+      "items": "your movements|your personal sounds|your TV|your washing machine|your dog barking|your shower|your phone conversations|your own recordings|your microwave|your kettle boiling",
+      "finale": "There’s more. We’ve got you covered!",
+      "pause": "Pause animation",
+      "play": "Play animation"
     }
   },
   "video_showcase": {

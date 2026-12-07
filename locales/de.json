@@ -508,6 +508,31 @@
       "subheading": "Kevin zieht dort ein, wo das Leben gerade auszieht – für einen Abend, eine Saison oder ein Semester.",
       "chips": "Familien im Urlaub|Vielreisende|Expats|Alleinlebende|Erste Wohnung in neuer Stadt|Alleinerziehende Mütter|Rentner und Witwen|Zweitwohnsitze und Hütten|Boote und Yachten|Büros, Läden und Botschaften",
       "story": "Ihre erste Wohnung, eine neue Stadt, 400 km von zu Hause. Kevin füllt sie mit Stimmen, Licht und einem Hund, der die Türklingel hört—damit es sich nie anfühlt oder anhört, als lebte sie allein."
+    },
+    "selling_points": {
+      "label": "Darum Kevin",
+      "point_1": "Schweizer Ingenieurskunst",
+      "point_2": "3 Jahre Garantie",
+      "point_3": "Kompetenter Kundenservice"
+    },
+    "selling_points_2": {
+      "label": "Funktioniert ohne WLAN",
+      "point_1": "Jammer-resistent",
+      "point_2": "Unabhängig vom WLAN",
+      "point_3": "Läuft lokal"
+    },
+    "selling_points_3": {
+      "label": "Einfach und privat",
+      "point_1": "Keine Kamera, kein Mikrofon",
+      "point_2": "Kein Abo",
+      "point_3": "Kein Bohren"
+    },
+    "presence_banner": {
+      "lead": "Echte Anwesenheitssimulation mit",
+      "items": "Ihren Bewegungen|Ihren persönlichen Geräuschen|Ihrem Fernseher|Ihrer Waschmaschine|Ihrem bellenden Hund|Ihrer Dusche|Ihren Telefongesprächen|Ihren eigenen Aufnahmen|Ihrer Mikrowelle|Ihrem kochenden Wasserkocher",
+      "finale": "Und noch viel mehr. Wir haben an alles gedacht!",
+      "pause": "Animation anhalten",
+      "play": "Animation abspielen"
     }
   },
   "stats": {

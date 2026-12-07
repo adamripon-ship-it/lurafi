@@ -533,6 +533,31 @@
       "primary_cta": "Kevin samenstellen & kopen",
       "secondary_cta": "Bekijk hoe het werkt",
       "secondary_cta_url": "#how-it-works"
+    },
+    "selling_points": {
+      "label": "Waarom Kevin",
+      "point_1": "Zwitserse techniek",
+      "point_2": "3 jaar garantie",
+      "point_3": "Deskundige klantenservice"
+    },
+    "selling_points_2": {
+      "label": "Werkt zonder wifi",
+      "point_1": "Bestand tegen jammers",
+      "point_2": "Onafhankelijk van wifi",
+      "point_3": "Draait lokaal"
+    },
+    "selling_points_3": {
+      "label": "Eenvoudig en privé",
+      "point_1": "Geen camera’s of microfoons",
+      "point_2": "Geen abonnement",
+      "point_3": "Zonder boren"
+    },
+    "presence_banner": {
+      "lead": "Een echte aanwezigheidssimulatie met",
+      "items": "je bewegingen|je eigen geluiden|je tv|je wasmachine|je blaffende hond|je douche|je telefoongesprekken|je eigen opnames|je magnetron|je kokende waterkoker",
+      "finale": "En nog veel meer. Aan alles is gedacht!",
+      "pause": "Animatie pauzeren",
+      "play": "Animatie afspelen"
     }
   },
   "video_showcase": {

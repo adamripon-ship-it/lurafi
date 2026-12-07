@@ -508,6 +508,31 @@
       "subheading": "Kevin s’installe là où la vie s’absente — pour une soirée, une saison ou un semestre.",
       "chips": "Familles en vacances|Grands voyageurs|Expatriés|Personnes vivant seules|Premier studio dans une nouvelle ville|Mères célibataires|Retraités et veuves|Résidences secondaires et chalets|Bateaux et yachts|Bureaux, commerces et ambassades",
       "story": "Son premier studio, une nouvelle ville, à 400 km de chez elle. Kevin le remplit de voix, de lumière et d’un chien qui entend la sonnette—pour que jamais il ne semble, ni ne s’entende, qu’elle vit seule."
+    },
+    "selling_points": {
+      "label": "Pourquoi choisir Kevin",
+      "point_1": "Ingénierie suisse",
+      "point_2": "Garantie 3 ans",
+      "point_3": "Des experts à votre écoute"
+    },
+    "selling_points_2": {
+      "label": "Fonctionne sans Wi-Fi",
+      "point_1": "Résiste aux brouilleurs",
+      "point_2": "Indépendant du Wi-Fi",
+      "point_3": "Fonctionne en local"
+    },
+    "selling_points_3": {
+      "label": "Simple et privé",
+      "point_1": "Sans caméra ni micro",
+      "point_2": "Sans abonnement",
+      "point_3": "Sans perçage"
+    },
+    "presence_banner": {
+      "lead": "Une vraie simulation de présence avec",
+      "items": "vos mouvements|vos propres sons|votre télévision|votre lave-linge|votre chien qui aboie|votre douche|vos conversations téléphoniques|vos propres enregistrements|votre micro-ondes|votre bouilloire qui chauffe",
+      "finale": "Et bien plus encore. Nous avons pensé à tout !",
+      "pause": "Mettre l’animation en pause",
+      "play": "Lancer l’animation"
     }
   },
   "stats": {

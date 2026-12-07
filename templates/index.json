@@ -174,13 +174,51 @@
     "explorer": {
       "type": "kevin-explorer",
       "settings": {}
+    },
+    "selling_points": {
+      "type": "lp-selling-points",
+      "settings": {
+        "point_1": "",
+        "point_2": "",
+        "point_3": ""
+      }
+    },
+    "selling_points_2": {
+      "type": "lp-selling-points",
+      "settings": {
+        "content_set": "offline",
+        "point_1": "",
+        "point_2": "",
+        "point_3": ""
+      }
+    },
+    "selling_points_3": {
+      "type": "lp-selling-points",
+      "settings": {
+        "content_set": "simple",
+        "point_1": "",
+        "point_2": "",
+        "point_3": ""
+      }
+    },
+    "presence_rotator": {
+      "type": "lp-presence-rotator",
+      "settings": {
+        "lead": "",
+        "items": "",
+        "finale": ""
+      }
     }
   },
   "order": [
     "hero",
+    "selling_points",
     "video_showcase",
+    "selling_points_2",
     "problem",
+    "selling_points_3",
     "mechanism",
+    "presence_rotator",
     "explorer",
     "stats",
     "jammer",

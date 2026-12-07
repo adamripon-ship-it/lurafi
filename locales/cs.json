@@ -508,6 +508,31 @@
       "subheading": "Kevin se nastěhuje tam, odkud se život na chvíli odstěhoval – na večer, sezónu nebo semestr.",
       "chips": "Rodiny na dovolené|Časté služební cesty|Expati|Lidé žijící sami|První byt v novém městě|Matky samoživitelky|Senioři a vdovy|Druhé domovy a chaty|Lodě a jachty|Kanceláře, obchody a ambasády",
       "story": "Její první garsonka, nové město, 400 km od domova. Kevin ji naplní hlasy, světlem a psem, který slyší zvonek—aby nikdy nepůsobila, ani nezněla, jako by žila sama."
+    },
+    "selling_points": {
+      "label": "Proč Kevin",
+      "point_1": "Švýcarské inženýrství",
+      "point_2": "Záruka 3 roky",
+      "point_3": "Odborná zákaznická podpora"
+    },
+    "selling_points_2": {
+      "label": "Funguje bez Wi-Fi",
+      "point_1": "Odolný vůči rušičkám",
+      "point_2": "Nezávislý na Wi-Fi",
+      "point_3": "Běží lokálně"
+    },
+    "selling_points_3": {
+      "label": "Jednoduché a soukromé",
+      "point_1": "Bez kamery a mikrofonu",
+      "point_2": "Bez předplatného",
+      "point_3": "Bez vrtání"
+    },
+    "presence_banner": {
+      "lead": "Skutečná simulace přítomnosti:",
+      "items": "vaše pohyby|vaše osobní zvuky|vaše televize|vaše pračka|štěkot vašeho psa|vaše sprcha|vaše telefonní hovory|vaše vlastní nahrávky|vaše mikrovlnka|vaše rychlovarná konvice",
+      "finale": "A to není všechno. Myslíme na všechno!",
+      "pause": "Pozastavit animaci",
+      "play": "Spustit animaci"
     }
   },
   "stats": {
