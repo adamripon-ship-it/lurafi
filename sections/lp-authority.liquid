@@ -64,11 +64,11 @@
         </svg>
         {%- if section.settings.trust_2 != blank -%}{{ section.settings.trust_2 }}{%- else -%}{{ 'home.authority.trust_2' | t }}{%- endif -%}
       </span>
-      <span class="trust-badges__item" role="listitem">
-        {%- if section.settings.trust_1 != blank -%}{{ section.settings.trust_1 }}{%- else -%}{{ 'home.authority.trust_1' | t }}{%- endif -%}
-      </span>
-      <span class="trust-badges__item" role="listitem">
+      <span class="trust-badges__item trust-badges__item--strong" role="listitem">
         {%- if section.settings.trust_3 != blank -%}{{ section.settings.trust_3 }}{%- else -%}{{ 'home.authority.trust_3' | t }}{%- endif -%}
+      </span>
+      <span class="trust-badges__item trust-badges__item--strong" role="listitem">
+        {%- if section.settings.trust_1 != blank -%}{{ section.settings.trust_1 }}{%- else -%}{{ 'home.authority.trust_1' | t }}{%- endif -%}
       </span>
     </div>
 
@@ -142,9 +142,9 @@
     { "type": "textarea", "id": "reason_2_body", "label": "Reason 2 body" },
     { "type": "text", "id": "reason_3_title", "label": "Reason 3 title" },
     { "type": "textarea", "id": "reason_3_body", "label": "Reason 3 body" },
-    { "type": "text", "id": "trust_1", "label": "Trust item 1" },
+    { "type": "text", "id": "trust_1", "label": "Trust item 1 (shown third)" },
     { "type": "text", "id": "trust_2", "label": "Trust item 2 (Swiss badge)" },
-    { "type": "text", "id": "trust_3", "label": "Trust item 3" },
+    { "type": "text", "id": "trust_3", "label": "Trust item 3 (shown second)" },
     { "type": "textarea", "id": "quote", "label": "Quote (fallback when no testimonial metaobjects)" },
     { "type": "text", "id": "quote_author", "label": "Quote author" },
     { "type": "text", "id": "quote_source", "label": "Quote source" },

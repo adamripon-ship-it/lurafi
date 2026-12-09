@@ -1540,6 +1540,11 @@ body.mobile-nav-open { overflow: hidden; }
   padding: 4px 0;
   text-align: center;
 }
+/* Plain trust items that should read as strongly as the Swiss badge text. */
+.trust-badges__item--strong {
+  color: var(--apple-text);
+  font-weight: 600;
+}
 .trust-proof-row {
   display: grid;
   grid-template-columns: 1fr;
