@@ -404,8 +404,8 @@
       "overline": "Why homes get picked",
       "heading": "An empty-looking home is the easiest target on the street.",
       "subheading": "Dark windows, one lamp on a timer, silence in the hallway — that is what an opportunist checks in seconds, from the pavement. Kevin gives them the opposite: a home that looks and sounds lived-in, whether you are at work, on holiday, or the only one at home tonight.",
-      "tile_1_title": "Shadows that move like people",
-      "tile_1_body": "Moving human silhouettes on the wall or ceiling, visible through the curtains — the sign of life a burglar looks for before choosing a house.",
+      "tile_1_title": "Movement that proves someone is really home",
+      "tile_1_body": "KEVIN 3.0 simulates a real person or family at home, 24/7. Extremely realistic, natural silhouette movement throughout your home's rooms and hallways.",
       "tile_2_title": "The sound of a normal evening",
       "tile_2_body": "Conversation, a TV, cooking, a dog that barks at the doorbell — played from the device, so even up close someone is clearly home.",
       "tile_3_title": "Timers fool no one",
@@ -899,5 +899,88 @@
     "quantity_unavailable": "Reduce this quantity and try again.",
     "selection_price_note": "Price for this selection. Delivery and any cart-wide offers are confirmed in your cart.",
     "retry_price": "Refresh price"
+  },
+  "contact_hub": {
+    "hero": {
+      "overline": "Contact",
+      "heading": "Talk to the people who build KEVIN.",
+      "lede": "Questions about KEVIN®, your order or the app? Write to us. We're here for you 7 days a week.",
+      "form_link": "Send a message"
+    },
+    "cards": {
+      "label": "Ways to reach us",
+      "support_title": "Support",
+      "support_body": "Help with setup, the app or your KEVIN.",
+      "question_title": "Ask a question",
+      "question_body": "Not sure which KEVIN fits your home? Just ask.",
+      "customer_title": "Customer support",
+      "customer_body": "Orders, delivery, returns and warranty.",
+      "press_title": "Press",
+      "press_body": "Photos, fact sheet and interview requests.",
+      "press_link": "Visit the press page"
+    },
+    "locations": {
+      "overline": "Our locations",
+      "heading": "Find us in Fribourg, Berlin and Santa Clara.",
+      "sub": "Headquartered in Switzerland, with teams for the EU and North America.",
+      "role_hq": "Headquarters",
+      "role_eu": "EU market",
+      "role_na": "North America",
+      "country_ch": "Switzerland",
+      "country_de": "Germany",
+      "country_us": "USA",
+      "register": "Commercial register",
+      "vat": "VAT ID",
+      "directions": "Get directions"
+    },
+    "form": {
+      "overline": "Write to us",
+      "statement": "Tell us what you need. Your message goes straight to our teams in Fribourg, Berlin and Santa Clara.",
+      "prefer_email": "Prefer email?",
+      "success": "Thank you! Your message is on its way. We'll get back to you as soon as we can.",
+      "error": "Please check the highlighted fields.",
+      "name": "Your name",
+      "email": "Email address",
+      "order": "Order number",
+      "optional": "optional",
+      "topic": "What is it about?",
+      "topic_order": "Order & delivery",
+      "topic_setup": "Setup & app",
+      "topic_warranty": "Warranty & repair",
+      "topic_other": "Something else",
+      "message": "Your message",
+      "consent": "I agree that Mitipi may use my details to reply to my message. More in our",
+      "privacy": "Privacy policy",
+      "send": "Send"
+    },
+    "faq": {
+      "overline": "Common questions",
+      "heading": "Quick answers before you write.",
+      "sub": "Orders, setup and warranty in a few lines.",
+      "q1": "How do I order KEVIN?",
+      "a1": "Choose a front cover on the configure page and pay through secure checkout. Shipping is free across the EU, Switzerland, Liechtenstein, Norway and Iceland.",
+      "q2": "I need help with placement or the app.",
+      "a2": "Read the setup guide first. Still unsure? Email us a photo of the room and the window and we'll tell you where KEVIN works best.",
+      "q3": "My KEVIN stopped working.",
+      "a3": "KEVIN has a 3-year Swiss warranty. Email us the serial number from the bottom of the device and a short description, and we'll arrange a repair or replacement.",
+      "q4": "Press or partnership request?",
+      "a4": "Product photos, a fact sheet and interview requests are on our press page.",
+      "q5": "Where is my order?",
+      "a5": "Order confirmations and tracking numbers are sent by email as soon as KEVIN ships. Returns are accepted within 30 days.",
+      "q6": "How do warranty repairs work?",
+      "a6": "Send us the serial number and a short description of the fault. We reply with the next step, usually a repair or a replacement unit."
+    },
+    "still": {
+      "title": "Still have questions?",
+      "body": "Can't find the answer you're looking for? Our team is happy to help.",
+      "button": "Ask a question"
+    },
+    "marquee": "Thanks for visiting",
+    "cta": {
+      "heading": "Ready to buy?",
+      "sub": "Choose a front cover and continue to secure checkout.",
+      "primary": "Configure & buy KEVIN 3.0",
+      "secondary": "Read the setup guide"
+    }
   }
 }

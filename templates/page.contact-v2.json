@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "contact_hub": {
+      "type": "contact-hub",
+      "settings": {}
+    }
+  },
+  "order": [
+    "contact_hub"
+  ]
+}

@@ -269,3 +269,32 @@
     if (item && item.length) track(item[0], item[1]);
   });
 })();
+
+/* KEVIN order source: saves where the buyer came from onto the Shopify cart, so every order shows it
+   under "Additional details". Runs only after the visitor accepts analytics cookies. Added 2026-12-05. */
+;(function(){"use strict";
+var FT="kevin_first_touch",VC="kevin_visit_count",PV="kevin_pages_session",LT="kevin_last_touch";
+function ok(){try{var cp=window.Shopify&&window.Shopify.customerPrivacy;return!!(cp&&typeof cp.analyticsProcessingAllowed=="function"&&cp.analyticsProcessingAllowed())}catch(e){return!1}}
+function st(k){try{return k==="l"?window.localStorage:window.sessionStorage}catch(e){return null}}
+function cut(v,n){return String(v==null?"":v).slice(0,n||200)}
+function params(){var o={};try{var p=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","gbraid","wbraid","fbclid","msclkid"].forEach(function(k){var v=p.get(k);v&&(o[k]=cut(v,100))})}catch(e){}return o}
+function refHost(){try{return document.referrer?new URL(document.referrer).hostname:""}catch(e){return""}}
+function srcOf(p,h){if(p.utm_source)return p.utm_source+" / "+(p.utm_medium||"(none)");if(p.gclid||p.gbraid||p.wbraid)return"google / cpc";if(p.msclkid)return"bing / cpc";if(p.fbclid)return"facebook / social";var self=location.hostname.replace(/^www\./,"");if(!h||h.indexOf(self)!==-1||/shopify|checkout/.test(h))return"(direct) / (none)";if(/(^|\.)(google|bing|duckduckgo|ecosia|yahoo|qwant|startpage|yandex|baidu)\./.test(h))return h.replace(/^www\./,"")+" / organic";return h.replace(/^www\./,"")+" / referral"}
+function touch(){var p=params(),h=refHost();return{ts:Date.now(),date:new Date().toISOString().slice(0,16).replace("T"," ")+" UTC",source:srcOf(p,h),campaign:p.utm_campaign||"",ad:p.utm_content||"",site:p.utm_term||"",click:p.gclid?"gclid":p.gbraid?"gbraid":p.wbraid?"wbraid":p.msclkid?"msclkid":p.fbclid?"fbclid":"",landing:cut(location.pathname,120),from:cut(h,80),has:Object.keys(p).length>0}}
+function fmt(t){return[t.date,t.source,t.campaign&&"campaign="+t.campaign,t.ad&&"ad="+t.ad,t.site&&"site="+t.site,t.click&&"click="+t.click,"landing="+t.landing,t.from&&"from="+t.from].filter(Boolean).join(" | ")}
+function device(){var u=navigator.userAgent||"",os=/iPhone|iPad|iPod/.test(u)?"iOS "+((u.match(/OS (\d+(?:_\d+)*)/)||[])[1]||"").replace(/_/g,"."):/Android/.test(u)?"Android "+((u.match(/Android ([\d.]+)/)||[])[1]||""):/Mac OS X/.test(u)?"macOS":/Windows/.test(u)?"Windows":/Linux/.test(u)?"Linux":"other",w=window.innerWidth||0,cls=/iPad|Tablet/.test(u)?"tablet":w<768?"mobile":w<1024?"tablet":"desktop",br=/Edg\//.test(u)?"Edge":/SamsungBrowser/.test(u)?"Samsung":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"other",model=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":((u.match(/Android [\d.]+; ([^;)]+)/)||[])[1]||"");model==="K"&&(model="");return[cls,os,br,model&&cut(model,40),screen.width+"x"+screen.height].filter(Boolean).join(" | ")}
+function gaId(){var m=document.cookie.match(/(?:^|; )_ga=GA\d\.\d\.(\d+\.\d+)/);return m?m[1]:""}
+var sent=!1;
+function run(){if(sent||!ok())return;var L=st("l"),S=st("s");if(!L||!S)return;sent=!0;
+var now=touch(),fresh=!S.getItem(PV);
+L.getItem(FT)||L.setItem(FT,JSON.stringify(now));
+fresh&&L.setItem(VC,String((+L.getItem(VC)||0)+1));
+(fresh||now.has)&&S.setItem(LT,JSON.stringify(now));
+var pages=(+S.getItem(PV)||0)+1;S.setItem(PV,String(pages));
+var ft,lt;try{ft=JSON.parse(L.getItem(FT))}catch(e){ft=now}try{lt=JSON.parse(S.getItem(LT))||now}catch(e){lt=now}
+var attrs={"Source - first visit":cut(fmt(ft),255),"Source - this visit":cut(fmt(lt),255),"Visits incl. this one":L.getItem(VC)||"1","Pages viewed this visit":String(pages),"Days since first visit":String(Math.max(0,Math.floor((Date.now()-(ft.ts||Date.now()))/864e5))),"Device":device(),"Site language":cut(document.documentElement.getAttribute("lang")||"",20),"GA client ID":gaId()};
+var root=(window.Shopify&&window.Shopify.routes&&window.Shopify.routes.root)||"/";
+try{fetch(root+"cart/update.js",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({attributes:attrs})}).catch(function(){})}catch(e){}}
+(function boot(n){run();if(!sent&&n<20)setTimeout(function(){boot(n+1)},500)})(0);
+document.addEventListener("visitorConsentCollected",function(){setTimeout(run,300)});
+})();

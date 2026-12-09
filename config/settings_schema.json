@@ -4,8 +4,8 @@
     "theme_name": "Kevin",
     "theme_version": "2.1.0",
     "theme_author": "Kevin",
-    "theme_documentation_url": "https:\/\/mitipi.eu",
-    "theme_support_url": "https:\/\/mitipi.eu\/pages\/contact"
+    "theme_documentation_url": "https://mitipi.eu",
+    "theme_support_url": "https://mitipi.eu/pages/contact"
   },
   {
     "name": "Products",
@@ -23,11 +23,11 @@
       },
       {
         "type": "paragraph",
-        "content": "Required: Assign Kevin (buy) product below with Color variants. Without a product, configure preview works but checkout will not. Create a Page with handle \"llms\" and template \"llms\" for AI-readable summary at \/pages\/llms."
+        "content": "Required: Assign Kevin (buy) product below with Color variants. Without a product, configure preview works but checkout will not. Create a Page with handle \"llms\" and template \"llms\" for AI-readable summary at /pages/llms."
       },
       {
         "type": "paragraph",
-        "content": "Multi-language: config\/languages.json is the registry. Run node scripts\/build-locales.mjs, node scripts\/translate-locales.mjs (DEEPL_API_KEY), then .\/scripts\/activate-locales.sh for Shopify locales, market URLs, and Admin translations. Theme strings live in locales\/*.json."
+        "content": "Multi-language: config/languages.json is the registry. Run node scripts/build-locales.mjs, node scripts/translate-locales.mjs (DEEPL_API_KEY), then ./scripts/activate-locales.sh for Shopify locales, market URLs, and Admin translations. Theme strings live in locales/*.json."
       }
     ]
   },
@@ -40,7 +40,7 @@
       },
       {
         "type": "paragraph",
-        "content": "Markets: set Switzerland\/EU as needed for CHF pricing. Abandoned checkout: enable Shopify Email or Klaviyo in admin."
+        "content": "Markets: set Switzerland/EU as needed for CHF pricing. Abandoned checkout: enable Shopify Email or Klaviyo in admin."
       }
     ]
   },
@@ -49,11 +49,11 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Homepage and section text: use Customize and switch language (EN \/ NL \/ FR \/ DE \/ CS) before editing. Logo and favicon below are the same for all languages."
+        "content": "Homepage and section text: use Customize and switch language (EN / NL / FR / DE / CS) before editing. Logo and favicon below are the same for all languages."
       },
       {
         "type": "paragraph",
-        "content": "Navigation menus: Online Store → Navigation, or run npm run cms:navigation from the theme repo. See docs\/CONTENT-TEAM-GUIDE.md."
+        "content": "Navigation menus: Online Store → Navigation, or run npm run cms:navigation from the theme repo. See docs/CONTENT-TEAM-GUIDE.md."
       }
     ]
   },
@@ -86,7 +86,7 @@
     ]
   },
   {
-    "name": "SEO \/ AI visibility",
+    "name": "SEO / AI visibility",
     "settings": [
       {
         "type": "paragraph",

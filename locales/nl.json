@@ -393,8 +393,8 @@
       "overline": "Waarom huizen worden uitgekozen",
       "heading": "Een leeg ogend huis is het makkelijkste doelwit in de straat.",
       "subheading": "Donkere ramen, één lamp op een tijdschakelaar, stilte in de gang — dat checkt een gelegenheidsinbreker in seconden, vanaf de stoep. Kevin laat het tegenovergestelde zien: een huis dat bewoond lijkt en klinkt, of je nu op je werk bent, op vakantie, of vanavond als enige thuis.",
-      "tile_1_title": "Schaduwen die bewegen als mensen",
-      "tile_1_body": "Bewegende silhouetten op de muur of het plafond, zichtbaar door de gordijnen — het teken van leven waar een inbreker naar zoekt voordat hij een huis kiest.",
+      "tile_1_title": "Beweging die laat zien dat er echt iemand thuis is",
+      "tile_1_body": "KEVIN 3.0 bootst dag en nacht een echte bewoner of een heel gezin na. Levensechte, natuurlijke silhouetten bewegen door de kamers en gangen van je huis.",
       "tile_2_title": "Het geluid van een gewone avond",
       "tile_2_body": "Een gesprek, de tv, koken, een hond die blaft bij de deurbel — afgespeeld vanaf het apparaat, zodat er ook van dichtbij duidelijk iemand thuis is.",
       "tile_3_title": "Tijdschakelaars houden niemand voor de gek",
@@ -914,5 +914,88 @@
     "quantity_unavailable": "Verlaag het aantal en probeer opnieuw.",
     "selection_price_note": "Prijs voor deze keuze. Bezorging en aanbiedingen voor de hele winkelwagen worden in je winkelwagen bevestigd.",
     "retry_price": "Prijs opnieuw laden"
+  },
+  "contact_hub": {
+    "hero": {
+      "overline": "Contact",
+      "heading": "Praat met de mensen achter KEVIN.",
+      "lede": "Vragen over KEVIN®, je bestelling of de app? Schrijf ons. We staan 7 dagen per week voor je klaar.",
+      "form_link": "Stuur een bericht"
+    },
+    "cards": {
+      "label": "Zo bereik je ons",
+      "support_title": "Support",
+      "support_body": "Hulp bij installatie, de app of je KEVIN.",
+      "question_title": "Stel een vraag",
+      "question_body": "Twijfel je welke KEVIN bij je huis past? Vraag het ons gerust.",
+      "customer_title": "Klantenservice",
+      "customer_body": "Bestellingen, levering, retouren en garantie.",
+      "press_title": "Pers",
+      "press_body": "Foto's, factsheet en interviewaanvragen.",
+      "press_link": "Naar de perspagina"
+    },
+    "locations": {
+      "overline": "Onze vestigingen",
+      "heading": "Je vindt ons in Fribourg, Berlijn en Santa Clara.",
+      "sub": "Hoofdkantoor in Zwitserland, met teams voor de EU en Noord-Amerika.",
+      "role_hq": "Hoofdkantoor",
+      "role_eu": "EU-markt",
+      "role_na": "Noord-Amerika",
+      "country_ch": "Zwitserland",
+      "country_de": "Duitsland",
+      "country_us": "VS",
+      "register": "Handelsregister",
+      "vat": "Btw-nummer",
+      "directions": "Routebeschrijving"
+    },
+    "form": {
+      "overline": "Schrijf ons",
+      "statement": "Vertel ons waarmee we je kunnen helpen. Je bericht gaat rechtstreeks naar onze teams in Fribourg, Berlijn en Santa Clara.",
+      "prefer_email": "Liever per e-mail?",
+      "success": "Bedankt! Je bericht is onderweg. We nemen zo snel mogelijk contact met je op.",
+      "error": "Controleer de gemarkeerde velden.",
+      "name": "Je naam",
+      "email": "E-mailadres",
+      "order": "Bestelnummer",
+      "optional": "optioneel",
+      "topic": "Waar gaat het over?",
+      "topic_order": "Bestelling & levering",
+      "topic_setup": "Installatie & app",
+      "topic_warranty": "Garantie & reparatie",
+      "topic_other": "Iets anders",
+      "message": "Je bericht",
+      "consent": "Ik ga ermee akkoord dat Mitipi mijn gegevens gebruikt om op mijn bericht te reageren. Meer hierover in ons",
+      "privacy": "Privacybeleid",
+      "send": "Versturen"
+    },
+    "faq": {
+      "overline": "Veelgestelde vragen",
+      "heading": "Snel antwoord voordat je ons schrijft.",
+      "sub": "Bestellen, installatie en garantie in een paar regels.",
+      "q1": "Hoe bestel ik KEVIN?",
+      "a1": "Kies een frontcover op de configuratiepagina en betaal via de beveiligde checkout. Verzending is gratis in de EU, Zwitserland, Liechtenstein, Noorwegen en IJsland.",
+      "q2": "Ik heb hulp nodig bij de plaatsing of de app.",
+      "a2": "Lees eerst de installatiegids. Twijfel je nog? Mail ons een foto van de kamer en het raam, dan vertellen we je waar KEVIN het best werkt.",
+      "q3": "Mijn KEVIN werkt niet meer.",
+      "a3": "KEVIN heeft 3 jaar Zwitserse garantie. Mail ons het serienummer aan de onderkant van het apparaat en een korte omschrijving, dan regelen we een reparatie of vervanging.",
+      "q4": "Pers- of partneraanvraag?",
+      "a4": "Productfoto's, een factsheet en interviewaanvragen vind je op onze perspagina.",
+      "q5": "Waar blijft mijn bestelling?",
+      "a5": "Je ontvangt de orderbevestiging en het trackingnummer per e-mail zodra KEVIN verzonden is. Retourneren kan binnen 30 dagen.",
+      "q6": "Hoe werkt een garantiereparatie?",
+      "a6": "Stuur ons het serienummer en een korte omschrijving van het probleem. We laten je weten wat de volgende stap is, meestal een reparatie of een vervangend toestel."
+    },
+    "still": {
+      "title": "Nog vragen?",
+      "body": "Vind je het antwoord niet? Ons team helpt je graag verder.",
+      "button": "Stel een vraag"
+    },
+    "marquee": "Bedankt voor je bezoek",
+    "cta": {
+      "heading": "Klaar om te kopen?",
+      "sub": "Kies een frontcover en ga verder naar de beveiligde checkout.",
+      "primary": "KEVIN 3.0 samenstellen & kopen",
+      "secondary": "Lees de installatiegids"
+    }
   }
 }
