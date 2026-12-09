@@ -10,5 +10,7 @@
       }
     }
   },
-  "order": ["configure"]
+  "order": [
+    "configure"
+  ]
 }

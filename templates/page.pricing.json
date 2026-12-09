@@ -12,9 +12,9 @@
         "cta_heading": "Own it. No renewals, no reminders.",
         "cta_subheading": "Choose a front cover and continue to secure checkout.",
         "cta_primary": "Configure & buy Kevin",
-        "cta_primary_url": "/pages/configure?plan=buy",
+        "cta_primary_url": "\/pages\/configure?plan=buy",
         "cta_secondary": "See the features",
-        "cta_secondary_url": "/pages/features"
+        "cta_secondary_url": "\/pages\/features"
       },
       "blocks": {
         "block_1": {
@@ -30,7 +30,7 @@
           "type": "richtext",
           "settings": {
             "title": "Included with Kevin",
-            "body": "<p>Kevin 3 with the Grey front cover · power adapter · the Kevin app for iOS and Android · 70+ hours of light, shadow and sound scenes · lifetime software updates · 3-year Swiss warranty · 30-day returns · free shipping across the EU, Switzerland, Liechtenstein, Norway and Iceland.</p><p>Optional: colour front covers in Red, Brown, Blue or White, €29.95 each.</p>"
+            "body": "<p>Kevin 3 with the Grey front cover · power adapter · the Kevin app for iOS and Android · 70+ hours of light, shadow and sound scenes · lifetime software updates · 3-year Swiss warranty · 30-day returns · free shipping across the EU, Switzerland, Liechtenstein, Norway and Iceland.<\/p><p>Optional: colour front covers in Red, Brown, Blue or White, €29.95 each.<\/p>"
           }
         },
         "block_3": {
@@ -57,35 +57,35 @@
           "type": "faq",
           "settings": {
             "question": "Is there a subscription?",
-            "answer": "<p>No. You pay once. Software updates, the app and all built-in scenes are included for the life of the device. There is no monitoring plan because Kevin does not monitor: it deters.</p>"
+            "answer": "<p>No. You pay once. Software updates, the app and all built-in scenes are included for the life of the device. There is no monitoring plan because Kevin does not monitor: it deters.<\/p>"
           }
         },
         "block_6": {
           "type": "faq",
           "settings": {
             "question": "How does it compare with a monitored alarm?",
-            "answer": "<p>A monitored alarm reacts after someone tests the door and charges every month. Kevin costs €579.95 once and works before the attempt, by making the home look occupied. Many owners run both: alarm for detection, Kevin for prevention.</p>"
+            "answer": "<p>A monitored alarm reacts after someone tests the door and charges every month. Kevin costs €579.95 once and works before the attempt, by making the home look occupied. Many owners run both: alarm for detection, Kevin for prevention.<\/p>"
           }
         },
         "block_7": {
           "type": "faq",
           "settings": {
             "question": "Where is shipping free?",
-            "answer": "<p>Across the EU, Switzerland, Liechtenstein, Norway and Iceland. Prices and taxes are shown for your country at checkout.</p>"
+            "answer": "<p>Across the EU, Switzerland, Liechtenstein, Norway and Iceland. Prices and taxes are shown for your country at checkout.<\/p>"
           }
         },
         "block_8": {
           "type": "faq",
           "settings": {
             "question": "What if I change my mind?",
-            "answer": "<p>Return Kevin within 30 days. Try it at home, step outside after dark and look at your own window. If it is not for you, send it back.</p>"
+            "answer": "<p>Return Kevin within 30 days. Try it at home, step outside after dark and look at your own window. If it is not for you, send it back.<\/p>"
           }
         },
         "block_9": {
           "type": "richtext",
           "settings": {
             "title": "Secure checkout",
-            "body": "<p>Choose your cover, pay by card or your preferred method through Shopify checkout. You receive an order confirmation and a tracking number as soon as Kevin ships.</p>"
+            "body": "<p>Choose your cover, pay by card or your preferred method through Shopify checkout. You receive an order confirmation and a tracking number as soon as Kevin ships.<\/p>"
           }
         }
       },
