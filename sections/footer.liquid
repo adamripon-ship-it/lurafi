@@ -110,9 +110,19 @@
             <a href="{{ policy.url }}" data-kevin-event="nav_click" data-kevin-label="legal_notice">{{ 'footer.legal_notice' | t }}</a>
           {%- endif -%}
         {%- endfor -%}
+        {%- case request.locale.iso_code -%}
+          {%- when 'de' -%}{%- assign kvn_cookie_label = 'Cookie-Einstellungen' -%}
+          {%- when 'fr' -%}{%- assign kvn_cookie_label = 'Paramètres des cookies' -%}
+          {%- when 'nl' -%}{%- assign kvn_cookie_label = 'Cookie-instellingen' -%}
+          {%- when 'cs' -%}{%- assign kvn_cookie_label = 'Nastavení cookies' -%}
+          {%- else -%}{%- assign kvn_cookie_label = 'Cookie settings' -%}
+        {%- endcase -%}
+        <a href="#cookie-settings" data-kevin-event="nav_click" data-kevin-label="cookie_settings" onclick="if(window.privacyBanner&&window.privacyBanner.showPreferences){window.privacyBanner.showPreferences();return false;}">{{ kvn_cookie_label }}</a>
         {%- if pages.llms -%}
           <a href="{{ pages.llms.url }}" data-kevin-event="nav_click" data-kevin-label="llm_summary">{{ 'footer.llm_summary' | t }}</a>
         {%- endif -%}
+        <a href="/llms.txt" data-kevin-event="nav_click" data-kevin-label="llms_txt">llms.txt</a>
+        <a href="/llms-full.txt" data-kevin-event="nav_click" data-kevin-label="llms_full_txt">llms-full.txt</a>
       </div>
     </div>
     {%- comment -%}

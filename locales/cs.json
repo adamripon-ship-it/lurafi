@@ -370,7 +370,7 @@
   },
   "home": {
     "specs": {
-      "eyebrow": "Na první pohled",
+      "eyebrow": "Specifikace",
       "heading": "Zapojit a používat. 9 W. Bez kamery a mikrofonu.",
       "image_alt": "Kevin® device — fabric front panel and top controls, studio product photo"
     },
@@ -393,7 +393,8 @@
       "trust_3": "Odolný vůči rušičkám",
       "deploy_cache_bust": "2026-08-31T15:40:56.383Z",
       "press_label": "Psali o nás",
-      "press_aria": "Ohlasy v médiích"
+      "press_aria": "Ohlasy v médiích",
+      "headline_accent": "dál"
     },
     "problem": {
       "overline": "Proč si zloději vybírají",
@@ -406,7 +407,8 @@
       "tile_3_title": "Časovače nikoho neoklamou",
       "tile_3_body": "Stejná lampa ve stejnou dobu každý večer působí jako automat. Kevin mění světlo, stín a zvuk až čtyři týdny bez opakování.",
       "tile_4_title": "Vrstva, která vašemu alarmu chybí",
-      "tile_4_body": "Alarm reaguje, až když někdo zkusí dveře. Kevin působí předtím: z ulice dům vypadá obydleně, takže pokus ani nezačne. Alarm si nechte – dejte před něj prevenci."
+      "tile_4_body": "Alarm reaguje, až když někdo zkusí dveře. Kevin působí předtím: z ulice dům vypadá obydleně, takže pokus ani nezačne. Alarm si nechte – dejte před něj prevenci.",
+      "heading_accent": "nejsnadnější"
     },
     "app": {
       "overline": "Aplikace Kevin",
@@ -425,7 +427,8 @@
       "ui_row_2": "19:45 — Televizní večer",
       "ui_row_3": "21:10 — Štěkot při zvonku",
       "ui_row_4": "Režim pryč — spustí se, když odejdete",
-      "carousel_label": "App screenshots"
+      "carousel_label": "App screenshots",
+      "heading_accent": "jednou"
     },
     "stats": {
       "heading": "Uvěřitelné týdny, ne minuty.",
@@ -440,16 +443,18 @@
       "badge_1": "Žádné předplatné monitoringu",
       "badge_2": "Vyvinuto a navrženo ve Švýcarsku",
       "badge_3": "Přehrává lokálně – odolný vůči rušičkám",
-      "ticker_items": "Zvuky kuchyně|Televizní večer|Štěkot psa|Sprcha|Vysávání|Telefonát|Domácí úkoly|Večeře|Večerní čtení|Ranní rutina"
+      "ticker_items": "Zvuky kuchyně|Televizní večer|Štěkot psa|Sprcha|Vysávání|Telefonát|Domácí úkoly|Večeře|Večerní čtení|Ranní rutina",
+      "heading_accent": "týdny"
     },
     "pricing": {
       "overline": "Vlastněte Kevin®",
-      "heading": "Jedna platba. Žádné poplatky za monitoring. Navždy váš.",
+      "heading": "Jedna platba. Žádné poplatky za bezpečnostní monitoring. KEVIN 3.0 je navždy váš.",
       "subheading": "Kupte Kevina najednou: 70+ hodin simulací, doživotní aktualizace softwaru, 3letá švýcarská záruka, vrácení do 30 dnů a doprava zdarma po celé EU.",
       "buy_label": "Vlastněte Kevin®",
       "buy_tagline": "Jednorázový nákup. Všechny aktualizace v ceně.",
       "buy_cta": "Sestavit a koupit KEVIN 3.0",
-      "buy_features": "Plné vlastnictví zařízení|Více než 70 hodin vestavěných simulací|Týdenní plány a aktivace podle polohy|Nahrajte vlastní domácí zvuky|Flexibilní umístění s 3m napájecím kabelem|Doprava zdarma|3letá záruka"
+      "buy_features": "Plné vlastnictví zařízení|Více než 70 hodin vestavěných simulací|Týdenní plány a aktivace podle polohy|Nahrajte vlastní domácí zvuky|Flexibilní umístění s 3m napájecím kabelem|Doprava zdarma|3letá záruka",
+      "heading_accent": "váš"
     },
     "cta": {
       "heading": "Nenechte svůj domov dnes večer vypadat prázdně.",
@@ -482,32 +487,63 @@
       "col_1_status": "Signál ztracen",
       "col_2_title": "Kevin",
       "col_2_body": "Světlo, stín a zvuk pokračují z lokální paměti – dům nevynechá ani vteřinu.",
-      "col_2_status": "Hraje dál"
+      "col_2_status": "Hraje dál",
+      "heading_accent": "dál"
     },
     "authority": {
       "overline": "Proč Kevin",
       "heading": "Tři úkoly. Jedno tiché zařízení.",
       "subheading": "Kevin je tu pro hodiny, kdy je domov opravdu prázdný – a pro noci, kdy je někdo doma sám.",
-      "trust_1": "Prevence, ne reakce",
+      "trust_1": "Přehrává lokálně a odolá rušičkám",
       "trust_2": "Vyvinuto ve Švýcarsku",
-      "trust_3": "Simuluje lidi i psy",
+      "trust_3": "Odrazuje zloděje i predátory",
       "quote": "The small Kevin.3 is unrivalled in that it's an easy-to-use, all-in-one solution that delivers a truly spectacular show.",
       "quote_author": "Michael Restin, Galaxus",
       "quote_source": "Test produktu, 9. ledna 2026",
       "quote_url": "https://www.galaxus.ch/en/page/swiss-burglar-deterrent-kevin-third-generation-review-41109",
-      "reason_1_title": "Zabránit vloupání",
-      "reason_1_body": "Zloději si vybírají snadné, prázdné cíle. Dům, který svítí, hýbe se a mluví, přeskočí.",
-      "reason_2_title": "Dohled nad druhým domovem",
-      "reason_2_body": "Chaty, rekreační byty a lodě zůstávají mezi vašimi návštěvami věrohodně obydlené.",
-      "reason_3_title": "Nikdy „sám doma“",
-      "reason_3_body": "Pro rodiče, který žije sám, nebo dceru v prvním bytě: hlasy, pohyb a pes – aby domov nikdy nevypadal jako snadný cíl."
+      "reason_1_title": "Odstrašení pro všechny smysly",
+      "reason_1_tagline": "Oklame oči i uši.",
+      "reason_1_body": "Zloději si dům odhadnou během pár vteřin: pohledem do oken a poslechem u dveří. Teplé, proměnlivé světlo spolu s běžným ruchem živé domácnosti vytváří nezaměnitelný obraz života uvnitř a zastaví zvědavé pohledy už na chodníku.",
+      "reason_2_title": "Dynamická nepravidelnost",
+      "reason_2_tagline": "Rozbíjí robotický rytmus.",
+      "reason_2_body": "Zkušení zloději vědí, že jedna lampa, která se rozsvítí za soumraku, je jen levný časovač. Díky neustálým změnám načasování, jasu a zvuků v pozadí váš domov dýchá živou, nenacvičenou energií skutečného rodinného večera.",
+      "reason_3_title": "Zasetá pochybnost",
+      "reason_3_tagline": "Rozmyslí si to dřív, než se dotknou zámku.",
+      "reason_3_body": "Zloději chtějí snadný úlovek, ne konfrontaci. Když každý pohled i krok u vašich dveří napovídá, že je uvnitř někdo vzhůru a pohybuje se, riziko roste a oni se potichu vytratí hledat jinde.",
+      "heading_accent": "Jedno"
     },
     "audience": {
       "overline": "Koho Kevin chrání",
-      "heading": "Každý domov je někdy prázdný.",
+      "heading": "Nedovolte, aby váš domov vypadal prázdně.",
       "subheading": "Kevin se nastěhuje tam, odkud se život na chvíli odstěhoval – na večer, sezónu nebo semestr.",
       "chips": "Rodiny na dovolené|Časté služební cesty|Expati|Lidé žijící sami|První byt v novém městě|Matky samoživitelky|Senioři a vdovy|Druhé domovy a chaty|Lodě a jachty|Kanceláře, obchody a ambasády",
-      "story": "Její první garsonka, nové město, 400 km od domova. Kevin ji naplní hlasy, světlem a psem, který slyší zvonek—aby nikdy nepůsobila, ani nezněla, jako by žila sama."
+      "story": "Její první garsonka, nové město, 400 km od domova. Kevin ji naplní hlasy, světlem a psem, který slyší zvonek—aby nikdy nepůsobila, ani nezněla, jako by žila sama.",
+      "heading_accent": "Nedovolte"
+    },
+    "selling_points": {
+      "label": "Proč Kevin",
+      "point_1": "Švýcarské inženýrství",
+      "point_2": "Záruka 3 roky",
+      "point_3": "Odborná zákaznická podpora"
+    },
+    "selling_points_2": {
+      "label": "Funguje bez Wi-Fi",
+      "point_1": "Odolný vůči rušičkám",
+      "point_2": "Nezávislý na Wi-Fi",
+      "point_3": "Běží lokálně"
+    },
+    "selling_points_3": {
+      "label": "Jednoduché a soukromé",
+      "point_1": "Bez kamery a mikrofonu",
+      "point_2": "Bez předplatného",
+      "point_3": "Bez vrtání"
+    },
+    "presence_banner": {
+      "lead": "Skutečná simulace přítomnosti:",
+      "items": "vaše pohyby|vaše osobní zvuky|vaše televize|vaše pračka|štěkot vašeho psa|vaše sprcha|vaše telefonní hovory|vaše vlastní nahrávky|vaše mikrovlnka|vaše rychlovarná konvice",
+      "finale": "A to není všechno. Myslíme na všechno!",
+      "pause": "Pozastavit animaci",
+      "play": "Spustit animaci"
     }
   },
   "stats": {
@@ -619,9 +655,11 @@
     "privacy_label": "Soukromí",
     "privacy_value": "Bez kamery. Bez mikrofonu. Bez odposlouchávání. Bez sdílení s třetími stranami.",
     "storage_label": "Knihovna simulací",
-    "storage_value": "Více než 70 hodin aktivit a zvuků uložených lokálně na zařízení",
+    "storage_value": "Nahrajte si vlastní zvuky a aktivity – vše uložené lokálně ve vašem zařízení KEVIN 3.0.",
     "placement_label": "Nejlepší umístění",
-    "placement_value": "U viditelného okna se stěnou nebo stropem pro stíny"
+    "placement_value": "U viditelného okna se stěnou nebo stropem pro stíny",
+    "bluetooth_label": "Bluetooth reproduktor",
+    "bluetooth_value": "Přehrávejte vlastní hudbu"
   },
   "colors": {
     "grey": "Šedá",

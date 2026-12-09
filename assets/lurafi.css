@@ -159,6 +159,37 @@ select:focus-visible,
   letter-spacing: -0.003em;
 }
 
+/* Accent word in a section heading (snippets/section-intro.liquid, `accent`):
+   the same flowing brand colours as the hero accent and the animated strip.
+   The colour list repeats twice so the loop has no visible seam. Deeper tones
+   on light sections keep large-text contrast above 3:1; dark sections and the
+   dark "nightfall" pages (home, cart) use the
+   brighter set. */
+.headline-accent {
+  padding-bottom: 0.1em;
+  background-image: linear-gradient(90deg, #e31c79, #8f2fe0, #0071e3, #c4126a, #e31c79, #8f2fe0, #0071e3, #c4126a, #e31c79);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: headline-accent-flow 4s linear infinite;
+}
+body.nightfall .headline-accent,
+.section-intro--dark .headline-accent {
+  background-image: linear-gradient(90deg, #ff6ba8, #b44dff, #2997ff, #e31c79, #ff6ba8, #b44dff, #2997ff, #e31c79, #ff6ba8);
+}
+@keyframes headline-accent-flow {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+.motion-reduced .headline-accent { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .headline-accent { animation: none; }
+}
+@media (forced-colors: active) {
+  .headline-accent { background-image: none; -webkit-text-fill-color: currentColor; }
+}
+
 .body-elevated {
   font-size: clamp(19px, 2.5vw, 28px);
   line-height: 1.2;
@@ -1508,6 +1539,73 @@ body.mobile-nav-open { overflow: hidden; }
   min-height: 48px;
   padding: 4px 0;
   text-align: center;
+}
+/* Plain trust items that should read as strongly as the Swiss badge text. */
+.trust-badges__item--strong {
+  color: var(--apple-text);
+  font-weight: 600;
+}
+.trust-badges__item--strong { gap: 8px; }
+/* Animated shield in front of "Deters burglars and predators": a soft pulse pushing outward. */
+.deter-icon { flex: 0 0 auto; overflow: visible; }
+.deter-icon__ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: deter-icon-pulse 3.2s ease-in-out infinite;
+}
+.deter-icon__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: deter-icon-beat 3.2s ease-in-out infinite;
+}
+@keyframes deter-icon-pulse {
+  0% { transform: scale(0.45); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+@keyframes deter-icon-beat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.25); }
+  45% { transform: scale(1); }
+}
+.motion-reduced .deter-icon__ring,
+.motion-reduced .deter-icon__dot { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .deter-icon__ring,
+  .deter-icon__dot { animation: none; }
+}
+/* Animated icon in front of "Plays locally & jammer-resilient": jamming noise
+   bounces off both sides while the device inside keeps playing. */
+.jam-icon { flex: 0 0 auto; overflow: visible; }
+.jam-icon__wave,
+.jam-icon__bar { transform-box: fill-box; transform-origin: center; }
+.jam-icon__wave { animation: jam-icon-wave 4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+.jam-icon__wave--b { animation-name: jam-icon-wave-b; animation-delay: -0.7s; }
+.jam-icon__bar { animation: jam-icon-play 4s ease-in-out infinite; }
+.jam-icon__bar--2 { animation-delay: -2s; }
+@keyframes jam-icon-wave {
+  0% { opacity: 0.3; transform: translateX(-1.6px); }
+  28% { opacity: 1; transform: translateX(-0.2px); }
+  46% { opacity: 1; transform: translateX(1.1px); }
+  62% { opacity: 0.85; transform: translateX(0.1px); }
+  100% { opacity: 0.3; transform: translateX(-1.6px); }
+}
+@keyframes jam-icon-wave-b {
+  0% { opacity: 0.3; transform: translateX(1.6px); }
+  28% { opacity: 1; transform: translateX(0.2px); }
+  46% { opacity: 1; transform: translateX(-1.1px); }
+  62% { opacity: 0.85; transform: translateX(-0.1px); }
+  100% { opacity: 0.3; transform: translateX(1.6px); }
+}
+@keyframes jam-icon-play {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+.motion-reduced .jam-icon__wave,
+.motion-reduced .jam-icon__bar { animation: none; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .jam-icon__wave,
+  .jam-icon__bar { animation: none; opacity: 1; transform: none; }
 }
 .trust-proof-row {
   display: grid;

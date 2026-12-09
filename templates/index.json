@@ -104,58 +104,8 @@
     },
     "specs": {
       "type": "lp-specs",
-      "blocks": {
-        "spec_row_1": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Size",
-            "value": "Approx. 21.2 × 10.2 × 9.2 cm"
-          }
-        },
-        "spec_row_2": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Power",
-            "value": "Mains powered with 3 m cable; typical use around 9 W"
-          }
-        },
-        "spec_row_3": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Connectivity",
-            "value": "Wi-Fi and Bluetooth for app control; simulations play locally on device (jammer-resilient)"
-          }
-        },
-        "spec_row_4": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Privacy",
-            "value": "No camera. No microphone. No listening. No third-party sharing."
-          }
-        },
-        "spec_row_5": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Simulation library",
-            "value": "70+ hours of activities and sounds stored locally on the device"
-          }
-        },
-        "spec_row_6": {
-          "type": "spec_row",
-          "settings": {
-            "label": "Best placement",
-            "value": "Near a visible window, with a wall or ceiling for shadows"
-          }
-        }
-      },
-      "block_order": [
-        "spec_row_1",
-        "spec_row_2",
-        "spec_row_3",
-        "spec_row_4",
-        "spec_row_5",
-        "spec_row_6"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {}
     },
     "faq": {
@@ -174,13 +124,51 @@
     "explorer": {
       "type": "kevin-explorer",
       "settings": {}
+    },
+    "selling_points": {
+      "type": "lp-selling-points",
+      "settings": {
+        "point_1": "",
+        "point_2": "",
+        "point_3": ""
+      }
+    },
+    "selling_points_2": {
+      "type": "lp-selling-points",
+      "settings": {
+        "content_set": "offline",
+        "point_1": "",
+        "point_2": "",
+        "point_3": ""
+      }
+    },
+    "selling_points_3": {
+      "type": "lp-selling-points",
+      "settings": {
+        "content_set": "simple",
+        "point_1": "",
+        "point_2": "",
+        "point_3": ""
+      }
+    },
+    "presence_rotator": {
+      "type": "lp-presence-rotator",
+      "settings": {
+        "lead": "",
+        "items": "",
+        "finale": ""
+      }
     }
   },
   "order": [
     "hero",
+    "selling_points",
     "video_showcase",
+    "selling_points_2",
     "problem",
+    "selling_points_3",
     "mechanism",
+    "presence_rotator",
     "explorer",
     "stats",
     "jammer",

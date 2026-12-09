@@ -18,6 +18,7 @@
   # Decode stored entities before the | escape in the phone UI so a pre-encoded
   # value cannot double-escape (matches section-intro).
   assign ui_status = ui_status | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"'
+  assign heading_accent = 'home.app.heading_accent' | t
 -%}
 
 <section id="app" class="section-apple lp-app bg-gray">
@@ -27,6 +28,7 @@
       overline: overline,
       heading: heading,
       subheading: subheading,
+      accent: heading_accent,
       theme: 'dark',
       subhead_narrow: true
     %}

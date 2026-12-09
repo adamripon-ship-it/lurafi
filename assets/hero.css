@@ -641,17 +641,30 @@ html.no-js .hero-banner__product-stage {
 }
 
 /* Accent word in the hero headline (locale key home.hero.headline_accent):
-   light lilac to pink gradient clipped to the letters. The h1's dark
+   flowing brand-colour gradient clipped to the letters. The h1's dark
    text-shadow is switched off here because it would show through the
    transparent fill; the bottom padding keeps the descender of "y" unclipped. */
 .hero-banner__accent {
   display: inline;
   padding-bottom: 0.1em;
-  background: linear-gradient(90deg, #f6dcff 0%, #e05ab4 100%);
+  /* Same flowing brand colours as the animated strip above "Meet Kevin"
+     (sections/lp-presence-rotator.liquid). The colour list repeats twice so
+     the loop has no visible seam. */
+  background: linear-gradient(90deg, #ff6ba8, #b44dff, #2997ff, #e31c79, #ff6ba8, #b44dff, #2997ff, #e31c79, #ff6ba8);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: none;
+  animation: hero-accent-flow 4s linear infinite;
+}
+@keyframes hero-accent-flow {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+.motion-reduced .hero-banner__accent { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner__accent { animation: none; }
 }
 
 /* English hero subtext: four set lines (line breaks come from the locale string

@@ -1,0 +1,396 @@
+{%- comment -%}
+  Selling points: slim three-point strip. Used three times on the home page:
+  "trust" between the hero and the film, "offline" under the film,
+  "simple" between the problem and how-it-works sections.
+  Blank settings fall back to the built-in translation for each language.
+  The three points always sit side by side: icon above the label below 900px,
+  icon beside the label from 900px. Icons are drawn in the KEVIN logo gradient;
+  while the strip is on screen a glint crosses each icon and one or two parts
+  of it move (elements with class lp-points__m).
+{%- endcomment -%}
+{%- liquid
+  assign set = section.settings.content_set | default: 'trust'
+  case set
+    when 'offline'
+      assign prefix = 'home.selling_points_2'
+    when 'simple'
+      assign prefix = 'home.selling_points_3'
+    else
+      assign prefix = 'home.selling_points'
+  endcase
+  assign k_label = prefix | append: '.label'
+-%}
+<section id="lp-points-{{ section.id }}" class="lp-points lp-points--{{ set }}" aria-label="{{ k_label | t }}">
+  <ul class="lp-points__list" role="list">
+    {%- for i in (1..3) -%}
+      {%- liquid
+        assign uid = section.id | append: '-' | append: i
+        assign icon = set | append: '-' | append: i
+        assign setting_id = 'point_' | append: i
+        assign custom = section.settings[setting_id] | strip
+        assign key = prefix | append: '.point_' | append: i
+      -%}
+      <li class="lp-points__item">
+        <svg class="lp-points__icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lp-pg-{{ uid }}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0" gradientTransform="rotate(-18 12 12)">
+              <stop offset="0" stop-color="#2997ff"/><stop offset="0.5" stop-color="#b44dff"/><stop offset="1" stop-color="#e31c79"/>
+            </linearGradient>
+            <linearGradient id="lp-ps-{{ uid }}" gradientUnits="userSpaceOnUse" x1="-16" y1="0" x2="-6" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="lp-pm-{{ uid }}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><use href="#lp-pi-{{ uid }}" stroke="#fff"/></mask>
+          </defs>
+          <g stroke="url(#lp-pg-{{ uid }})">
+            <g id="lp-pi-{{ uid }}" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              {%- case icon -%}
+              {%- when 'trust-2' -%}
+                <path class="lp-points__m lp-points__m--seal" d="M12 2.8l7.2 2.7v5.6c0 4.6-2.9 8.3-7.2 10.1-4.3-1.8-7.2-5.5-7.2-10.1V5.5L12 2.8z"/>
+                <path class="lp-points__m lp-points__m--tick" pathLength="1" d="M8.7 12.1l2.3 2.3 4.4-4.6"/>
+              {%- when 'trust-3' -%}
+                <path d="M4.5 13.5v-2a7.5 7.5 0 0115 0v2"/>
+                <rect class="lp-points__m lp-points__m--cup" x="3" y="12.5" width="4" height="6" rx="1.8"/>
+                <rect class="lp-points__m lp-points__m--cup-b" x="17" y="12.5" width="4" height="6" rx="1.8"/>
+                <path d="M19 18.5c0 1.7-1.6 2.7-4.2 2.7h-1.3"/>
+              {%- when 'offline-1' -%}
+                <path d="M12 2.8l7.2 2.7v5.6c0 4.6-2.9 8.3-7.2 10.1-4.3-1.8-7.2-5.5-7.2-10.1V5.5L12 2.8z"/>
+                <path class="lp-points__m lp-points__m--beat" stroke-width="2.2" d="M12 11.5h.01"/>
+                <path class="lp-points__m lp-points__m--wave-l" d="M9.3 9a3.7 3.7 0 000 5"/>
+                <path class="lp-points__m lp-points__m--wave-r" d="M14.7 9a3.7 3.7 0 010 5"/>
+              {%- when 'offline-2' -%}
+                <path class="lp-points__m lp-points__m--arc-3" d="M3.5 9.6a12.4 12.4 0 0117 0"/>
+                <path class="lp-points__m lp-points__m--arc-2" d="M6.7 13a7.9 7.9 0 0110.6 0"/>
+                <path class="lp-points__m lp-points__m--arc-1" d="M9.7 16.2a3.5 3.5 0 014.6 0"/>
+                <path class="lp-points__m lp-points__m--beat" stroke-width="2" d="M12 19.2h.01"/>
+                <path stroke="#07080c" stroke-width="4.4" d="M4.5 3.5l15 17"/>
+                <path d="M4.5 3.5l15 17"/>
+              {%- when 'offline-3' -%}
+                <rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/>
+                <rect class="lp-points__m lp-points__m--core" x="10" y="10" width="4" height="4" rx="0.8"/>
+                <path class="lp-points__m lp-points__m--pins" d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/>
+              {%- when 'simple-1' -%}
+                <path d="M3.5 8.2h3.6l1.5-2.2h6.8l1.5 2.2h3.6v10.3h-17V8.2z"/>
+                <circle class="lp-points__m lp-points__m--lens" cx="12" cy="13.2" r="3"/>
+                <path class="lp-points__m lp-points__m--strike" pathLength="1" stroke="#07080c" stroke-width="4.4" d="M4.5 3.5l15 17"/>
+                <path class="lp-points__m lp-points__m--strike" pathLength="1" d="M4.5 3.5l15 17"/>
+              {%- when 'simple-2' -%}
+                <rect x="3" y="6" width="18" height="12.5" rx="2.6"/>
+                <path d="M3 10.3h18"/>
+                <path class="lp-points__m lp-points__m--charge" d="M6.5 14.8h3.5"/>
+                <path class="lp-points__m lp-points__m--strike" pathLength="1" stroke="#07080c" stroke-width="4.4" d="M4.5 3.5l15 17"/>
+                <path class="lp-points__m lp-points__m--strike" pathLength="1" d="M4.5 3.5l15 17"/>
+              {%- when 'simple-3' -%}
+                <path d="M3.5 7.5h9.5a2 2 0 012 2v2.5a2 2 0 01-2 2H3.5v-6.5z"/>
+                <path class="lp-points__m lp-points__m--drill" d="M15 10.8h5.5"/>
+                <path d="M6.5 14v4.3a1.7 1.7 0 001.7 1.7h1.1a1.7 1.7 0 001.7-1.7V14"/>
+                <path class="lp-points__m lp-points__m--strike" pathLength="1" stroke="#07080c" stroke-width="4.4" d="M4.5 3.5l15 17"/>
+                <path class="lp-points__m lp-points__m--strike" pathLength="1" d="M4.5 3.5l15 17"/>
+              {%- else -%}
+                <rect x="3" y="3" width="18" height="18" rx="4.5"/>
+                <path class="lp-points__m lp-points__m--turn" d="M10.4 7.2h3.2v3.2h3.2v3.2h-3.2v3.2h-3.2v-3.2H7.2v-3.2h3.2V7.2z"/>
+              {%- endcase -%}
+            </g>
+          </g>
+          <g mask="url(#lp-pm-{{ uid }})"><g transform="rotate(-18 12 12)">
+            <rect class="lp-points__shine" x="-16" y="-12" width="10" height="48" fill="url(#lp-ps-{{ uid }})"/>
+          </g></g>
+        </svg>
+        <span class="lp-points__label">{%- if custom != blank -%}{{ custom | escape }}{%- else -%}{{ key | t }}{%- endif -%}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+<style>
+.lp-points {
+  position: relative;
+  background: #07080c;
+  color: #f5f5f7;
+  padding: clamp(22px, 3.2vw, 34px) var(--pad-inline, 20px);
+}
+.lp-points::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(227, 28, 121, 0.55) 30%, rgba(41, 151, 255, 0.55) 70%, transparent);
+}
+.lp-points__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1080px;
+  display: grid;
+  /* Each column is at least as wide as its longest word, then they share the rest. */
+  grid-template-columns: repeat(3, minmax(min-content, 1fr));
+}
+.lp-points__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 4px clamp(12px, 2vw, 28px);
+  text-align: left;
+}
+.lp-points__item + .lp-points__item {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+.lp-points__icon {
+  flex: 0 0 auto;
+  display: block;
+  width: 26px;
+  height: 26px;
+  /* Trims the outer pixel: stops a hairline of colour showing at the icon edge
+     when the icon sits on a half pixel. The drawings stay 2px inside the edge. */
+  clip-path: inset(1px);
+}
+.lp-points__label {
+  font-size: clamp(15px, 1.25vw, 17px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+/* Phones and tablets: still three across, icon above its label. Never rows. */
+@media (max-width: 899px) {
+  .lp-points { padding-inline: clamp(8px, 2.5vw, 20px); }
+  .lp-points__item {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 2px clamp(5px, 1.6vw, 16px);
+    text-align: center;
+  }
+  .lp-points__icon { width: 28px; height: 28px; }
+  .lp-points__label {
+    font-size: clamp(12px, 9.2px + 0.9vw, 15px);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+}
+/* "trust" and "simple" strips: the coloured line sits on the lower edge. */
+.lp-points--trust::before,
+.lp-points--simple::before { top: auto; bottom: 0; z-index: 1; }
+
+/* Icon motion. Each icon has one or two parts that move in a way that fits
+   its meaning, in a shared 4.6s loop: first a light glint crosses the icon
+   (0 to 0.9s, while every part is at rest), then the part does its move.
+   Runs only while the strip is on screen (.is-inview, set by the script). */
+.lp-points__m { transform-box: fill-box; transform-origin: center; }
+.lp-points__m--tick,
+.lp-points__m--strike { stroke-dasharray: 1 2; }
+.lp-points.is-inview .lp-points__m,
+.lp-points.is-inview .lp-points__shine {
+  animation-duration: 4.6s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+/* The second and third icon follow a beat behind the first. */
+.lp-points.is-inview .lp-points__item:nth-child(2) .lp-points__m,
+.lp-points.is-inview .lp-points__item:nth-child(2) .lp-points__shine { animation-delay: 0.16s; }
+.lp-points.is-inview .lp-points__item:nth-child(3) .lp-points__m,
+.lp-points.is-inview .lp-points__item:nth-child(3) .lp-points__shine { animation-delay: 0.32s; }
+.lp-points.is-inview .lp-points__shine { animation-name: lp-points-shine; }
+.lp-points.is-inview .lp-points__m--turn { animation-name: lp-points-turn; }
+.lp-points.is-inview .lp-points__m--seal { animation-name: lp-points-seal; }
+.lp-points.is-inview .lp-points__m--tick { animation-name: lp-points-tick; }
+.lp-points.is-inview .lp-points__m--cup { animation-name: lp-points-cup; }
+.lp-points.is-inview .lp-points__m--cup-b { animation-name: lp-points-cup-b; }
+.lp-points.is-inview .lp-points__m--beat { animation-name: lp-points-beat; }
+.lp-points.is-inview .lp-points__m--wave-l { animation-name: lp-points-wave-l; }
+.lp-points.is-inview .lp-points__m--wave-r { animation-name: lp-points-wave-r; }
+.lp-points.is-inview .lp-points__m--arc-1 { animation-name: lp-points-arc-1; }
+.lp-points.is-inview .lp-points__m--arc-2 { animation-name: lp-points-arc-2; }
+.lp-points.is-inview .lp-points__m--arc-3 { animation-name: lp-points-arc-3; }
+.lp-points.is-inview .lp-points__m--core { animation-name: lp-points-core; }
+.lp-points.is-inview .lp-points__m--pins { animation-name: lp-points-pins; }
+.lp-points.is-inview .lp-points__m--strike { animation-name: lp-points-strike; }
+.lp-points.is-inview .lp-points__m--lens { animation-name: lp-points-lens; }
+.lp-points.is-inview .lp-points__m--charge { animation-name: lp-points-charge; }
+.lp-points.is-inview .lp-points__m--drill { animation-name: lp-points-drill; }
+/* Glint: a soft white band crossing the icon. */
+@keyframes lp-points-shine {
+  0% { transform: translateX(0); }
+  19%, 100% { transform: translateX(52px); }
+}
+/* Swiss engineered: the cross turns a quarter and clicks back. */
+@keyframes lp-points-turn {
+  0%, 24% { transform: rotate(0deg); }
+  44%, 62% { transform: rotate(90deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+/* Warranty: the tick is drawn again, then the shield gives a small nod. */
+@keyframes lp-points-tick {
+  0%, 24% { stroke-dashoffset: 0; opacity: 1; }
+  31% { stroke-dashoffset: 0; opacity: 0; }
+  32%, 37% { stroke-dashoffset: 1.05; opacity: 0; }
+  38% { stroke-dashoffset: 1.05; opacity: 1; }
+  60%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes lp-points-seal {
+  0%, 58%, 80%, 100% { transform: scale(1); }
+  68% { transform: scale(1.06); }
+}
+/* Customer service: the two ear cups pulse one after the other. */
+@keyframes lp-points-cup {
+  0%, 24%, 48%, 100% { transform: scale(1); }
+  35% { transform: scale(1.16); }
+}
+@keyframes lp-points-cup-b {
+  0%, 42%, 66%, 100% { transform: scale(1); }
+  53% { transform: scale(1.16); }
+}
+/* Jammer-proof and Wi-Fi: the centre dot beats. */
+@keyframes lp-points-beat {
+  0%, 24%, 52%, 100% { transform: scale(1); }
+  35% { transform: scale(1.4); }
+}
+/* Jammer-proof: the two waves push outward and settle back. */
+@keyframes lp-points-wave-l {
+  0%, 26%, 80%, 100% { transform: translateX(0); opacity: 1; }
+  46% { transform: translateX(-1.3px); opacity: 0.3; }
+  64% { transform: translateX(0.3px); opacity: 1; }
+}
+@keyframes lp-points-wave-r {
+  0%, 26%, 80%, 100% { transform: translateX(0); opacity: 1; }
+  46% { transform: translateX(1.3px); opacity: 0.3; }
+  64% { transform: translateX(-0.3px); opacity: 1; }
+}
+/* Independent of Wi-Fi: the signal fades out from the top and comes back from the bottom. */
+@keyframes lp-points-arc-3 {
+  0%, 24%, 74%, 100% { opacity: 1; }
+  32%, 62% { opacity: 0.22; }
+}
+@keyframes lp-points-arc-2 {
+  0%, 30%, 68%, 100% { opacity: 1; }
+  38%, 56% { opacity: 0.22; }
+}
+@keyframes lp-points-arc-1 {
+  0%, 36%, 62%, 100% { opacity: 1; }
+  44%, 50% { opacity: 0.22; }
+}
+/* Runs locally: the core beats twice while the pins go quiet. */
+@keyframes lp-points-core {
+  0%, 24%, 40%, 56%, 100% { transform: scale(1); }
+  32%, 48% { transform: scale(1.3); }
+}
+@keyframes lp-points-pins {
+  0%, 22%, 72%, 100% { opacity: 1; }
+  30%, 58% { opacity: 0.3; }
+}
+/* The three "no" icons: the strike line lifts, the object does its thing, the line is drawn across again. */
+@keyframes lp-points-strike {
+  0%, 22% { stroke-dashoffset: 0; opacity: 1; }
+  28% { stroke-dashoffset: 0; opacity: 0; }
+  29%, 54% { stroke-dashoffset: 1.05; opacity: 0; }
+  55% { stroke-dashoffset: 1.05; opacity: 1; }
+  76%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+/* No cameras: the lens blinks like a shutter. */
+@keyframes lp-points-lens {
+  0%, 30%, 48%, 100% { transform: scale(1); }
+  39% { transform: scale(0.55); }
+}
+/* No subscription: the charge line blinks twice. */
+@keyframes lp-points-charge {
+  0%, 30%, 38%, 46%, 100% { opacity: 1; }
+  34%, 42% { opacity: 0.2; }
+}
+/* No drilling: the drill bit pushes forward twice. */
+@keyframes lp-points-drill {
+  0%, 30%, 50%, 100% { transform: translateX(0); }
+  34%, 42% { transform: translateX(0.9px); }
+  38%, 46% { transform: translateX(-0.2px); }
+}
+/* Optional: play one loop each time the strip scrolls into view, then rest
+   (ends within 5s, so it needs no pause control under WCAG 2.2.2). */
+.lp-points--once.is-inview .lp-points__m,
+.lp-points--once.is-inview .lp-points__shine { animation-iteration-count: 1; }
+/* Optional pause button (see handoff). */
+.lp-points.is-paused .lp-points__m,
+.lp-points.is-paused .lp-points__shine { animation-play-state: paused; }
+.lp-points__toggle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: rgba(245, 245, 247, 0.7);
+  cursor: pointer;
+}
+.lp-points__toggle::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  transition: border-color 0.2s ease;
+}
+.lp-points__toggle[hidden] { display: none; }
+.lp-points__toggle:hover { color: #fff; }
+.lp-points__toggle:hover::before { border-color: rgba(255, 255, 255, 0.5); }
+.lp-points__toggle:focus-visible { outline: 2px solid #ff6ba8; outline-offset: -6px; border-radius: 50%; }
+.lp-points__toggle svg { width: 10px; height: 10px; }
+.lp-points__icon-play { display: none; }
+.lp-points.is-paused .lp-points__icon-play { display: block; }
+.lp-points.is-paused .lp-points__icon-pause { display: none; }
+/* Still version: the complete icon, nothing moving. */
+.motion-reduced .lp-points__m,
+.motion-reduced .lp-points__shine { animation: none !important; }
+.motion-reduced .lp-points__toggle { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-points__m,
+  .lp-points__shine { animation: none !important; }
+  .lp-points__toggle { display: none; }
+}
+/* Sit flush against the film: no gap between a strip and the video above or below it. */
+.shopify-section:has(> .lp-points) + .shopify-section > .lp-video { padding-top: 0; }
+.shopify-section:has(+ .shopify-section > .lp-points) > .lp-video { padding-bottom: 0; }
+</style>
+<script>
+(function () {
+  var root = document.getElementById('lp-points-{{ section.id }}');
+  if (!root) return;
+  /* The icons only move while the strip is on screen. */
+  if (!('IntersectionObserver' in window)) { root.classList.add('is-inview'); return; }
+  new IntersectionObserver(function (entries) {
+    root.classList.toggle('is-inview', entries[0].isIntersecting);
+  }, { threshold: 0.6 }).observe(root);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Selling points",
+  "settings": [
+    {
+      "type": "select",
+      "id": "content_set",
+      "label": "Points to show",
+      "options": [
+        { "value": "trust", "label": "Swiss, warranty, service" },
+        { "value": "offline", "label": "Jammer, Wi-Fi, local" },
+        { "value": "simple", "label": "No cameras, subscription, drilling" }
+      ],
+      "default": "trust"
+    },
+    {
+      "type": "paragraph",
+      "content": "Switch language at the top of the editor before editing text. Blank fields keep the built-in translation for that language."
+    },
+    { "type": "text", "id": "point_1", "label": "Point 1" },
+    { "type": "text", "id": "point_2", "label": "Point 2" },
+    { "type": "text", "id": "point_3", "label": "Point 3" }
+  ],
+  "presets": [{ "name": "Selling points" }]
+}
+{% endschema %}

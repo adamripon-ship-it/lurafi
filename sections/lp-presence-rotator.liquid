@@ -1,0 +1,296 @@
+{%- comment -%}
+  Presence rotator — slim dark strip (same look as lp-selling-points).
+  A lead line with a rotating phrase, then a closing line in animated brand
+  colours that holds for a few seconds before the whole loop restarts.
+  - Blank settings fall back to the built-in translation for each language.
+  - Phrases are separated with "|".
+  - Screen readers get the full sentence once; the animated copy is hidden from them.
+  - Pause button, off-screen pause and reduced-motion handling (WCAG 2.2.2).
+{%- endcomment -%}
+{%- liquid
+  assign lead = section.settings.lead | strip
+  if lead == blank
+    assign lead = 'home.presence_banner.lead' | t
+  endif
+  assign items_raw = section.settings.items | strip
+  if items_raw == blank
+    assign items_raw = 'home.presence_banner.items' | t
+  endif
+  assign items = items_raw | split: '|'
+  assign finale = section.settings.finale | strip
+  if finale == blank
+    assign finale = 'home.presence_banner.finale' | t
+  endif
+  assign pause_label = 'home.presence_banner.pause' | t
+  assign play_label = 'home.presence_banner.play' | t
+-%}
+<section
+  id="lp-rotator-{{ section.id }}"
+  class="lp-rotator"
+  data-step="{{ section.settings.step_seconds | times: 1000 | round }}"
+  data-hold="{{ section.settings.hold_seconds | times: 1000 | round }}"
+>
+  <p class="visually-hidden">
+    {{ lead | escape_once }}
+    {% for item in items %}{{ item | strip | escape_once }}{% unless forloop.last %}, {% endunless %}{% endfor %}.
+    {{ finale | escape_once }}
+  </p>
+  <div class="lp-rotator__stage" aria-hidden="true">
+    <p class="lp-rotator__line">
+      <span class="lp-rotator__lead">{{ lead | escape_once }}</span>
+      <span class="lp-rotator__slot">
+        {%- for item in items -%}
+          <span class="lp-rotator__item{% if forloop.first %} is-active{% endif %}">{{ item | strip | escape_once }}</span>
+        {%- endfor -%}
+      </span>
+    </p>
+    <p class="lp-rotator__finale">{{ finale | escape_once }}</p>
+  </div>
+  <button
+    type="button"
+    class="lp-rotator__toggle"
+    aria-label="{{ pause_label | escape_once }}"
+    data-pause-label="{{ pause_label | escape_once }}"
+    data-play-label="{{ play_label | escape_once }}"
+    hidden
+  >
+    <svg class="lp-rotator__icon-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 2v8M9 2v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="lp-rotator__icon-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 2l6 4-6 4V2z" fill="currentColor"/></svg>
+  </button>
+</section>
+
+<style>
+.lp-rotator {
+  --lp-flow: linear-gradient(90deg, #ff6ba8, #b44dff, #2997ff, #e31c79, #ff6ba8, #b44dff, #2997ff, #e31c79, #ff6ba8);
+  position: relative;
+  background: #07080c;
+  color: #f5f5f7;
+  padding: clamp(22px, 3.2vw, 34px) max(56px, var(--pad-inline, 20px));
+}
+/* Flowing colour lines on the top and bottom edges. */
+.lp-rotator::before,
+.lp-rotator::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 1px;
+  background: var(--lp-flow);
+  background-size: 200% 100%;
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  animation: lp-rotator-flow 6s linear infinite;
+}
+.lp-rotator::before { bottom: 0; }
+.lp-rotator::after { top: 0; }
+/* Breathing space: extra dark room at the end of the section above the strip
+   and at the start of the section below it, so the strip does not feel squeezed. */
+.shopify-section:has(+ .shopify-section > .lp-rotator) > section {
+  padding-bottom: clamp(64px, 10vw, 136px);
+}
+.shopify-section:has(> .lp-rotator) + .shopify-section > section {
+  padding-top: clamp(64px, 10vw, 136px);
+}
+.lp-rotator__stage {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: center;
+}
+.lp-rotator__line,
+.lp-rotator__finale {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.lp-rotator__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.4em;
+  font-weight: 500;
+}
+.lp-rotator__slot {
+  display: inline-grid;
+  justify-items: start;
+  text-align: left;
+}
+/* Rotating phrases and the closing line share the same flowing brand colour. */
+.lp-rotator__item,
+.lp-rotator__finale {
+  font-weight: 600;
+  background: var(--lp-flow);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.lp-rotator__item {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.lp-rotator__item.is-active {
+  opacity: 1;
+  transform: none;
+  animation: lp-rotator-flow 4s linear infinite;
+}
+.lp-rotator__finale {
+  font-size: clamp(18px, 1.9vw, 24px);
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+.lp-rotator.is-finale .lp-rotator__line {
+  opacity: 0;
+  transform: translateY(-0.35em);
+}
+.lp-rotator.is-finale .lp-rotator__finale {
+  opacity: 1;
+  transform: none;
+  animation: lp-rotator-flow 5s linear infinite;
+}
+.lp-rotator.is-paused::before,
+.lp-rotator.is-paused::after,
+.lp-rotator.is-paused .lp-rotator__item,
+.lp-rotator.is-paused .lp-rotator__finale {
+  animation-play-state: paused;
+}
+@keyframes lp-rotator-flow {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+.lp-rotator__toggle {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(245, 245, 247, 0.7);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.lp-rotator__toggle[hidden] { display: none; }
+.lp-rotator__toggle:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+.lp-rotator__toggle:focus-visible { outline: 2px solid #ff6ba8; outline-offset: 2px; }
+.lp-rotator__icon-play { display: none; }
+.lp-rotator.is-paused .lp-rotator__icon-play { display: block; }
+.lp-rotator.is-paused .lp-rotator__icon-pause { display: none; }
+@media (max-width: 699px) {
+  .lp-rotator { padding-inline: 48px; }
+  .lp-rotator__line { flex-direction: column; align-items: center; row-gap: 2px; }
+  .lp-rotator__slot { justify-items: center; text-align: center; }
+  .lp-rotator__toggle { right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-rotator__line,
+  .lp-rotator__finale,
+  .lp-rotator__item { transition: none; transform: none !important; }
+  .lp-rotator::before,
+  .lp-rotator::after,
+  .lp-rotator__item.is-active,
+  .lp-rotator.is-finale .lp-rotator__finale { animation: none; }
+}
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('lp-rotator-{{ section.id }}');
+  if (!root) return;
+  var items = root.querySelectorAll('.lp-rotator__item');
+  var toggle = root.querySelector('.lp-rotator__toggle');
+  if (items.length < 2) return;
+  var STEP = parseInt(root.getAttribute('data-step'), 10) || 900;
+  var HOLD = parseInt(root.getAttribute('data-hold'), 10) || 5000;
+  var index = 0;
+  var timer = null;
+  var paused = false;
+  var inView = true;
+
+  function show(n) {
+    for (var k = 0; k < items.length; k++) {
+      items[k].classList.toggle('is-active', k === n);
+    }
+  }
+  function next() {
+    if (root.classList.contains('is-finale')) {
+      root.classList.remove('is-finale');
+      index = 0;
+      show(0);
+      plan(STEP);
+    } else if (index < items.length - 1) {
+      index += 1;
+      show(index);
+      plan(STEP);
+    } else {
+      root.classList.add('is-finale');
+      plan(HOLD);
+    }
+  }
+  function plan(ms) {
+    clearTimeout(timer);
+    timer = null;
+    if (paused || !inView || document.hidden) return;
+    timer = setTimeout(next, ms);
+  }
+  function resume() {
+    plan(root.classList.contains('is-finale') ? HOLD : STEP);
+  }
+
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      paused = !paused;
+      root.classList.toggle('is-paused', paused);
+      toggle.setAttribute('aria-label', toggle.getAttribute(paused ? 'data-play-label' : 'data-pause-label'));
+      if (paused) { clearTimeout(timer); } else { resume(); }
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView) { resume(); } else { clearTimeout(timer); }
+    }, { threshold: 0.2 }).observe(root);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { clearTimeout(timer); } else { resume(); }
+  });
+  resume();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Presence rotator",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Switch language at the top of the editor before editing text. Blank fields keep the built-in translation for that language."
+    },
+    { "type": "text", "id": "lead", "label": "Lead text" },
+    { "type": "textarea", "id": "items", "label": "Rotating phrases", "info": "Separate phrases with |" },
+    { "type": "text", "id": "finale", "label": "Closing line" },
+    { "type": "range", "id": "step_seconds", "label": "Seconds per phrase", "min": 0.6, "max": 4, "step": 0.1, "default": 0.9, "unit": "s" },
+    { "type": "range", "id": "hold_seconds", "label": "Seconds the closing line stays", "min": 3, "max": 10, "step": 1, "default": 5, "unit": "s" }
+  ],
+  "presets": [{ "name": "Presence rotator" }]
+}
+{% endschema %}

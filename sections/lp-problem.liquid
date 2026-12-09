@@ -11,6 +11,7 @@
   if subheading == blank
     assign subheading = 'home.problem.subheading' | t
   endif
+  assign heading_accent = 'home.problem.heading_accent' | t
 -%}
 
 <section id="problem" class="section-apple bg-white">
@@ -19,6 +20,7 @@
       overline: overline,
       heading: heading,
       subheading: subheading,
+      accent: heading_accent,
       theme: 'light'
     %}
 

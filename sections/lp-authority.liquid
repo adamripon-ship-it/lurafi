@@ -19,6 +19,7 @@
     only, never invented ratings (editorial policy).
   endcomment
   assign testimonial_entries = shop.metaobjects.testimonial.values
+  assign heading_accent = 'home.authority.heading_accent' | t
 -%}
 
 <section id="proof" class="section-apple nf-authority">
@@ -27,6 +28,7 @@
       overline: overline,
       heading: heading,
       subheading: subheading,
+      accent: heading_accent,
       theme: 'dark'
     %}
 
@@ -40,6 +42,12 @@
             assign r_title_locale = 'home.authority.reason_' | append: i | append: '_title'
             assign r_title = r_title_locale | t
           endif
+          assign tagline_key = "reason_" | append: i | append: "_tagline"
+          assign r_tagline = section.settings[tagline_key]
+          if r_tagline == blank
+            assign r_tagline_locale = "home.authority.reason_" | append: i | append: "_tagline"
+            assign r_tagline = r_tagline_locale | t
+          endif
           assign r_body = section.settings[body_key]
           if r_body == blank
             assign r_body_locale = 'home.authority.reason_' | append: i | append: '_body'
@@ -49,6 +57,7 @@
         <div class="tile tile--gray nf-reason">
           <span class="nf-reason__num" aria-hidden="true">{{ i }}</span>
           <h3 class="nf-reason__title text-white">{{ r_title }}</h3>
+          {%- if r_tagline != blank -%}<p class="nf-reason__tagline">{{ r_tagline }}</p>{%- endif -%}
           <p class="body-standard text-muted">{{ r_body }}</p>
         </div>
       {%- endfor -%}
@@ -62,11 +71,24 @@
         </svg>
         {%- if section.settings.trust_2 != blank -%}{{ section.settings.trust_2 }}{%- else -%}{{ 'home.authority.trust_2' | t }}{%- endif -%}
       </span>
-      <span class="trust-badges__item" role="listitem">
-        {%- if section.settings.trust_1 != blank -%}{{ section.settings.trust_1 }}{%- else -%}{{ 'home.authority.trust_1' | t }}{%- endif -%}
-      </span>
-      <span class="trust-badges__item" role="listitem">
+      <span class="trust-badges__item trust-badges__item--strong" role="listitem">
+        <svg class="deter-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M12 2.8l7.2 2.7v5.6c0 4.6-2.9 8.3-7.2 10.1-4.3-1.8-7.2-5.5-7.2-10.1V5.5L12 2.8z" stroke="#ff6ba8" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle class="deter-icon__ring" cx="12" cy="11.2" r="3.4" stroke="currentColor" stroke-width="1.5"/>
+          <circle class="deter-icon__dot" cx="12" cy="11.2" r="1.3" fill="currentColor"/>
+        </svg>
         {%- if section.settings.trust_3 != blank -%}{{ section.settings.trust_3 }}{%- else -%}{{ 'home.authority.trust_3' | t }}{%- endif -%}
+      </span>
+      <span class="trust-badges__item trust-badges__item--strong" role="listitem">
+        <svg class="jam-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="jam-icon__wave" stroke="#ff6ba8" d="M1.4 12 2.6 9.6l1.3 4.8 1.2-2.4"/>
+          <path class="jam-icon__wave jam-icon__wave--b" stroke="#ff6ba8" d="M22.6 12l-1.2 2.4-1.3-4.8-1.2 2.4"/>
+          <rect stroke="currentColor" x="7" y="5" width="10" height="14" rx="2.6"/>
+          <path class="jam-icon__bar" stroke="currentColor" d="M9.9 10.6v2.8"/>
+          <path class="jam-icon__bar jam-icon__bar--2" stroke="currentColor" d="M12 9v6"/>
+          <path class="jam-icon__bar" stroke="currentColor" d="M14.1 10.6v2.8"/>
+        </svg>
+        {%- if section.settings.trust_1 != blank -%}{{ section.settings.trust_1 }}{%- else -%}{{ 'home.authority.trust_1' | t }}{%- endif -%}
       </span>
     </div>
 
@@ -135,14 +157,17 @@
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "subheading", "label": "Subheading" },
     { "type": "text", "id": "reason_1_title", "label": "Reason 1 title" },
+    { "type": "text", "id": "reason_1_tagline", "label": "Reason 1 tagline" },
     { "type": "textarea", "id": "reason_1_body", "label": "Reason 1 body" },
     { "type": "text", "id": "reason_2_title", "label": "Reason 2 title" },
+    { "type": "text", "id": "reason_2_tagline", "label": "Reason 2 tagline" },
     { "type": "textarea", "id": "reason_2_body", "label": "Reason 2 body" },
     { "type": "text", "id": "reason_3_title", "label": "Reason 3 title" },
+    { "type": "text", "id": "reason_3_tagline", "label": "Reason 3 tagline" },
     { "type": "textarea", "id": "reason_3_body", "label": "Reason 3 body" },
-    { "type": "text", "id": "trust_1", "label": "Trust item 1" },
+    { "type": "text", "id": "trust_1", "label": "Trust item 1 (shown third)" },
     { "type": "text", "id": "trust_2", "label": "Trust item 2 (Swiss badge)" },
-    { "type": "text", "id": "trust_3", "label": "Trust item 3" },
+    { "type": "text", "id": "trust_3", "label": "Trust item 3 (shown second)" },
     { "type": "textarea", "id": "quote", "label": "Quote (fallback when no testimonial metaobjects)" },
     { "type": "text", "id": "quote_author", "label": "Quote author" },
     { "type": "text", "id": "quote_source", "label": "Quote source" },

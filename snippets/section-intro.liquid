@@ -1,22 +1,35 @@
 {%- comment -%}
-  Section intro: overline, heading, subheading. Pass: overline, heading, subheading, theme (light|dark), compact (bool), subhead_narrow (bool)
+  Section intro: overline, heading, subheading. Pass: overline, heading, subheading, theme (light|dark), compact (bool), subhead_narrow (bool),
+  accent (optional word or phrase from the heading to show in the flowing brand colours)
 
   Copy stored on Shopify (Translate & Adapt, editor imports, customizer saves)
   sometimes arrives already HTML-encoded; decode the common entities first so
   the | escape below cannot double-encode them into visible &#39; / &amp;.
   Decode &amp; before the numeric entities so double-encoded values also heal.
+
+  Accent: the first occurrence of `accent` in the heading is wrapped in
+  <span class="headline-accent"> (styled in assets/lurafi.css). A heading that
+  does not contain it prints unchanged, so an edited heading never breaks.
 {%- endcomment -%}
 {%- liquid
   assign overline = overline | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"'
   assign heading = heading | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"'
   assign subheading = subheading | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"'
+  assign heading_html = heading | escape
+  if accent != blank
+    assign accent_text = accent | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&quot;', '"' | replace: '&#34;', '"' | escape
+    if heading_html contains accent_text
+      assign accent_html = '<span class="headline-accent">' | append: accent_text | append: '</span>'
+      assign heading_html = heading_html | replace_first: accent_text, accent_html
+    endif
+  endif
 -%}
 <header class="section-intro{% if theme == 'dark' %} section-intro--dark{% endif %}{% if compact %} section-intro--compact{% endif %}">
   {%- if overline != blank -%}
     <p class="{% if theme == 'dark' %}overline-blue-dark{% else %}overline-blue{% endif %}">{{ overline | escape }}</p>
   {%- endif -%}
   {%- if heading != blank -%}
-    <h2 class="headline-section section-intro__heading{% if theme == 'dark' %} text-white{% endif %}">{{ heading | escape }}</h2>
+    <h2 class="headline-section section-intro__heading{% if theme == 'dark' %} text-white{% endif %}">{{ heading_html }}</h2>
   {%- endif -%}
   {%- if subheading != blank -%}
     <p class="body-elevated section-intro__subhead{% if subhead_narrow %} section-intro__subhead--narrow{% endif %}{% if theme == 'dark' %} text-muted-dark{% else %} text-muted{% endif %}">{{ subheading | escape }}</p>
