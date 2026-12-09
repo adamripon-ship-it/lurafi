@@ -1079,6 +1079,15 @@ body.nightfall .nf-reason__title {
   margin-bottom: 8px;
 }
 
+/* Short punchline between a reason card title and its body. */
+body.nightfall .nf-reason__tagline {
+  margin: 0 0 12px;
+  font-size: clamp(15px, 1.5vw, 17px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ff6ba8;
+}
+
 /* ---- Audience: chip wall + micro-story ---- */
 body.nightfall .nf-chip-wall {
   display: flex;
