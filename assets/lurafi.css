@@ -1545,6 +1545,68 @@ body.mobile-nav-open { overflow: hidden; }
   color: var(--apple-text);
   font-weight: 600;
 }
+.trust-badges__item--strong { gap: 8px; }
+/* Animated shield in front of "Deters burglars and predators": a soft pulse pushing outward. */
+.deter-icon { flex: 0 0 auto; overflow: visible; }
+.deter-icon__ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: deter-icon-pulse 3.2s ease-in-out infinite;
+}
+.deter-icon__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: deter-icon-beat 3.2s ease-in-out infinite;
+}
+@keyframes deter-icon-pulse {
+  0% { transform: scale(0.45); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+@keyframes deter-icon-beat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.25); }
+  45% { transform: scale(1); }
+}
+.motion-reduced .deter-icon__ring,
+.motion-reduced .deter-icon__dot { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .deter-icon__ring,
+  .deter-icon__dot { animation: none; }
+}
+/* Animated icon in front of "Plays locally & jammer-resilient": jamming noise
+   bounces off both sides while the device inside keeps playing. */
+.jam-icon { flex: 0 0 auto; overflow: visible; }
+.jam-icon__wave,
+.jam-icon__bar { transform-box: fill-box; transform-origin: center; }
+.jam-icon__wave { animation: jam-icon-wave 4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+.jam-icon__wave--b { animation-name: jam-icon-wave-b; animation-delay: -0.7s; }
+.jam-icon__bar { animation: jam-icon-play 4s ease-in-out infinite; }
+.jam-icon__bar--2 { animation-delay: -2s; }
+@keyframes jam-icon-wave {
+  0% { opacity: 0.3; transform: translateX(-1.6px); }
+  28% { opacity: 1; transform: translateX(-0.2px); }
+  46% { opacity: 1; transform: translateX(1.1px); }
+  62% { opacity: 0.85; transform: translateX(0.1px); }
+  100% { opacity: 0.3; transform: translateX(-1.6px); }
+}
+@keyframes jam-icon-wave-b {
+  0% { opacity: 0.3; transform: translateX(1.6px); }
+  28% { opacity: 1; transform: translateX(0.2px); }
+  46% { opacity: 1; transform: translateX(-1.1px); }
+  62% { opacity: 0.85; transform: translateX(-0.1px); }
+  100% { opacity: 0.3; transform: translateX(1.6px); }
+}
+@keyframes jam-icon-play {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+.motion-reduced .jam-icon__wave,
+.motion-reduced .jam-icon__bar { animation: none; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .jam-icon__wave,
+  .jam-icon__bar { animation: none; opacity: 1; transform: none; }
+}
 .trust-proof-row {
   display: grid;
   grid-template-columns: 1fr;
